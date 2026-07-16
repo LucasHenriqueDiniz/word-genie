@@ -90,7 +90,7 @@ Background elements matter:
 
 "**Practice your speed drawing**" - The faster you draw, the faster people guess correctly.
 
-"**Know your word lists**" - Familiarity breeds speed. Practice drawing words from [each category →](https://wordgenie.app/gartic/animals)
+"**Know your word lists**" - Familiarity breeds speed. Practice drawing words from [each category →](https://wordgenie.app/games/gartic)
 
 "**Read the guesses**" - If people keep guessing wrong, your drawing might be ambiguous. Restart with clearer lines.
 
@@ -100,10 +100,10 @@ Background elements matter:
 
 Use our category guides to build your drawing repertoire:
 
-- [Easy animals to start with →](https://wordgenie.app/gartic/animals)
-- [Medium objects for variety →](https://wordgenie.app/gartic/objects)
-- [Hard words to show skill →](https://wordgenie.app/gartic/characters)
-- [Strategic food words →](https://wordgenie.app/gartic/food)
+- [Easy animals to start with →](https://wordgenie.app/games/gartic)
+- [Medium objects for variety →](https://wordgenie.app/games/gartic)
+- [Hard words to show skill →](https://wordgenie.app/games/gartic)
+- [Strategic food words →](https://wordgenie.app/games/gartic)
 
 ## The Winning Formula
 

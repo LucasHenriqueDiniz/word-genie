@@ -1,201 +1,130 @@
 ---
 import Layout from '../../components/Layout.astro';
 import SimpleSolver from '../../components/SimpleSolver.tsx';
-import WordShowcase from '../../components/WordShowcase.tsx';
-
-// Import real word data
 import gtbWordsData from '../../data/words/guess-build-real.json';
 
 const allWords = gtbWordsData.words;
-const exampleWords = allWords.slice(0, 16);
 
-const categories = [
-  { name: "Buildings", count: "340+ themes", slug: "buildings", icon: "building" },
-  { name: "Animals", count: "280+ themes", slug: "animals", icon: "paw" },
-  { name: "Objects", count: "420+ themes", slug: "objects", icon: "box" },
-  { name: "Fantasy", count: "180+ themes", slug: "fantasy", icon: "star" },
-  { name: "Places", count: "220+ themes", slug: "places", icon: "map" },
-  { name: "Food", count: "150+ themes", slug: "food", icon: "utensils" }
-];
-
-const steps = [
-  { num: 1, title: "Observe Letters", desc: "Note the word length and any revealed letters from the Hypixel game UI." },
-  { num: 2, title: "Input Pattern", desc: "Type your pattern using underscores for unknown letters in our solver." },
-  { num: 3, title: "Win the Game", desc: "Pick the most likely word and vote 'Legendary' on your own build." }
+const tips = [
+  'Include spaces when the Hypixel theme has multiple words.',
+  'Start with the length, then lock in any revealed letters.',
+  'Copy the best match and keep typing as new hints appear.'
 ];
 
 const faqs = [
-  { q: "Is this compatible with Hypixel Guess The Build?", a: "Yes, our word database is curated specifically for Hypixel GTB themes and patterns." },
-  { q: "How often is the word list updated?", a: "We update our database monthly based on new Hypixel GTB theme releases." },
-  { q: "Does it support multi-word themes?", a: "Yes, use spaces in your pattern to match multi-word build themes." }
+  {
+    q: 'What is Guess The Build?',
+    a: 'Guess The Build is a popular Hypixel Minecraft minigame where one player builds a secret theme and others guess what it is from the structure and revealed letters.'
+  },
+  {
+    q: 'How do I match multi-word themes?',
+    a: 'Include a space where the theme has a space. For example, tree h____ matches a two-word theme like "tree house" while keeping the second word partially hidden.'
+  },
+  {
+    q: 'Where do these words come from?',
+    a: 'The 1,876 themes in this database are drawn from real Guess The Build word lists, covering buildings, fantasy, food, objects, and more.'
+  },
+  {
+    q: 'Does this work mid-round?',
+    a: 'Yes. Update the pattern as more letters are revealed and the match list narrows automatically in real time.'
+  }
 ];
 ---
 
-<Layout title="Guess The Build Solver - Hypixel Word Helper | Word Genie">
-  <main class="min-h-screen">
-    <!-- Hero Header -->
-    <section class="bg-gradient-to-br from-tertiary/5 via-surface to-surface py-16 lg:py-20">
-      <div class="container-main text-center">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-tertiary/10 border border-tertiary/20 rounded-full text-tertiary text-sm font-semibold mb-6">
-          <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
-          Hypixel Optimized
+<Layout
+  title="Guess The Build Solver - Hypixel Word Helper | Word Genie"
+  description="Solve Hypixel Guess The Build themes with fast hidden-letter pattern matching and curated Minecraft build vocabulary."
+>
+  <main>
+    <section class="bg-[linear-gradient(135deg,#fffaf4_0%,#fff1e4_42%,#eef6ff_100%)] py-14 sm:py-20">
+      <div class="container-main max-w-3xl">
+        <a href="/games" class="inline-flex items-center gap-2 text-sm font-bold text-tertiary hover:text-tertiary-container">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Games
+        </a>
+
+        <div class="mt-6 text-center">
+          <p class="mb-3 inline-flex rounded-full border border-orange-200 bg-orange-100 px-3 py-1 text-sm font-black text-orange-800">
+            Hypixel optimized
+          </p>
+          <h1 class="text-4xl font-black leading-tight tracking-normal text-slate-950 sm:text-5xl">
+            Guess The Build answers without the page hunt.
+          </h1>
+          <p class="mx-auto mt-3 max-w-xl text-lg text-slate-600">
+            Match Minecraft build themes by visible letters, including multi-word clues, while the round is still moving.
+          </p>
         </div>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-on-surface mb-4">
-          Guess The Build
-          <span class="text-tertiary"> Solver</span>
-        </h1>
-
-        <p class="text-lg text-on-surface-variant max-w-xl mx-auto leading-relaxed">
-          Find Minecraft build words instantly. Optimized for Hypixel GTB with creative building terminology.
-        </p>
-      </div>
-    </section>
-
-    <!-- Solver Section -->
-    <section class="py-12">
-      <div class="container-narrow">
-        <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant/50 shadow-lg p-6 sm:p-8 lg:p-10 relative overflow-hidden">
-          <!-- Decorative glow -->
-          <div class="absolute top-0 right-0 w-64 h-64 bg-tertiary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+        <div class="mt-8">
           <SimpleSolver
             client:load
             words={allWords}
             game="guess-the-build"
-            placeholder="Enter pattern (e.g., p_tt_rn, d_n_s_ur, _o_s_)"
+            accent="orange"
+            label="Build theme pattern"
+            placeholder="Try d_n_s_ur, _o_s_, tree h____"
           />
         </div>
-      </div>
-    </section>
 
-    <!-- Categories -->
-    <section class="py-16 bg-surface-container-low">
-      <div class="container-main">
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 mb-10">
-          <div>
-            <h2 class="text-2xl lg:text-3xl font-bold tracking-tight mb-2">Browse Themes</h2>
-            <p class="text-on-surface-variant">Curated word lists for common Hypixel GTB categories.</p>
-          </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
-          {categories.map(c => (
-            <a
-              href={`/guess-build/${c.slug}`}
-              class="group flex items-center gap-4 p-5 bg-surface rounded-xl border border-outline-variant/30 hover:border-tertiary/40 hover:shadow-md transition-all"
-            >
-              <div class="w-12 h-12 bg-tertiary/10 rounded-xl flex items-center justify-center text-tertiary flex-shrink-0 group-hover:bg-tertiary group-hover:text-white transition-colors">
-                {c.icon === 'building' && (
-                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                  </svg>
-                )}
-                {c.icon === 'paw' && (
-                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                  </svg>
-                )}
-                {c.icon === 'box' && (
-                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                  </svg>
-                )}
-                {c.icon === 'star' && (
-                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L11 21l-2.143-6.857L1 12l6.857-2.143L11 3z" />
-                  </svg>
-                )}
-                {c.icon === 'map' && (
-                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                )}
-                {c.icon === 'utensils' && (
-                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                  </svg>
-                )}
-              </div>
-              <div class="flex-1 min-w-0">
-                <h3 class="font-bold text-on-surface group-hover:text-tertiary transition-colors">{c.name}</h3>
-                <p class="text-sm text-on-surface-variant">{c.count}</p>
-              </div>
-              <svg class="w-5 h-5 text-on-surface-variant group-hover:text-tertiary group-hover:translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Words -->
-    <section class="py-16">
-      <div class="container-main">
-        <WordShowcase client:load title="Popular Themes" words={exampleWords} colorScheme="orange" />
-      </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="py-16 bg-surface-container-low">
-      <div class="container-main">
-        <h2 class="text-2xl lg:text-3xl font-bold tracking-tight text-center mb-12">How It Works</h2>
-
-        <div class="grid md:grid-cols-3 gap-8 lg:gap-12 relative max-w-4xl mx-auto">
-          <!-- Connector line -->
-          <div class="hidden md:block absolute top-10 left-1/4 right-1/4 h-px bg-outline-variant"></div>
-
-          {steps.map(s => (
-            <div class="relative text-center">
-              <div class="w-20 h-20 bg-tertiary text-white rounded-2xl flex items-center justify-center text-2xl font-extrabold mx-auto mb-6 shadow-lg">
-                {s.num}
-              </div>
-              <h3 class="text-lg font-bold mb-2">{s.title}</h3>
-              <p class="text-on-surface-variant text-sm leading-relaxed">{s.desc}</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          {tips.map((tip, index) => (
+            <div class="flex max-w-xs items-start gap-2 rounded-xl border border-white/70 bg-white/70 p-3 shadow-sm backdrop-blur">
+              <span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-orange-600 text-xs font-black text-white">{index + 1}</span>
+              <p class="text-sm font-semibold leading-snug text-slate-700">{tip}</p>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="py-16">
-      <div class="container-narrow">
-        <h2 class="text-2xl lg:text-3xl font-bold tracking-tight text-center mb-10">FAQ</h2>
+    <section class="border-y border-outline-variant/40 bg-white py-12">
+      <div class="container-main grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div>
+          <h2 class="text-2xl font-black tracking-normal text-slate-950">One focused GTB page for now</h2>
+          <p class="mt-3 max-w-2xl text-slate-600">
+            The category routes were thin for this stage. Keeping one strong game page gives the solver more attention and avoids dead-end browsing.
+          </p>
+        </div>
+        <a href="/games/gartic" class="btn btn-primary w-fit">
+          Try Gartic Solver
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </section>
 
-        <div class="space-y-4">
-          {faqs.map(faq => (
-            <details class="group bg-surface rounded-xl border border-outline-variant/30 overflow-hidden">
-              <summary class="flex items-center justify-between p-5 cursor-pointer list-none">
-                <span class="font-semibold text-on-surface">{faq.q}</span>
-                <svg class="w-5 h-5 text-on-surface-variant group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
+    <section class="py-16">
+      <div class="container-main max-w-3xl">
+        <h2 class="mb-8 text-2xl font-black tracking-normal text-slate-950">Frequently asked questions</h2>
+        <div class="space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-xl border border-outline-variant/50 bg-white p-5 open:shadow-sm">
+              <summary class="cursor-pointer list-none font-bold text-slate-900 marker:content-none">
+                <span class="flex items-center justify-between gap-4">
+                  {faq.q}
+                  <svg class="h-5 w-5 flex-none text-slate-400 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
               </summary>
-              <div class="px-5 pb-5 text-on-surface-variant text-sm leading-relaxed">
-                {faq.a}
-              </div>
+              <p class="mt-3 text-slate-600">{faq.a}</p>
             </details>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Cross-promo -->
-    <section class="py-16 bg-surface-container-low">
-      <div class="container-narrow">
-        <div class="bg-primary/10 border border-primary/20 rounded-2xl p-8 text-center">
-          <h3 class="text-xl font-bold mb-2">Also Playing Gartic Phone?</h3>
-          <p class="text-on-surface-variant mb-6">Try our Gartic-optimized solver with drawing-game specific vocabulary.</p>
-          <a href="/games/gartic" class="btn btn-primary">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-            </svg>
-            Gartic Solver
-          </a>
-        </div>
-      </div>
-    </section>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    })} />
   </main>
 </Layout>

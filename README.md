@@ -4,9 +4,9 @@ Word Helper for Gartic and Guess The Build games.
 
 ## 🌟 Features
 
-- Search through 500+ curated words for Gartic
-- Browse 400+ Minecraft building ideas for Guess The Build
-- Filter by difficulty level and category
+- Solve Gartic drawing-game rounds by matching hidden-letter patterns (e.g. `c__`, `ele____`)
+- Solve Guess The Build (Hypixel) themes, including multi-word clues
+- 4,187 curated Gartic words + 1,876 curated Guess The Build words
 - Copy words with one click
 - Mobile-responsive design
 - 100% free, no ads, no subscriptions
@@ -21,7 +21,7 @@ npm install
 npm run dev
 ```
 
-Visit http://localhost:3000 to see your site.
+Astro prints the local URL in the terminal (usually http://localhost:4321, or the next free port).
 
 ### Building
 
@@ -36,19 +36,17 @@ npm run preview
 - **UI Library:** React 19 (islands only where needed)
 - **Styling:** Tailwind CSS
 - **Hosting:** Cloudflare Pages
-- **Data:** Local TypeScript files
+- **Data:** Local JSON word lists (sourced from public Gartic/Hypixel community word lists)
 
 ## 🎮 Games Supported
 
 ### Gartic
-- 500+ drawing words
-- 6 categories: animals, objects, food, places, actions, characters
-- 3 difficulty levels: easy, medium, hard
+- 4,187 curated drawing-game words
+- Pattern-matching solver (underscore = unknown letter)
 
 ### Guess The Build
-- 400+ building ideas
-- 6 categories: animals, buildings, food, objects, fantasy, places
-- 3 difficulty levels: easy, medium, hard
+- 1,876 curated Minecraft build themes
+- Pattern-matching solver with multi-word support
 
 ## 📁 Project Structure
 

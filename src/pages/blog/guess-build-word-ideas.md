@@ -34,7 +34,7 @@ For experienced builders:
 - **Wizard Tower** - Tall tower with magical elements. Stars and mystical touches.
 - **Lost City** - Ruins and ancient architecture. Atmospheric building.
 
-[Browse all building categories →](https://wordgenie.app/guess-build/buildings)
+[Browse all building categories →](https://wordgenie.app/games/guess-build)
 
 ## Strategy for Different Build Types
 
@@ -66,10 +66,10 @@ Lean on magical aesthetics. Glowing blocks, mystical colors, floating elements. 
 
 ## Browse by Theme
 
-[Animal Structures →](https://wordgenie.app/guess-build/animals)  
-[Fantasy & Magic →](https://wordgenie.app/guess-build/fantasy)  
-[Food & Farms →](https://wordgenie.app/guess-build/food)  
-[Geographic Features →](https://wordgenie.app/guess-build/places)  
+[Animal Structures →](https://wordgenie.app/games/guess-build)  
+[Fantasy & Magic →](https://wordgenie.app/games/guess-build)  
+[Food & Farms →](https://wordgenie.app/games/guess-build)  
+[Geographic Features →](https://wordgenie.app/games/guess-build)  
 
 ## Pro Building Secrets
 

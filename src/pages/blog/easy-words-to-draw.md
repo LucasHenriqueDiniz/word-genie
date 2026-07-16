@@ -30,7 +30,7 @@ The most recognizable easy animals to draw are those with distinctive features:
 - **Bird** - Simple wings, small body. Flying poses make it obvious.
 - **Pig** - Round body with a snout. The curly tail is the giveaway.
 
-[Browse more easy animal words](https://wordgenie.app/gartic/animals)
+[Browse more easy animal words](https://wordgenie.app/games/gartic)
 
 ## Common Objects Everyone Recognizes
 
@@ -52,7 +52,7 @@ Food words are fan favorites because everyone eats:
 - **Ice Cream** - Cone with a scoop. The combination is unmistakable.
 - **Banana** - Yellow curved shape. Length matters more than detail.
 
-[Explore all easy food words](https://wordgenie.app/gartic/food)
+[Explore all easy food words](https://wordgenie.app/games/gartic)
 
 ## Pro Tips for Drawing Easy Words Fast
 
@@ -80,9 +80,9 @@ We've organized all easy words by game difficulty:
 - **Easy** (5-10 seconds) - bird, pig, house, phone, ice cream  
 - **Still Easy** (10-15 seconds) - penguin, butterfly, guitar, sandwich
 
-[See all easy animal words →](https://wordgenie.app/gartic/animals)
-[See all easy object words →](https://wordgenie.app/gartic/objects)
-[See all easy food words →](https://wordgenie.app/gartic/food)
+[See all easy animal words →](https://wordgenie.app/games/gartic)
+[See all easy object words →](https://wordgenie.app/games/gartic)
+[See all easy food words →](https://wordgenie.app/games/gartic)
 
 ## Practice Routine for Easy Words
 
@@ -98,8 +98,8 @@ Spend 5 minutes on this warm-up routine:
 
 Once these easy words become automatic, challenge yourself with:
 
-- [Medium difficulty words →](https://wordgenie.app/gartic/objects)
-- [Hard challenge words →](https://wordgenie.app/gartic/characters)
+- [Medium difficulty words →](https://wordgenie.app/games/gartic)
+- [Hard challenge words →](https://wordgenie.app/games/gartic)
 - [Strategy guide →](/blog/gartic-tips-and-strategies)
 
 ## Key Takeaway
