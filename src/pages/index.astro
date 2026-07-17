@@ -5,10 +5,10 @@ import garticWords from '../data/words/gartic-real.json';
 import gtbWords from '../data/words/guess-build-real.json';
 
 const wordCounts = {
-  gartic: garticWords.totalWords,
-  'guess-build': gtbWords.totalWords,
+  gartic: garticWords.languages.pt.totalWords,
+  'guess-build': gtbWords.languages.en.totalWords,
 };
-const totalWords = garticWords.totalWords + gtbWords.totalWords;
+const totalWords = garticWords.languages.pt.totalWords + gtbWords.languages.en.totalWords;
 
 const stats = [
   { value: totalWords.toLocaleString() + '+', label: 'Curated Words', icon: 'database' },

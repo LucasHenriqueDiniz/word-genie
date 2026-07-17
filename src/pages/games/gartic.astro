@@ -3,18 +3,18 @@ import Layout from '../../components/Layout.astro';
 import SimpleSolver from '../../components/SimpleSolver.tsx';
 import garticWordsData from '../../data/words/gartic-real.json';
 
-const allWords = garticWordsData.words;
+const allWords = garticWordsData.languages.pt.words;
 const wordCount = allWords.length.toLocaleString();
 
 const faqs = [
   { q: 'What is Gartic Phone / Gartic.io?', a: 'Gartic Phone and Gartic.io are online drawing-and-guessing games where one player draws a secret word while others try to guess it before time runs out.' },
-  { q: 'How do I use the pattern?', a: 'Type the letters you already know and replace unknown letters with an underscore (_). For example, c__ matches any 3-letter word starting with c, like cat or cup.' },
-  { q: 'Where do these words come from?', a: `The ${wordCount} words in this database are drawn from real Gartic gameplay word lists, so results reflect words that actually appear in the game.` },
+  { q: 'How do I use the pattern?', a: 'Type the letters you already know and replace unknown letters with an underscore (_). For example, c__o matches any 4-letter word starting with c and ending in o, like caro or cabo.' },
+  { q: 'What language are the words in?', a: `This word list is in Portuguese (${wordCount} words), matching the vocabulary used in Brazilian Gartic communities. An English word list is planned for the future.` },
   { q: 'Does this work for every round?', a: 'It works whenever you know at least one letter or the word length. The more letters you have, the fewer (and more accurate) the matches.' }
 ];
 ---
 
-<Layout title="Gartic Solver - Fast Word Matching | Word Genie" description="Use the Gartic solver to match hidden-letter patterns against curated drawing-game words instantly.">
+<Layout title="Gartic Solver (Português) - Fast Word Matching | Word Genie" description="Use the Gartic solver to match hidden-letter patterns against a curated Portuguese drawing-game word list, instantly.">
   <main class="relative min-h-screen overflow-hidden">
     <!-- Animated background -->
     <div class="pointer-events-none absolute inset-0 overflow-hidden">

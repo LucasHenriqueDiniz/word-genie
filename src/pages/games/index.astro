@@ -20,7 +20,7 @@ import gtbWords from '../../data/words/guess-build-real.json';
             <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
             <span class="relative inline-flex h-2 w-2 rounded-full bg-primary"></span>
           </span>
-          {(garticWords.totalWords + gtbWords.totalWords).toLocaleString()}+ words ready
+          {(garticWords.languages.pt.totalWords + gtbWords.languages.en.totalWords).toLocaleString()}+ words ready
         </span>
         <h1 class="mx-auto mt-6 max-w-3xl text-4xl font-extrabold tracking-tight text-on-surface sm:text-5xl lg:text-6xl">
           Choose Your Game
@@ -46,7 +46,7 @@ import gtbWords from '../../data/words/guess-build-real.json';
               </div>
               <span class="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1.5 text-sm font-bold text-white backdrop-blur-sm">
                 <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                {garticWords.totalWords.toLocaleString()} words
+                {garticWords.languages.pt.totalWords.toLocaleString()} words
               </span>
             </div>
 
@@ -72,7 +72,7 @@ import gtbWords from '../../data/words/guess-build-real.json';
               </div>
               <span class="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1.5 text-sm font-bold text-white backdrop-blur-sm">
                 <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                {gtbWords.totalWords.toLocaleString()} themes
+                {gtbWords.languages.en.totalWords.toLocaleString()} themes
               </span>
             </div>
 

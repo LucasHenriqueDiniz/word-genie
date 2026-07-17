@@ -3,13 +3,13 @@ import Layout from '../../components/Layout.astro';
 import SimpleSolver from '../../components/SimpleSolver.tsx';
 import gtbWordsData from '../../data/words/guess-build-real.json';
 
-const allWords = gtbWordsData.words;
+const allWords = gtbWordsData.languages.en.words;
 const wordCount = allWords.length.toLocaleString();
 
 const faqs = [
   { q: 'What is Guess The Build?', a: 'Guess The Build is a popular Hypixel Minecraft minigame where one player builds a secret theme and others guess what it is from the structure and revealed letters.' },
   { q: 'How do I match multi-word themes?', a: 'Include a space where the theme has a space. For example, tree h____ matches a two-word theme like "tree house" while keeping the second word partially hidden.' },
-  { q: 'Where do these words come from?', a: `The ${wordCount} themes in this database are drawn from real Guess The Build word lists, covering buildings, fantasy, food, objects, and more.` },
+  { q: 'What language are the themes in?', a: `This word list is in English (${wordCount} themes), covering buildings, fantasy, food, objects, and more. A Portuguese word list is planned for the future.` },
   { q: 'Does this work mid-round?', a: 'Yes. Update the pattern as more letters are revealed and the match list narrows automatically in real time.' }
 ];
 ---
