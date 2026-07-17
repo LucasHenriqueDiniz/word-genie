@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface SimpleSolverProps {
   words: string[];
@@ -17,111 +18,202 @@ export default function SimpleSolver({
 }: SimpleSolverProps) {
   const [pattern, setPattern] = useState('');
   const [copiedWord, setCopiedWord] = useState<string | null>(null);
+  const [showResults, setShowResults] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
   const cleanPattern = pattern.trim().toLowerCase();
+
+  useEffect(() => {
+    const t = setTimeout(() => inputRef.current?.focus(), 300);
+    return () => clearTimeout(t);
+  }, []);
 
   const matches = useMemo(() => {
     if (!cleanPattern) return [];
-
     return words
       .filter(word => {
-        const normalizedWord = word.toLowerCase();
-        if (normalizedWord.length !== cleanPattern.length) return false;
+        const w = word.toLowerCase();
+        if (w.length !== cleanPattern.length) return false;
         for (let i = 0; i < cleanPattern.length; i++) {
-          if (cleanPattern[i] !== '_' && cleanPattern[i] !== normalizedWord[i]) {
-            return false;
-          }
+          if (cleanPattern[i] !== '_' && cleanPattern[i] !== ' ' && cleanPattern[i] !== w[i]) return false;
         }
         return true;
       })
       .slice(0, 200);
   }, [cleanPattern, words]);
 
-  const accentClasses = accent === 'orange'
-    ? {
-        ring: 'focus-within:border-orange-400',
-        pill: 'bg-orange-100 text-orange-800',
-        result: 'bg-orange-50 border-orange-200 text-orange-950 hover:bg-orange-100 hover:border-orange-300',
-      }
-    : {
-        ring: 'focus-within:border-blue-400',
-        pill: 'bg-blue-100 text-blue-800',
-        result: 'bg-blue-50 border-blue-200 text-blue-950 hover:bg-blue-100 hover:border-blue-300',
-      };
+  useEffect(() => {
+    if (cleanPattern) setShowResults(true);
+    else setShowResults(false);
+  }, [cleanPattern]);
+
+  const accentColors = accent === 'orange'
+    ? { text: 'text-tertiary', bg: 'bg-tertiary', bgLight: 'bg-tertiary/10', border: 'border-tertiary', ring: 'focus-within:border-tertiary', glow: 'shadow-[0_0_30px_rgba(146,71,0,0.15)]', gradient: 'from-tertiary/5', hoverBgLight: 'hover:bg-tertiary/10', hoverBorder: 'hover:border-tertiary/40' }
+    : { text: 'text-primary', bg: 'bg-primary', bgLight: 'bg-primary/10', border: 'border-primary', ring: 'focus-within:border-primary', glow: 'shadow-[0_0_30px_rgba(0,88,190,0.15)]', gradient: 'from-primary/5', hoverBgLight: 'hover:bg-primary/10', hoverBorder: 'hover:border-primary/40' };
 
   const copyWord = async (word: string) => {
     await navigator.clipboard.writeText(word);
     setCopiedWord(word);
-    window.setTimeout(() => setCopiedWord(null), 1200);
+    setTimeout(() => setCopiedWord(null), 1200);
   };
 
+  const tiles = cleanPattern.split('');
+
   return (
-    <div data-game={game} className="w-full">
-      <div
-        className={`flex items-center gap-3 rounded-2xl border-2 border-slate-200 bg-white px-5 py-4 shadow-md transition-colors focus-within:shadow-lg sm:px-7 sm:py-5 ${accentClasses.ring}`}
+    <div className="w-full">
+      {/* Input */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
+        className={`relative rounded-3xl border-2 border-outline-variant bg-surface-container-lowest/95 backdrop-blur-xl px-6 py-5 transition-all duration-300 ${accentColors.ring} ${accentColors.glow} focus-within:scale-[1.01] sm:px-10 sm:py-7`}
       >
-        <svg className="h-7 w-7 flex-none text-slate-400 sm:h-8 sm:w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
-        </svg>
-        <input
-          type="text"
-          value={pattern}
-          onChange={(event) => setPattern(event.target.value.toLowerCase())}
-          placeholder={placeholder}
-          autoFocus
-          aria-label={label}
-          className="min-w-0 flex-1 bg-transparent font-mono text-2xl font-bold tracking-widest text-slate-950 outline-none placeholder:text-slate-300 sm:text-3xl"
-        />
-        <span className={`hidden flex-none items-center rounded-full px-3 py-1.5 text-sm font-bold sm:inline-flex ${accentClasses.pill}`}>
-          {words.length.toLocaleString()}
-        </span>
-        {pattern && (
-          <button
-            type="button"
-            onClick={() => setPattern('')}
-            aria-label="Clear pattern"
-            className="flex-none rounded-full p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+        <div className="flex items-center gap-4">
+          <motion.div
+            animate={{ scale: cleanPattern ? 1 : 0.85 }}
+            className={`grid h-12 w-12 flex-none place-items-center rounded-2xl ${accentColors.bgLight} ${accentColors.text} sm:h-14 sm:w-14`}
           >
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            <svg className="h-6 w-6 sm:h-7 sm:w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
             </svg>
-          </button>
-        )}
-      </div>
+          </motion.div>
 
-      <p className="mt-3 px-1 text-sm text-slate-500">
-        Use <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono font-bold text-slate-700">_</code> for hidden letters
-        {game === 'guess-the-build' ? ', spaces count for multi-word themes' : ''}.
-      </p>
+          <input
+            ref={inputRef}
+            type="text"
+            value={pattern}
+            onChange={(e) => setPattern(e.target.value.toLowerCase())}
+            placeholder={placeholder}
+            aria-label={label}
+            className="min-w-0 flex-1 bg-transparent font-mono text-2xl font-bold tracking-[0.15em] text-on-surface outline-none placeholder:text-on-surface/25 sm:text-4xl"
+            autoComplete="off"
+            spellCheck="false"
+          />
 
-      {cleanPattern && (
-        <div className="mt-6">
-          {matches.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-6 py-8 text-center">
-              <p className="font-bold text-slate-700">No matches for "{cleanPattern}"</p>
-              <p className="mt-1 text-sm text-slate-500">Try replacing an uncertain letter with an underscore.</p>
-            </div>
-          ) : (
-            <>
-              <p className="mb-3 px-1 text-sm font-bold text-slate-500">
-                {matches.length} match{matches.length !== 1 ? 'es' : ''}
-              </p>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                {matches.map((word) => (
-                  <button
-                    key={word}
-                    type="button"
-                    onClick={() => copyWord(word)}
-                    className={`min-h-14 rounded-xl border px-3 py-3 text-center font-black uppercase tracking-wide transition ${accentClasses.result}`}
-                    title="Click to copy"
+          <div className="flex flex-none items-center gap-2">
+            <span className={`hidden rounded-full ${accentColors.bgLight} ${accentColors.text} px-3 py-1.5 text-xs font-bold sm:inline-block`}>
+              {words.length.toLocaleString()}
+            </span>
+            {pattern && (
+              <button
+                onClick={() => setPattern('')}
+                className={`rounded-full p-2 ${accentColors.text} transition ${accentColors.hoverBgLight}`}
+                aria-label="Clear"
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Letter tiles preview */}
+        <AnimatePresence>
+          {cleanPattern && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden"
+            >
+              <div className="mt-5 flex flex-wrap justify-center gap-1.5 sm:gap-2">
+                {tiles.map((char, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: -10, rotateX: -90 }}
+                    animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                    transition={{ delay: i * 0.03, duration: 0.3 }}
+                    className={`grid h-10 w-10 place-items-center rounded-lg font-mono text-lg font-bold uppercase sm:h-12 sm:w-12 sm:text-xl ${
+                      char !== '_' && char !== ' '
+                        ? `${accentColors.bgLight} ${accentColors.text} border-2 ${accentColors.border}`
+                        : 'border-2 border-dashed border-outline-variant text-on-surface/30'
+                    }`}
                   >
-                    <span className="block truncate">{copiedWord === word ? 'Copied' : word}</span>
-                  </button>
+                    {char === '_' ? '_' : char === ' ' ? '·' : char}
+                  </motion.div>
                 ))}
               </div>
-            </>
+            </motion.div>
           )}
-        </div>
-      )}
+        </AnimatePresence>
+      </motion.div>
+
+      {/* Helper text */}
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4 }}
+        className="mt-4 text-center text-sm text-on-surface-variant"
+      >
+        Use <code className={`rounded ${accentColors.bgLight} px-1.5 py-0.5 font-mono font-bold ${accentColors.text}`}>_</code> for hidden letters
+        {game === 'guess-the-build' ? ' · spaces for multi-word themes' : ''}
+      </motion.p>
+
+      {/* Results */}
+      <AnimatePresence mode="wait">
+        {showResults && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="mt-8"
+          >
+            {matches.length === 0 ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="rounded-2xl border-2 border-dashed border-outline-variant bg-surface-container-low/50 px-6 py-12 text-center"
+              >
+                <div className={`mx-auto mb-3 grid h-14 w-14 place-items-center rounded-full ${accentColors.bgLight} ${accentColors.text}`}>
+                  <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <p className="text-lg font-bold text-on-surface">No matches for "{cleanPattern}"</p>
+                <p className="mt-1 text-sm text-on-surface-variant">Try replacing an uncertain letter with an underscore.</p>
+              </motion.div>
+            ) : (
+              <>
+                <div className="mb-4 flex items-center justify-center gap-3">
+                  <span className={`inline-flex items-center gap-1.5 rounded-full ${accentColors.bgLight} ${accentColors.text} px-4 py-1.5 text-sm font-bold`}>
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    {matches.length} match{matches.length !== 1 ? 'es' : ''}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+                  {matches.map((word, i) => (
+                    <motion.button
+                      key={word}
+                      initial={{ opacity: 0, y: 20, scale: 0.9 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ delay: Math.min(i * 0.02, 0.5), duration: 0.3, ease: 'easeOut' }}
+                      whileHover={{ scale: 1.05, y: -2 }}
+                      whileTap={{ scale: 0.97 }}
+                      onClick={() => copyWord(word)}
+                      className={`group relative min-h-16 overflow-hidden rounded-2xl border border-outline-variant/50 bg-surface-container-lowest px-3 py-4 text-center transition-colors ${accentColors.hoverBgLight} ${accentColors.hoverBorder}`}
+                      title="Click to copy"
+                    >
+                      <span className="block truncate font-mono text-base font-extrabold uppercase tracking-wider text-on-surface transition-colors group-hover:text-on-surface sm:text-lg">
+                        {copiedWord === word ? '✓ Copied' : word}
+                      </span>
+                      {copiedWord === word && (
+                        <motion.div
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          className={`absolute bottom-0 left-0 h-1 w-full ${accentColors.bg}`}
+                        />
+                      )}
+                    </motion.button>
+                  ))}
+                </div>
+              </>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

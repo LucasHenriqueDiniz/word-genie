@@ -1,111 +1,93 @@
 ---
 import Layout from '../components/Layout.astro';
 import { games } from '../data/games';
+import garticWords from '../data/words/gartic-real.json';
+import gtbWords from '../data/words/guess-build-real.json';
 
-const features = [
-  {
-    title: "15,000+ Word Database",
-    desc: "Hand-curated vocabulary specifically optimized for Gartic Phone and Hypixel Guess The Build patterns.",
-    icon: "database"
-  },
-  {
-    title: "Instant Pattern Matching",
-    desc: "Real-time results as you type. Zero lag performance designed for competitive speed runs.",
-    icon: "zap"
-  },
-  {
-    title: "Free & No Account",
-    desc: "Professional-grade tools with zero cost, zero ads, zero tracking beyond analytics.",
-    icon: "unlock"
-  }
-];
+const wordCounts = {
+  gartic: garticWords.totalWords,
+  'guess-build': gtbWords.totalWords,
+};
+const totalWords = garticWords.totalWords + gtbWords.totalWords;
 
 const stats = [
-  { value: "15k+", label: "Curated Words" },
-  { value: "6k+", label: "Daily Users" },
-  { value: "< 50ms", label: "Response Time" },
-  { value: "100%", label: "Free Forever" }
+  { value: totalWords.toLocaleString() + '+', label: 'Curated Words', icon: 'database' },
+  { value: '< 50ms', label: 'Response Time', icon: 'zap' },
+  { value: '100%', label: 'Free Forever', icon: 'unlock' },
+  { value: '0', label: 'Ads or Trackers', icon: 'shield' },
+];
+
+const steps = [
+  { num: '01', title: 'Pick Your Game', desc: 'Choose between Gartic Phone or Guess The Build. Each has its own curated word database.' },
+  { num: '02', title: 'Type The Pattern', desc: 'Enter the letters you can see on screen. Use underscores for hidden slots. Spaces for multi-word themes.' },
+  { num: '03', title: 'Get Instant Matches', desc: 'Results appear as you type. Click any word to copy it. Win the round.' },
 ];
 ---
 
 <Layout title="Word Genie - Ultra-Fast Word Solver for Gartic & Guess The Build">
   <!-- Hero -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-surface via-surface to-primary/5 py-20 lg:py-28">
-    <!-- Background pattern -->
-    <div class="absolute inset-0 opacity-30">
-      <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
-      <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-secondary/10 rounded-full blur-3xl"></div>
+  <section class="relative flex min-h-[92vh] items-center overflow-hidden">
+    <div class="pointer-events-none absolute inset-0">
+      <div class="absolute -top-40 left-1/4 h-[28rem] w-[28rem] animate-blob rounded-full bg-primary/10 blur-3xl"></div>
+      <div class="absolute top-1/2 -right-20 h-96 w-96 animate-blob-slow rounded-full bg-tertiary/10 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/3 h-80 w-80 animate-blob rounded-full bg-primary/5 blur-3xl"></div>
     </div>
 
-    <div class="container-main relative z-10">
-      <div class="max-w-4xl mx-auto text-center">
-        <!-- Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-semibold mb-8">
+    <div class="container-main relative z-10 py-20 text-center">
+      <div class="animate-in">
+        <span class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-bold text-primary">
           <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-primary"></span>
           </span>
-          Now Optimized for Hypixel 2.0
-        </div>
+          {totalWords.toLocaleString()}+ words · Real-time matching
+        </span>
 
-        <!-- Headline -->
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-on-surface mb-6">
-          Dominate Word Games with
-          <span class="text-gradient"> Intelligent Matches</span>
+        <h1 class="mx-auto mt-8 max-w-4xl text-5xl font-extrabold leading-[1.05] tracking-tight text-on-surface sm:text-6xl lg:text-7xl">
+          Win word games with
+          <span class="text-gradient"> instant pattern matching</span>
         </h1>
 
-        <!-- Subheadline -->
-        <p class="text-lg sm:text-xl text-on-surface-variant max-w-2xl mx-auto mb-10 leading-relaxed">
-          The precision word solver for Gartic Phone and Guess The Build.
-          Real-time pattern matching against 15,000+ curated terms.
-          Built for speed, designed for winning.
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-on-surface-variant sm:text-xl">
+          The precision solver for Gartic Phone and Guess The Build. Type the letters you see, get matches in milliseconds. Built for the round timer.
         </p>
 
-        <!-- CTA Buttons -->
-        <div class="flex flex-wrap justify-center gap-4 mb-16">
-          <a href="/games" class="btn btn-primary btn-lg">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a href="/games" class="btn btn-primary btn-lg group">
             Launch Solver
+            <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
           </a>
-          <a href="#how-it-works" class="btn btn-secondary btn-lg">
-            How It Works
-          </a>
+          <a href="#how" class="btn btn-secondary btn-lg">See How It Works</a>
         </div>
+      </div>
 
-        <!-- Preview Card -->
-        <div class="max-w-lg mx-auto">
-          <div class="bg-surface-container-lowest rounded-2xl border border-outline-variant/50 shadow-lg p-6 text-left">
-            <div class="flex items-center justify-between text-xs text-on-surface-variant mb-4">
-              <span class="font-medium">Pattern: G_N_E</span>
-              <span class="px-2 py-0.5 bg-success/10 text-success rounded-full font-semibold">Live</span>
+      <!-- Live preview mockup -->
+      <div class="animate-in mx-auto mt-16 max-w-lg" style="animation-delay: 0.3s">
+        <div class="rounded-3xl border border-outline-variant/40 bg-surface-container-lowest/80 p-6 text-left shadow-[0_8px_40px_rgba(0,0,0,0.08)] backdrop-blur-xl">
+          <div class="mb-4 flex items-center justify-between text-xs">
+            <span class="font-mono font-bold tracking-widest text-on-surface-variant">PATTERN: G_N_E</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 font-bold text-success">
+              <span class="h-1.5 w-1.5 rounded-full bg-success"></span> LIVE
+            </span>
+          </div>
+          <div class="mb-4 flex justify-center gap-2">
+            {['G', '_', 'N', '_'].map((l) => (
+              <div class:list={[
+                "grid h-12 w-12 place-items-center rounded-xl font-mono text-2xl font-bold",
+                l !== '_' ? "bg-primary/10 border-2 border-primary text-primary" : "border-2 border-dashed border-outline-variant text-on-surface/30"
+              ]}>{l}</div>
+            ))}
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between rounded-xl bg-primary/5 px-4 py-3">
+              <span class="font-mono text-lg font-extrabold uppercase tracking-widest text-primary">GENIE</span>
+              <span class="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-white">98% MATCH</span>
             </div>
-
-            <!-- Letter tiles -->
-            <div class="flex justify-center gap-2 mb-4">
-              {['G', '_', 'N', '_'].map((l, i) => (
-                <div class:list={[
-                  "w-14 h-14 flex items-center justify-center text-2xl font-bold rounded-lg",
-                  l !== '_'
-                    ? "bg-primary/10 border-2 border-primary text-primary"
-                    : "bg-surface-container border-2 border-dashed border-outline-variant text-on-surface/40"
-                ]}>
-                  {l}
-                </div>
-              ))}
-            </div>
-
-            <!-- Results -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between p-3 bg-primary/5 border border-primary/30 rounded-lg">
-                <span class="font-bold tracking-widest text-primary uppercase">GENIE</span>
-                <span class="text-xs bg-primary text-white px-2 py-0.5 rounded font-bold">98% Match</span>
-              </div>
-              <div class="flex items-center justify-between p-3 bg-surface-container rounded-lg">
-                <span class="font-medium tracking-widest text-on-surface-variant uppercase">GENOME</span>
-                <span class="text-xs text-on-surface-variant">4 letters</span>
-              </div>
+            <div class="flex items-center justify-between rounded-xl bg-surface-container px-4 py-3">
+              <span class="font-mono text-lg font-bold uppercase tracking-widest text-on-surface-variant">GENOME</span>
+              <span class="text-xs text-on-surface-variant">4 letters</span>
             </div>
           </div>
         </div>
@@ -114,105 +96,79 @@ const stats = [
   </section>
 
   <!-- Stats -->
-  <section class="py-12 bg-surface-container-low border-y border-outline-variant/30">
+  <section class="border-y border-outline-variant/30 bg-surface-container-low py-14">
+    <div class="container-main grid grid-cols-2 gap-8 md:grid-cols-4">
+      {stats.map((s) => (
+        <div class="text-center">
+          <div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-primary/10 text-primary">
+            {s.icon === 'database' && <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 4 4 8 4s8-2 8-4V7M4 7c0 2 4 4 8 4s8-2 8-4M4 7c0-2 4-4 8-4s8 2 8 4m0 5c0 2-4 4-8 4s-8-2-8-4" /></svg>}
+            {s.icon === 'zap' && <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>}
+            {s.icon === 'unlock' && <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" /></svg>}
+            {s.icon === 'shield' && <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>}
+          </div>
+          <div class="text-3xl font-extrabold tracking-tight text-on-surface lg:text-4xl">{s.value}</div>
+          <div class="mt-1 text-sm font-medium text-on-surface-variant">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how" class="py-24">
     <div class="container-main">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-        {stats.map(stat => (
-          <div class="text-center">
-            <div class="text-3xl lg:text-4xl font-extrabold text-primary mb-1">{stat.value}</div>
-            <div class="text-sm text-on-surface-variant font-medium">{stat.label}</div>
+      <div class="mx-auto mb-16 max-w-2xl text-center">
+        <h2 class="text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">How It Works</h2>
+        <p class="mt-4 text-lg text-on-surface-variant">Three steps from stuck to winning. No signup, no learning curve.</p>
+      </div>
+      <div class="grid gap-8 md:grid-cols-3">
+        {steps.map((step, i) => (
+          <div class="animate-in relative" style={`animation-delay: ${i * 0.15}s`}>
+            <div class="mb-4 text-6xl font-extrabold text-primary/15">{step.num}</div>
+            <h3 class="mb-3 text-xl font-bold text-on-surface">{step.title}</h3>
+            <p class="text-on-surface-variant">{step.desc}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Features -->
-  <section class="py-20 lg:py-24">
+  <!-- Game Cards -->
+  <section class="py-24">
     <div class="container-main">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl lg:text-4xl font-bold tracking-tight mb-4">Why Word Genie?</h2>
-        <p class="text-on-surface-variant max-w-xl mx-auto">
-          Built by gamers, for gamers. No fluff, just results.
-        </p>
+      <div class="mx-auto mb-16 max-w-2xl text-center">
+        <h2 class="text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">Choose Your Game</h2>
+        <p class="mt-4 text-lg text-on-surface-variant">Each solver is tuned for its platform's vocabulary and patterns.</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
-        {features.map(f => (
-          <div class="text-center">
-            <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-5 text-primary">
-              {f.icon === 'database' && (
-                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 4 4 8 4s8-2 8-4V7M4 7c0 2 4 4 8 4s8-2 8-4M4 7c0-2 4-4 8-4s8 2 8 4m0 5c0 2-4 4-8 4s-8-2-8-4" />
-                </svg>
-              )}
-              {f.icon === 'zap' && (
-                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              )}
-              {f.icon === 'unlock' && (
-                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z" />
-                </svg>
-              )}
-            </div>
-            <h3 class="text-xl font-bold mb-3">{f.title}</h3>
-            <p class="text-on-surface-variant text-sm leading-relaxed">{f.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Game Engines -->
-  <section id="how-it-works" class="py-20 lg:py-24 bg-surface-container-low">
-    <div class="container-main">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl lg:text-4xl font-bold tracking-tight mb-4">Select Your Game</h2>
-        <p class="text-on-surface-variant max-w-xl mx-auto">
-          Each engine is fine-tuned for its platform's unique vocabulary and patterns.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+      <div class="grid gap-6 md:grid-cols-2 lg:gap-8">
         {games.map((game, i) => (
-          <a
-            href={`/games/${game.slug}`}
-            class="group block bg-surface rounded-2xl border border-outline-variant/50 hover:border-primary/50 hover:shadow-lg transition-all duration-300 p-8"
-          >
-            <div class="flex items-start justify-between mb-6">
-              <div class:list={[
-                "w-14 h-14 rounded-xl flex items-center justify-center",
-                i === 0 ? "bg-primary text-white" : "bg-tertiary text-white"
-              ]}>
-                {i === 0 ? (
-                  <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                  </svg>
-                ) : (
-                  <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                  </svg>
-                )}
+          <a href={`/games/${game.slug}`} class="group relative overflow-hidden rounded-3xl border border-outline-variant/40 bg-surface-container-lowest p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.12)] lg:p-10">
+            <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full blur-3xl transition-transform duration-700 group-hover:scale-150" class:list={[i === 0 ? 'bg-primary/10' : 'bg-tertiary/10']}></div>
+
+            <div class="relative z-10">
+              <div class="mb-6 flex items-center justify-between">
+                <div class:list={["grid h-16 w-16 place-items-center rounded-2xl text-white shadow-lg", i === 0 ? "bg-primary" : "bg-tertiary"]}>
+                  {i === 0
+                    ? <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                    : <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                  }
+                </div>
+                <span class="rounded-full bg-surface-container px-3 py-1 text-xs font-bold text-on-surface-variant">
+                  {wordCounts[game.slug as keyof typeof wordCounts].toLocaleString()} words
+                </span>
               </div>
-              <span class="text-xs font-bold text-on-surface-variant bg-surface-container px-2 py-1 rounded">
-                {i === 0 ? "4,187 words" : "1,876 words"}
-              </span>
-            </div>
 
-            <h3 class="text-2xl font-bold mb-3 group-hover:text-primary transition-colors">{game.name}</h3>
-            <p class="text-on-surface-variant text-sm leading-relaxed mb-6">
-              {i === 0
-                ? "Optimized for Gartic.io and Gartic Phone. Multi-language patterns and fast theme-aware matching."
-                : "Engineered for Hypixel and building competitions. Visual-noun associations and creative build terminology."}
-            </p>
+              <h3 class="mb-3 text-2xl font-extrabold tracking-tight text-on-surface transition-colors group-hover:text-primary">{game.name}</h3>
+              <p class="mb-6 text-on-surface-variant">
+                {i === 0
+                  ? 'Optimized for Gartic.io and Gartic Phone. Multi-language patterns and fast theme-aware matching.'
+                  : 'Engineered for Hypixel and Minecraft builds. Creative building vocabulary and multi-word theme support.'}
+              </p>
 
-            <div class="flex items-center gap-2 text-primary font-semibold">
-              Start Solving
-              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+              <div class:list={["flex items-center gap-2 font-bold transition-all group-hover:gap-4", i === 0 ? "text-primary" : "text-tertiary"]}>
+                Start Solving
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              </div>
             </div>
           </a>
         ))}
@@ -220,20 +176,20 @@ const stats = [
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="py-20 lg:py-24">
+  <!-- Final CTA -->
+  <section class="py-24">
     <div class="container-narrow text-center">
-      <h2 class="text-3xl lg:text-4xl font-bold tracking-tight mb-4">Ready to Win?</h2>
-      <p class="text-on-surface-variant mb-8 max-w-lg mx-auto">
-        No signup. No ads. No waiting. Just instant results.
-      </p>
-      <a href="/games" class="btn btn-primary btn-lg">
-        Get Started Free
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-        </svg>
-      </a>
+      <div class="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/5 via-surface to-tertiary/5 p-12 lg:p-16">
+        <div class="pointer-events-none absolute -top-20 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"></div>
+        <div class="relative z-10">
+          <h2 class="text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">Ready to Win?</h2>
+          <p class="mx-auto mt-4 max-w-lg text-lg text-on-surface-variant">No signup. No ads. No waiting. Just instant results.</p>
+          <a href="/games" class="btn btn-primary btn-lg mt-8 group">
+            Get Started Free
+            <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </Layout>
-

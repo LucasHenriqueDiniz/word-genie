@@ -1,115 +1,101 @@
 ---
 import Layout from '../../components/Layout.astro';
 
-const title = 'Word Genie Blog | Tips, Strategies & Drawing Guides | Word Genie';
-const description = 'Read tips, strategies, and guides for mastering Gartic and Guess The Build games. Improve your drawing and building skills!';
+const title = 'Word Genie Blog | Tips, Strategies & Drawing Guides';
+const description = 'Read tips, strategies, and guides for mastering Gartic and Guess The Build games.';
 
 const posts = [
-  {
-    title: 'Easy Words to Draw in Gartic: Complete Guide',
-    description: 'Master the simplest animal, object, and food words to win more games. Perfect for beginners and warm-up rounds.',
-    slug: 'easy-words-to-draw',
-    date: '2026-06-26',
-    category: 'Gartic',
-    readTime: '5 min read',
-  },
-  {
-    title: 'Hard Gartic Words: Challenge Yourself with Complex Drawings',
-    description: 'Take your drawing skills to the next level with difficult animal, object, and food words that separate pros from beginners.',
-    slug: 'hard-words-to-draw',
-    date: '2026-06-25',
-    category: 'Gartic',
-    readTime: '6 min read',
-  },
-  {
-    title: 'How to Win More Games: Gartic Tips & Strategies',
-    description: 'Proven strategies for drawing faster, guessing better, and dominating your Gartic games. Tips for every skill level.',
-    slug: 'gartic-tips-and-strategies',
-    date: '2026-06-24',
-    category: 'Gartic',
-    readTime: '8 min read',
-  },
-  {
-    title: 'Guess The Build Mastery: Best Words & Building Ideas',
-    description: 'Discover the top Minecraft building ideas and structures that win games. From simple to expert, find your next build.',
-    slug: 'guess-build-word-ideas',
-    date: '2026-06-23',
-    category: 'Guess The Build',
-    readTime: '7 min read',
-  },
-  {
-    title: 'Improve Your Drawing Game Skills: The Complete Guide',
-    description: 'Master the fundamentals of drawing games. Learn speed techniques, common mistakes, and how to practice effectively.',
-    slug: 'improve-drawing-game-skills',
-    date: '2026-06-22',
-    category: 'General',
-    readTime: '9 min read',
-  },
+  { title: 'Easy Words to Draw in Gartic: Complete Guide', description: 'Master the simplest animal, object, and food words to win more games. Perfect for beginners and warm-up rounds.', slug: 'easy-words-to-draw', date: '2026-06-26', category: 'Gartic', readTime: '5 min read', emoji: '1' },
+  { title: 'Hard Gartic Words: Challenge Yourself with Complex Drawings', description: 'Take your drawing skills to the next level with difficult words that separate pros from beginners.', slug: 'hard-words-to-draw', date: '2026-06-25', category: 'Gartic', readTime: '6 min read', emoji: '2' },
+  { title: 'How to Win More Games: Gartic Tips & Strategies', description: 'Proven strategies for drawing faster, guessing better, and dominating your Gartic games.', slug: 'gartic-tips-and-strategies', date: '2026-06-24', category: 'Gartic', readTime: '8 min read', emoji: '3' },
+  { title: 'Guess The Build Mastery: Best Words & Building Ideas', description: 'Discover the top Minecraft building ideas and structures that win games.', slug: 'guess-build-word-ideas', date: '2026-06-23', category: 'Guess The Build', readTime: '7 min read', emoji: '4' },
+  { title: 'Improve Your Drawing Game Skills: The Complete Guide', description: 'Master the fundamentals of drawing games. Learn speed techniques, common mistakes, and how to practice.', slug: 'improve-drawing-game-skills', date: '2026-06-22', category: 'General', readTime: '9 min read', emoji: '5' },
 ];
+
+const categoryStyles: Record<string, string> = {
+  'Gartic': 'bg-primary/10 text-primary border-primary/20',
+  'Guess The Build': 'bg-tertiary/10 text-tertiary border-tertiary/20',
+  'General': 'bg-surface-container text-on-surface-variant border-outline-variant',
+};
 ---
 
 <Layout title={title} description={description}>
-  <div class="container-main py-4 text-sm">
-    <a href="/" class="text-blue-600 hover:underline">Home</a> /
-    <span class="text-gray-600 ml-2">Blog</span>
-  </div>
-
-  <!-- Header -->
-  <section class="bg-gradient-to-br from-indigo-600 to-purple-600 text-white py-16">
-    <div class="container-main">
-      <h1 class="text-5xl font-bold mb-4">📚 Word Genie Blog</h1>
-      <p class="text-xl text-indigo-100 max-w-2xl">
-        Tips, strategies, and guides to master Gartic and Guess The Build. Improve your skills and dominate every game!
-      </p>
+  <!-- Hero -->
+  <section class="relative overflow-hidden py-24 lg:py-32">
+    <div class="pointer-events-none absolute inset-0">
+      <div class="absolute -top-20 left-1/4 h-96 w-96 animate-blob rounded-full bg-primary/10 blur-3xl"></div>
+      <div class="absolute bottom-0 right-1/4 h-80 w-80 animate-blob-slow rounded-full bg-tertiary/10 blur-3xl"></div>
+    </div>
+    <div class="container-main relative z-10 max-w-3xl text-center">
+      <div class="animate-in">
+        <span class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-bold text-primary">Tips & Guides</span>
+        <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-on-surface sm:text-5xl lg:text-6xl">
+          Level Up Your Game
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-on-surface-variant sm:text-xl">
+          Strategies, word lists, and guides to help you master Gartic Phone and Guess The Build.
+        </p>
+      </div>
     </div>
   </section>
 
-  <!-- Posts -->
-  <div class="container-main py-16">
-    <div class="grid md:grid-cols-1 gap-8">
-      {posts.map((post) => (
-        <a href={`/blog/${post.slug}`} class="group">
-          <article class="card hover:shadow-lg transition border-l-4 border-blue-600 bg-white">
-            <div class="flex flex-col md:flex-row gap-6">
-              <div class="flex-1">
-                <div class="flex items-center gap-3 mb-3">
-                  <span class={`text-xs font-bold px-3 py-1 rounded-full ${
-                    post.category === 'Gartic' ? 'bg-blue-100 text-blue-700' :
-                    post.category === 'Guess The Build' ? 'bg-orange-100 text-orange-700' :
-                    'bg-gray-100 text-gray-700'
-                  }`}>
-                    {post.category}
-                  </span>
-                  <span class="text-xs text-gray-500">{post.readTime}</span>
-                </div>
-                <h2 class="text-2xl font-bold mb-3 group-hover:text-blue-600 transition">
-                  {post.title}
-                </h2>
-                <p class="text-gray-600 mb-4">
-                  {post.description}
-                </p>
-                <div class="flex items-center justify-between">
-                  <time class="text-sm text-gray-500">{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
-                  <span class="text-blue-600 font-bold group-hover:translate-x-2 transition">Read →</span>
-                </div>
+  <!-- Posts Grid -->
+  <section class="pb-24">
+    <div class="container-main max-w-5xl">
+      <div class="grid gap-6 md:grid-cols-2 lg:gap-8">
+        {posts.map((post, i) => (
+          <a href={`/blog/${post.slug}`} class="group relative flex flex-col overflow-hidden rounded-3xl border border-outline-variant/40 bg-surface-container-lowest p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.1)] lg:p-10">
+            <!-- Number watermark -->
+            <div class="pointer-events-none absolute -right-4 -top-8 select-none text-[8rem] font-extrabold leading-none text-on-surface/5 transition-colors group-hover:text-primary/10">
+              {post.emoji}
+            </div>
+
+            <div class="relative z-10 flex flex-1 flex-col">
+              <div class="mb-4 flex items-center gap-3">
+                <span class={`rounded-full border px-3 py-1 text-xs font-bold ${categoryStyles[post.category] ?? categoryStyles['General']}`}>
+                  {post.category}
+                </span>
+                <span class="text-xs text-on-surface-variant">{post.readTime}</span>
+              </div>
+
+              <h2 class="mb-3 text-xl font-extrabold tracking-tight text-on-surface transition-colors group-hover:text-primary sm:text-2xl">
+                {post.title}
+              </h2>
+
+              <p class="mb-6 flex-1 text-on-surface-variant">
+                {post.description}
+              </p>
+
+              <div class="flex items-center justify-between">
+                <time class="text-sm text-on-surface-variant">
+                  {new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                </time>
+                <span class="flex items-center gap-1 font-bold text-primary transition-all group-hover:gap-3">
+                  Read
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                </span>
               </div>
             </div>
-          </article>
-        </a>
-      ))}
+          </a>
+        ))}
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- CTA -->
-  <section class="bg-blue-50 py-12 rounded-lg mt-8">
-    <div class="container-main text-center">
-      <h2 class="text-3xl font-bold mb-4">Want More Tips?</h2>
-      <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
-        Follow our blog for weekly tips, strategies, and guides to improve your game skills. Check back soon for more articles!
-      </p>
-      <a href="/games" class="btn btn-primary">
-        Back to Word Lists
-      </a>
+  <section class="pb-24">
+    <div class="container-narrow text-center">
+      <div class="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/5 via-surface to-tertiary/5 p-12">
+        <div class="pointer-events-none absolute -top-20 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"></div>
+        <div class="relative z-10">
+          <h2 class="text-2xl font-extrabold tracking-tight text-on-surface sm:text-3xl">Want More Tips?</h2>
+          <p class="mx-auto mt-3 max-w-lg text-on-surface-variant">Follow our blog for weekly tips and guides. Check back soon for more articles!</p>
+          <a href="/games" class="btn btn-primary mt-6 group">
+            Try The Solver
+            <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </Layout>

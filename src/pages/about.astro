@@ -1,113 +1,136 @@
 ---
 import Layout from '../components/Layout.astro';
+import garticWords from '../data/words/gartic-real.json';
+import gtbWords from '../data/words/guess-build-real.json';
 
 const title = 'About Word Genie | Our Mission & Story';
 const description = 'Learn about Word Genie, our mission to help gaming communities, and why we created this tool.';
+
+const features = [
+  { icon: 'database', title: 'Curated Word Databases', desc: `${garticWords.totalWords.toLocaleString()} Gartic words and ${gtbWords.totalWords.toLocaleString()} Guess The Build themes, sourced from real gameplay.` },
+  { icon: 'zap', title: 'Instant Pattern Solving', desc: 'Type the letters you know, use underscores for the rest, and get matches in real time — no page reloads.' },
+  { icon: 'bolt', title: 'Built For Mid-Round Speed', desc: 'No page hunting or category browsing — just the solver, ready when the clock is running.' },
+  { icon: 'mobile', title: 'Mobile-Optimized', desc: 'Use Word Genie on any device, during the game itself. The input is large, fast, and touch-friendly.' },
+  { icon: 'free', title: '100% Free', desc: 'No subscriptions, no hidden costs, no ads. Free for the community, forever.' },
+  { icon: 'heart', title: 'Community-Driven', desc: 'Built by game enthusiasts for game enthusiasts. Your suggestions directly shape the tool.' },
+];
+
+const commitments = [
+  'Keeping Word Genie free and accessible',
+  'Maintaining accurate, up-to-date word lists',
+  'Respecting player privacy and data',
+  'Continuously improving our tools and features',
+  'Supporting the gaming communities we serve',
+];
+
+const iconMap: Record<string, string> = {
+  database: 'M4 7v10c0 2 4 4 8 4s8-2 8-4V7M4 7c0 2 4 4 8 4s8-2 8-4M4 7c0-2 4-4 8-4s8 2 8 4m0 5c0 2-4 4-8 4s-8-2-8-4',
+  zap: 'M13 10V3L4 14h7v7l9-11h-7z',
+  bolt: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+  mobile: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z',
+  free: 'M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z',
+  heart: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
+};
 ---
 
 <Layout title={title} description={description}>
-  <!-- Breadcrumb -->
-  <div class="container-main py-4 text-sm">
-    <a href="/" class="text-blue-600 hover:underline">Home</a> /
-    <span class="text-gray-600 ml-2">About</span>
-  </div>
-
-  <!-- Header -->
-  <section class="bg-gradient-to-br from-blue-600 to-purple-600 text-white py-12">
-    <div class="container-main">
-      <h1 class="text-5xl font-bold mb-4">About Word Genie</h1>
-      <p class="text-xl text-blue-100">Helping gaming communities have more fun, one word at a time</p>
+  <!-- Hero -->
+  <section class="relative overflow-hidden py-24 lg:py-32">
+    <div class="pointer-events-none absolute inset-0">
+      <div class="absolute -top-20 left-1/4 h-96 w-96 animate-blob rounded-full bg-primary/10 blur-3xl"></div>
+      <div class="absolute bottom-0 right-1/4 h-80 w-80 animate-blob-slow rounded-full bg-tertiary/10 blur-3xl"></div>
+    </div>
+    <div class="container-main relative z-10 max-w-3xl text-center">
+      <div class="animate-in">
+        <span class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-bold text-primary">Our Story</span>
+        <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-on-surface sm:text-5xl lg:text-6xl">
+          Built by gamers,<br />for gamers.
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-on-surface-variant sm:text-xl">
+          Word Genie exists to eliminate the one thing that ruins word-game rounds: spending precious seconds hunting for the right answer instead of playing.
+        </p>
+      </div>
     </div>
   </section>
 
-  <!-- Content -->
-  <div class="container-main py-12 max-w-3xl">
-    <section class="mb-12">
-      <h2 class="text-3xl font-bold mb-4">Our Mission</h2>
-      <p class="text-lg text-gray-700 mb-4">
-        Word Genie was created with a simple mission: to enhance the gaming experience for players of Gartic and Guess The Build by providing instant, curated word inspiration.
-      </p>
-      <p class="text-gray-700 mb-4">
-        We believe that having quick access to the right words helps players focus on what they love most—the fun and competition of the games themselves, not searching for ideas.
-      </p>
-    </section>
+  <!-- Mission -->
+  <section class="border-y border-outline-variant/30 bg-surface-container-low py-20">
+    <div class="container-main max-w-3xl">
+      <h2 class="text-3xl font-extrabold tracking-tight text-on-surface">Our Mission</h2>
+      <div class="mt-6 space-y-4 text-lg text-on-surface-variant">
+        <p>Word Genie was created with a simple mission: to enhance the gaming experience for players of Gartic and Guess The Build by providing instant, curated word inspiration.</p>
+        <p>We believe that having quick access to the right words helps players focus on what they love most — the fun and competition of the games themselves, not searching for ideas.</p>
+      </div>
+    </div>
+  </section>
 
-    <section class="mb-12">
-      <h2 class="text-3xl font-bold mb-4">Why We Built This</h2>
-      <p class="text-gray-700 mb-4">
-        During Gartic games, we found ourselves constantly searching for words to draw or guess. During Guess The Build, we wanted to build better structures but struggled to find inspiration. We noticed that other players had the same problem.
-      </p>
-      <p class="text-gray-700 mb-4">
-        Rather than keeping the solution to ourselves, we decided to build Word Genie as a free tool for the entire community. What started as a personal project quickly grew into something we knew would help thousands of players worldwide.
-      </p>
-    </section>
+  <!-- Why We Built This -->
+  <section class="py-20">
+    <div class="container-main max-w-3xl">
+      <h2 class="text-3xl font-extrabold tracking-tight text-on-surface">Why We Built This</h2>
+      <div class="mt-6 space-y-4 text-lg text-on-surface-variant">
+        <p>During Gartic games, we found ourselves constantly searching for words to draw or guess. During Guess The Build, we wanted to build better structures but struggled to find inspiration. We noticed that other players had the same problem.</p>
+        <p>Rather than keeping the solution to ourselves, we decided to build Word Genie as a free tool for the entire community. What started as a personal project quickly grew into something we knew would help thousands of players worldwide.</p>
+      </div>
+    </div>
+  </section>
 
-    <section class="mb-12">
-      <h2 class="text-3xl font-bold mb-4">What We Offer</h2>
-      <ul class="space-y-4 text-gray-700">
-        <li class="flex gap-4">
-          <span class="text-2xl">🎯</span>
-          <div>
-            <strong>Curated Word Databases:</strong> 4,187 Gartic words and 1,876 Guess The Build themes, sourced from real gameplay
+  <!-- Features Grid -->
+  <section class="border-t border-outline-variant/30 bg-surface-container-low py-20">
+    <div class="container-main">
+      <h2 class="mb-12 text-center text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">What We Offer</h2>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map((f, i) => (
+          <div class="group animate-in rounded-2xl border border-outline-variant/40 bg-surface-container-lowest p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)]" style={`animation-delay: ${i * 0.1}s`}>
+            <div class="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d={iconMap[f.icon]} /></svg>
+            </div>
+            <h3 class="mb-2 font-bold text-on-surface">{f.title}</h3>
+            <p class="text-sm text-on-surface-variant">{f.desc}</p>
           </div>
-        </li>
-        <li class="flex gap-4">
-          <span class="text-2xl">⚡</span>
-          <div>
-            <strong>Instant Pattern Solving:</strong> Type the letters you know, use underscores for the rest, and get matches in real time
-          </div>
-        </li>
-        <li class="flex gap-4">
-          <span class="text-2xl">💡</span>
-          <div>
-            <strong>Built For Mid-Round Speed:</strong> No page hunting or category browsing—just the solver, ready when the clock is running
-          </div>
-        </li>
-        <li class="flex gap-4">
-          <span class="text-2xl">📱</span>
-          <div>
-            <strong>Mobile-Optimized:</strong> Use Word Genie on any device, during the game itself
-          </div>
-        </li>
-        <li class="flex gap-4">
-          <span class="text-2xl">🆓</span>
-          <div>
-            <strong>100% Free:</strong> No ads, no subscriptions, no hidden costs—forever
-          </div>
-        </li>
-      </ul>
-    </section>
+        ))}
+      </div>
+    </div>
+  </section>
 
-    <section class="mb-12">
-      <h2 class="text-3xl font-bold mb-4">Affiliations</h2>
-      <p class="text-gray-700 mb-4">
-        <strong>Important:</strong> Word Genie is not affiliated with, endorsed by, or connected to Gartic Inc., Minecraft, Hypixel, Mojang Studios, or any other game companies.
-      </p>
-      <p class="text-gray-700 mb-4">
-        We are an independent, fan-created tool built to enhance the gaming experience. All trademarks and game titles are the property of their respective owners.
-      </p>
-    </section>
+  <!-- Affiliation -->
+  <section class="py-20">
+    <div class="container-main max-w-3xl">
+      <div class="rounded-3xl border-l-4 border-l-tertiary bg-tertiary/5 p-8 lg:p-10">
+        <h2 class="text-2xl font-extrabold text-tertiary">Affiliation Disclaimer</h2>
+        <p class="mt-4 text-on-surface-variant">
+          <strong class="text-on-surface">Word Genie is not affiliated with, endorsed by, or connected to</strong> Gartic Inc., Minecraft, Hypixel Studios, Mojang Studios, or Microsoft Corporation. We are an independent, fan-created tool built to enhance the gaming experience. All trademarks and game titles are the property of their respective owners.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    <section class="mb-12">
-      <h2 class="text-3xl font-bold mb-4">Our Commitment</h2>
-      <p class="text-gray-700 mb-4">
-        We're committed to:
-      </p>
-      <ul class="space-y-2 text-gray-700 ml-6">
-        <li>✓ Keeping Word Genie free and ad-free</li>
-        <li>✓ Maintaining accurate, up-to-date word lists</li>
-        <li>✓ Respecting player privacy and data</li>
-        <li>✓ Continuously improving our tools and features</li>
-        <li>✓ Supporting the gaming communities we serve</li>
-      </ul>
-    </section>
+  <!-- Commitments -->
+  <section class="border-t border-outline-variant/30 bg-surface-container-low py-20">
+    <div class="container-main max-w-3xl">
+      <h2 class="mb-8 text-3xl font-extrabold tracking-tight text-on-surface">Our Commitment</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {commitments.map((c, i) => (
+          <div class="flex animate-in items-center gap-3 rounded-xl border border-outline-variant/40 bg-surface-container-lowest p-4" style={`animation-delay: ${i * 0.08}s`}>
+            <span class="grid h-8 w-8 flex-none place-items-center rounded-full bg-success/10 text-success">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+            </span>
+            <span class="font-semibold text-on-surface">{c}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-    <section>
-      <h2 class="text-3xl font-bold mb-4">Get in Touch</h2>
-      <p class="text-gray-700 mb-4">
-        Have suggestions? Found a bug? Want to share your feedback? We'd love to hear from you!
-      </p>
-      <a href="/contact" class="btn btn-primary">Contact Us</a>
-    </section>
-  </div>
+  <!-- CTA -->
+  <section class="py-20">
+    <div class="container-narrow text-center">
+      <h2 class="text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">Get in Touch</h2>
+      <p class="mx-auto mt-4 max-w-lg text-lg text-on-surface-variant">Have suggestions? Found a bug? We'd love to hear from you!</p>
+      <a href="/contact" class="btn btn-primary btn-lg mt-8 group">
+        Contact Us
+        <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+      </a>
+    </div>
+  </section>
 </Layout>
