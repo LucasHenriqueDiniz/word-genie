@@ -8,7 +8,7 @@ const wordCount = allWords.length.toLocaleString();
 
 const faqs = [
   { q: 'What is Guess The Build?', a: 'Guess The Build is a popular Hypixel Minecraft minigame where one player builds a secret theme and others guess what it is from the structure and revealed letters.' },
-  { q: 'How do I match multi-word themes?', a: 'Include a space where the theme has a space. For example, tree h____ matches a two-word theme like "tree house" while keeping the second word partially hidden.' },
+  { q: 'How do I match multi-word themes?', a: 'Include a space where the theme has a space. For example, air h___ matches a two-word theme like "air horn" while keeping the second word partially hidden.' },
   { q: 'What language are the themes in?', a: `This word list is in English (${wordCount} themes), covering buildings, fantasy, food, objects, and more. A Portuguese word list is planned for the future.` },
   { q: 'Does this work mid-round?', a: 'Yes. Update the pattern as more letters are revealed and the match list narrows automatically in real time.' }
 ];
@@ -61,7 +61,7 @@ const faqs = [
 
       <!-- Solver -->
       <div class="mt-10 w-full max-w-3xl">
-        <SimpleSolver client:load words={allWords} game="guess-the-build" accent="orange" label="Build theme pattern" placeholder="Type here — e.g. d_n_s_ur, _o_s_, tree h____" />
+        <SimpleSolver client:load words={allWords} game="guess-the-build" accent="orange" label="Build theme pattern" placeholder="Type here — e.g. d_n_s_ur, _o_s_, air h___" />
       </div>
 
       <!-- Tips -->
@@ -95,7 +95,7 @@ const faqs = [
       </div>
     </section>
 
-    <script type="application/ld+json" set:html={JSON.stringify({
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: faqs.map((faq) => ({

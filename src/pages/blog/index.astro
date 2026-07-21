@@ -43,7 +43,7 @@ const categoryStyles: Record<string, string> = {
   <section class="pb-24">
     <div class="container-main max-w-5xl">
       <div class="grid gap-6 md:grid-cols-2 lg:gap-8">
-        {posts.map((post, i) => (
+        {posts.map((post) => (
           <a href={`/blog/${post.slug}`} class="group relative flex flex-col overflow-hidden rounded-3xl border border-outline-variant/40 bg-surface-container-lowest p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_60px_rgba(0,0,0,0.1)] lg:p-10">
             <!-- Number watermark -->
             <div class="pointer-events-none absolute -right-4 -top-8 select-none text-[8rem] font-extrabold leading-none text-on-surface/5 transition-colors group-hover:text-primary/10">
