@@ -150,13 +150,14 @@ export default function SimpleSolver({
       </motion.p>
 
       {/* Results */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence>
         {showResults && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="mt-8"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            className="mt-8 overflow-hidden"
           >
             {matches.length === 0 ? (
               <motion.div

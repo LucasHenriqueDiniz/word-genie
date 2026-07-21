@@ -8,7 +8,7 @@ const navLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-outline-variant/40 bg-surface-container-lowest/90 backdrop-blur-lg">
+<header id="site-header" class="sticky top-0 z-50 border-b border-transparent transition-colors duration-300">
   <div class="container-main py-0">
     <nav class="flex h-16 items-center justify-between">
       <!-- Logo -->
@@ -85,10 +85,26 @@ const navLinks = [
   const menu = document.getElementById('mobile-menu');
   const menuIcon = document.getElementById('menu-icon');
   const closeIcon = document.getElementById('close-icon');
+  const header = document.getElementById('site-header');
+
+  const SOLID_CLASSES = ['border-outline-variant/40', 'bg-surface-container-lowest/90', 'backdrop-blur-lg'];
+
+  let menuOpen = false;
+
+  function updateHeaderStyle() {
+    const solid = menuOpen || window.scrollY > 8;
+    header?.classList.toggle('border-transparent', !solid);
+    SOLID_CLASSES.forEach((c) => header?.classList.toggle(c, solid));
+  }
 
   btn?.addEventListener('click', () => {
     menu?.classList.toggle('hidden');
     menuIcon?.classList.toggle('hidden');
     closeIcon?.classList.toggle('hidden');
+    menuOpen = !menu?.classList.contains('hidden');
+    updateHeaderStyle();
   });
+
+  window.addEventListener('scroll', updateHeaderStyle, { passive: true });
+  updateHeaderStyle();
 </script>
