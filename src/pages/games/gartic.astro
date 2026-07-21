@@ -3,8 +3,12 @@ import Layout from '../../components/Layout.astro';
 import SimpleSolver from '../../components/SimpleSolver.tsx';
 import garticWordsData from '../../data/words/gartic-real.json';
 
-const allWords = garticWordsData.languages.pt.words;
-const wordCount = allWords.length.toLocaleString();
+const languages = Object.entries(garticWordsData.languages).map(([code, data]) => ({
+  code,
+  label: data.label,
+  words: data.words,
+}));
+const wordCount = languages[0].words.length.toLocaleString();
 
 const faqs = [
   { q: 'What is Gartic Phone / Gartic.io?', a: 'Gartic Phone and Gartic.io are online drawing-and-guessing games where one player draws a secret word while others try to guess it before time runs out.' },
@@ -61,7 +65,15 @@ const faqs = [
 
       <!-- Solver -->
       <div class="mt-8 w-full max-w-3xl">
-        <SimpleSolver client:load words={allWords} game="gartic" accent="blue" label="Gartic pattern" placeholder="Type here — e.g. c__, ele_____, _o_s_" />
+        <SimpleSolver
+          client:load
+          languages={languages}
+          game="gartic"
+          accent="blue"
+          label="Gartic pattern"
+          placeholder="Type here, e.g. gat_"
+          example={{ pattern: 'gat_', word: 'gato' }}
+        />
       </div>
 
       <!-- Tips -->

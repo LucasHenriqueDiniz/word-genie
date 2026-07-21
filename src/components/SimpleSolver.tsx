@@ -1,26 +1,36 @@
 import { useMemo, useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-interface SimpleSolverProps {
+export interface LanguageOption {
+  code: string;
+  label: string;
   words: string[];
+}
+
+interface SimpleSolverProps {
+  languages: LanguageOption[];
   game: 'gartic' | 'guess-the-build';
   placeholder?: string;
   accent?: 'blue' | 'orange';
   label?: string;
+  example?: { pattern: string; word: string };
 }
 
 export default function SimpleSolver({
-  words,
+  languages,
   game,
   placeholder = 'Enter pattern (e.g., __a____)',
   accent = 'blue',
-  label = 'Word pattern'
+  label = 'Word pattern',
+  example
 }: SimpleSolverProps) {
   const [pattern, setPattern] = useState('');
   const [copiedWord, setCopiedWord] = useState<string | null>(null);
   const [showResults, setShowResults] = useState(false);
+  const [activeLangIndex, setActiveLangIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const cleanPattern = pattern.trim().toLowerCase();
+  const words = languages[activeLangIndex]?.words ?? [];
 
   useEffect(() => {
     const t = setTimeout(() => inputRef.current?.focus(), 300);
@@ -60,6 +70,27 @@ export default function SimpleSolver({
 
   return (
     <div className="w-full">
+      {/* Language switcher (only shown once there's more than one dictionary) */}
+      {languages.length > 1 && (
+        <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
+          {languages.map((lang, i) => (
+            <button
+              key={lang.code}
+              type="button"
+              onClick={() => setActiveLangIndex(i)}
+              aria-pressed={i === activeLangIndex}
+              className={`rounded-full border px-4 py-1.5 text-sm font-bold transition ${
+                i === activeLangIndex
+                  ? `${accentColors.border} ${accentColors.bgLight} ${accentColors.text}`
+                  : 'border-outline-variant/40 bg-surface-container-lowest/70 text-on-surface-variant hover:border-outline-variant'
+              }`}
+            >
+              {lang.label}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Input */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -139,15 +170,24 @@ export default function SimpleSolver({
       </motion.div>
 
       {/* Helper text */}
-      <motion.p
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.4 }}
         className="mt-4 text-center text-sm text-on-surface-variant"
       >
-        Use <code className={`rounded ${accentColors.bgLight} px-1.5 py-0.5 font-mono font-bold ${accentColors.text}`}>_</code> for hidden letters
-        {game === 'guess-the-build' ? ' · spaces for multi-word themes' : ''}
-      </motion.p>
+        <p>
+          Use <code className={`rounded ${accentColors.bgLight} px-1.5 py-0.5 font-mono font-bold ${accentColors.text}`}>_</code> for hidden letters
+          {game === 'guess-the-build' ? ' · spaces for multi-word themes' : ''}
+        </p>
+        {example && (
+          <p className="mt-1.5 text-xs text-on-surface-variant/70">
+            Example: <code className="rounded bg-surface-container px-1.5 py-0.5 font-mono font-bold">{example.pattern}</code>
+            {' '}&rarr;{' '}
+            <span className="font-semibold">{example.word}</span>
+          </p>
+        )}
+      </motion.div>
 
       {/* Results */}
       <AnimatePresence>

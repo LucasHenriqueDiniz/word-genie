@@ -3,8 +3,12 @@ import Layout from '../../components/Layout.astro';
 import SimpleSolver from '../../components/SimpleSolver.tsx';
 import gtbWordsData from '../../data/words/guess-build-real.json';
 
-const allWords = gtbWordsData.languages.en.words;
-const wordCount = allWords.length.toLocaleString();
+const languages = Object.entries(gtbWordsData.languages).map(([code, data]) => ({
+  code,
+  label: data.label,
+  words: data.words,
+}));
+const wordCount = languages[0].words.length.toLocaleString();
 
 const faqs = [
   { q: 'What is Guess The Build?', a: 'Guess The Build is a popular Hypixel Minecraft minigame where one player builds a secret theme and others guess what it is from the structure and revealed letters.' },
@@ -61,7 +65,15 @@ const faqs = [
 
       <!-- Solver -->
       <div class="mt-8 w-full max-w-3xl">
-        <SimpleSolver client:load words={allWords} game="guess-the-build" accent="orange" label="Build theme pattern" placeholder="Type here — e.g. d_n_s_ur, _o_s_, air h___" />
+        <SimpleSolver
+          client:load
+          languages={languages}
+          game="guess-the-build"
+          accent="orange"
+          label="Build theme pattern"
+          placeholder="Type here, e.g. ap_le"
+          example={{ pattern: 'ap_le', word: 'apple' }}
+        />
       </div>
 
       <!-- Tips -->
