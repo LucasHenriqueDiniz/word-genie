@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fbff" />
+      <stop offset="45%" stop-color="#eef6ff" />
+      <stop offset="100%" stop-color="#fff7ed" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+
+  <!-- Logo -->
+  <g transform="translate(80,86)">
+    <rect width="64" height="64" rx="16" fill="#0058be" />
+    <path d="M22 8v16M14 20h16M20 60v16m-8-8h16M42 8l9.14 27.43L78 44l-22.86 8.57L46 80l-8.57-27.43L10 44l27.43-8.57z"
+      transform="translate(2,2) scale(0.7)"
+      fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="84" y="43" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" fill="#020617" letter-spacing="-1">Word Genie</text>
+  </g>
+
+  <!-- Headline -->
+  <text x="80" y="252" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="900" fill="#020617" textLength="620" lengthAdjust="spacingAndGlyphs">
+    Instant Word
+  </text>
+  <text x="80" y="330" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="900" fill="#0058be" textLength="500" lengthAdjust="spacingAndGlyphs">
+    Solver
+  </text>
+
+  <!-- Subheadline -->
+  <text x="80" y="400" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600" fill="#42474f" textLength="640" lengthAdjust="spacingAndGlyphs">
+    For Gartic Phone &amp; Guess The Build
+  </text>
+
+  <!-- Stat pills -->
+  <g transform="translate(80,450)" font-family="Arial, Helvetica, sans-serif" font-weight="800">
+    <rect width="200" height="56" rx="28" fill="#0058be" fill-opacity="0.1" />
+    <text x="100" y="36" font-size="21" fill="#0058be" text-anchor="middle" textLength="150" lengthAdjust="spacingAndGlyphs">6,063+ words</text>
+
+    <rect x="216" width="150" height="56" rx="28" fill="#0058be" fill-opacity="0.1" />
+    <text x="291" y="36" font-size="21" fill="#0058be" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs">100% Free</text>
+
+    <rect x="382" width="180" height="56" rx="28" fill="#924700" fill-opacity="0.1" />
+    <text x="472" y="36" font-size="21" fill="#924700" text-anchor="middle" textLength="130" lengthAdjust="spacingAndGlyphs">Real-time</text>
+  </g>
+
+  <!-- Pattern card (right side) -->
+  <g transform="translate(830,150)">
+    <rect width="290" height="330" rx="28" fill="#ffffff" stroke="#c2c6d6" stroke-width="2" />
+
+    <text x="28" y="46" font-family="monospace" font-size="15" font-weight="700" fill="#727785">PATTERN</text>
+
+    <!-- letter tiles: G _ N _ -->
+    <g font-family="monospace" font-size="30" font-weight="800" text-anchor="middle">
+      <rect x="28" y="62" width="56" height="56" rx="12" fill="#0058be" fill-opacity="0.12" stroke="#0058be" stroke-width="2" />
+      <text x="56" y="100" fill="#0058be">G</text>
+
+      <rect x="94" y="62" width="56" height="56" rx="12" fill="#ffffff" stroke="#c2c6d6" stroke-width="2" stroke-dasharray="6 6" />
+      <text x="122" y="100" fill="#c2c6d6">_</text>
+
+      <rect x="160" y="62" width="56" height="56" rx="12" fill="#0058be" fill-opacity="0.12" stroke="#0058be" stroke-width="2" />
+      <text x="188" y="100" fill="#0058be">N</text>
+
+      <rect x="226" y="62" width="56" height="56" rx="12" fill="#ffffff" stroke="#c2c6d6" stroke-width="2" stroke-dasharray="6 6" />
+      <text x="254" y="100" fill="#c2c6d6">_</text>
+    </g>
+
+    <rect x="28" y="150" width="234" height="52" rx="12" fill="#0058be" fill-opacity="0.1" />
+    <text x="46" y="183" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#0058be">GENIE</text>
+    <text x="262" y="183" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0058be" text-anchor="end">98% MATCH</text>
+
+    <rect x="28" y="212" width="234" height="52" rx="12" fill="#eff4ff" />
+    <text x="46" y="245" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#727785">GENOME</text>
+
+    <text x="28" y="300" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#727785">Type letters you know.</text>
+    <text x="28" y="322" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#727785">Get matches in milliseconds.</text>
+  </g>
+</svg>
