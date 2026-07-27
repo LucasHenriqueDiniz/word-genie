@@ -2,7 +2,7 @@
 import Layout from '../Layout.astro';
 import SimpleSolver from '../SimpleSolver.tsx';
 import garticWordsData from '../../data/words/gartic-real.json';
-import { localizePath, type Lang } from '../../i18n/utils';
+import { localizePath, langLocales, type Lang } from '../../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -15,7 +15,7 @@ const languages = Object.entries(garticWordsData.languages).map(([code, data]) =
   label: data.label,
   words: data.words,
 }));
-const nf = (n: number) => n.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US');
+const nf = (n: number) => n.toLocaleString(langLocales[lang]);
 const totalWordCount = nf(languages.reduce((sum, langEntry) => sum + langEntry.words.length, 0));
 const languageNames = languages.map((langEntry) => langEntry.label).join(', ');
 
@@ -74,6 +74,108 @@ const copy = {
       tryReplacing: 'Tente trocar uma letra incerta por um underline.',
       clickToCopy: 'Clique para copiar',
       copied: '✓ Copiado',
+    },
+  },
+  es: {
+    title: 'Solucionador de Gartic - Búsqueda Rápida de Palabras en 5 Idiomas | Word Genie',
+    description: 'Usa el solucionador de Gartic para encontrar palabras a partir de letras reveladas, con listas seleccionadas de juegos de dibujo en portugués, inglés, español, francés e italiano.',
+    back: 'Volver a Juegos',
+    other: 'Solucionador GTB',
+    badge: `${totalWordCount} palabras · ${languages.length} idiomas`,
+    h1a: 'Solucionador de',
+    h1b: 'Gartic',
+    sub: 'Escribe el patrón que ves en pantalla. Recibe resultados al instante. Gana la ronda.',
+    solverLabel: 'Patrón de Gartic',
+    placeholder: 'Escribe aquí, ej.: gat_',
+    example: { pattern: 'gat_', word: 'gato' },
+    tips: ['Cuenta primero los espacios de letras', 'Usa _ para letras desconocidas', 'Haz clic en un resultado para copiarlo'],
+    faqTitle: 'Preguntas Frecuentes',
+    faqs: [
+      { q: '¿Qué es Gartic Phone / Gartic.io?', a: 'Gartic Phone y Gartic.io son juegos en línea de dibujar y adivinar, donde un jugador dibuja una palabra secreta mientras los demás intentan adivinarla antes de que se acabe el tiempo.' },
+      { q: '¿Cómo uso el patrón?', a: 'Escribe las letras que ya conoces y sustituye las desconocidas por un guion bajo (_). Por ejemplo, c__a encuentra cualquier palabra de 4 letras que empieza por c y termina en a, como casa o cara.' },
+      { q: '¿En qué idiomas están las palabras?', a: `${totalWordCount} palabras en ${languages.length} idiomas: ${languageNames}. Usa el selector de idioma sobre el campo para cambiar el diccionario de búsqueda.` },
+      { q: '¿Funciona en cualquier ronda?', a: 'Funciona siempre que conozcas al menos una letra o la longitud de la palabra. Cuantas más letras tengas, menos (y más precisos) serán los resultados.' },
+    ],
+    solverText: {
+      words: 'palabras',
+      use: 'Usa',
+      helper: 'para letras ocultas',
+      helperGtb: 'espacios para temas de varias palabras',
+      example: 'Ejemplo',
+      match: 'resultado',
+      matches: 'resultados',
+      noMatches: 'Sin resultados para',
+      tryReplacing: 'Prueba a sustituir una letra dudosa por un guion bajo.',
+      clickToCopy: 'Haz clic para copiar',
+      copied: '✓ Copiado',
+    },
+  },
+  fr: {
+    title: 'Solveur Gartic - Recherche Rapide de Mots en 5 Langues | Word Genie',
+    description: 'Utilisez le solveur Gartic pour trouver des mots à partir des lettres révélées, avec des listes sélectionnées de jeux de dessin en portugais, anglais, espagnol, français et italien.',
+    back: 'Retour aux Jeux',
+    other: 'Solveur GTB',
+    badge: `${totalWordCount} mots · ${languages.length} langues`,
+    h1a: 'Solveur',
+    h1b: 'Gartic',
+    sub: 'Tapez le motif affiché à l’écran. Obtenez des résultats instantanés. Gagnez la manche.',
+    solverLabel: 'Motif Gartic',
+    placeholder: 'Tapez ici, ex. : ch_t',
+    example: { pattern: 'ch_t', word: 'chat' },
+    tips: ['Comptez d’abord les cases de lettres', 'Utilisez _ pour les lettres inconnues', 'Cliquez sur un résultat pour le copier'],
+    faqTitle: 'Questions Fréquentes',
+    faqs: [
+      { q: 'Qu’est-ce que Gartic Phone / Gartic.io ?', a: 'Gartic Phone et Gartic.io sont des jeux en ligne de dessin et de devinettes, où un joueur dessine un mot secret pendant que les autres essaient de le deviner avant la fin du temps.' },
+      { q: 'Comment utiliser le motif ?', a: 'Tapez les lettres que vous connaissez déjà et remplacez les inconnues par un tiret bas (_). Par exemple, ch_t correspond à tout mot de 4 lettres commençant par ch et finissant par t, comme chat.' },
+      { q: 'Dans quelles langues sont les mots ?', a: `${totalWordCount} mots en ${languages.length} langues : ${languageNames}. Utilisez le sélecteur de langue au-dessus du champ pour changer de dictionnaire.` },
+      { q: 'Ça marche à chaque manche ?', a: 'Ça marche dès que vous connaissez au moins une lettre ou la longueur du mot. Plus vous avez de lettres, moins il y a de résultats (et plus ils sont précis).' },
+    ],
+    solverText: {
+      words: 'mots',
+      use: 'Utilisez',
+      helper: 'pour les lettres cachées',
+      helperGtb: 'des espaces pour les thèmes à plusieurs mots',
+      example: 'Exemple',
+      match: 'résultat',
+      matches: 'résultats',
+      noMatches: 'Aucun résultat pour',
+      tryReplacing: 'Essayez de remplacer une lettre incertaine par un tiret bas.',
+      clickToCopy: 'Cliquez pour copier',
+      copied: '✓ Copié',
+    },
+  },
+  it: {
+    title: 'Risolutore Gartic - Ricerca Rapida di Parole in 5 Lingue | Word Genie',
+    description: 'Usa il risolutore Gartic per trovare parole dalle lettere rivelate, con liste selezionate dai giochi di disegno in portoghese, inglese, spagnolo, francese e italiano.',
+    back: 'Torna ai Giochi',
+    other: 'Risolutore GTB',
+    badge: `${totalWordCount} parole · ${languages.length} lingue`,
+    h1a: 'Risolutore',
+    h1b: 'Gartic',
+    sub: 'Digita lo schema che vedi sullo schermo. Ottieni risultati immediati. Vinci il turno.',
+    solverLabel: 'Schema Gartic',
+    placeholder: 'Digita qui, es.: gat__',
+    example: { pattern: 'gat__', word: 'gatto' },
+    tips: ['Conta prima le caselle delle lettere', 'Usa _ per le lettere sconosciute', 'Clicca un risultato per copiarlo'],
+    faqTitle: 'Domande Frequenti',
+    faqs: [
+      { q: 'Cos’è Gartic Phone / Gartic.io?', a: 'Gartic Phone e Gartic.io sono giochi online di disegno e indovinelli, in cui un giocatore disegna una parola segreta mentre gli altri cercano di indovinarla prima che scada il tempo.' },
+      { q: 'Come uso lo schema?', a: 'Digita le lettere che già conosci e sostituisci quelle sconosciute con un trattino basso (_). Per esempio, gat__ trova qualsiasi parola di 5 lettere che inizia con gat, come gatto.' },
+      { q: 'In che lingue sono le parole?', a: `${totalWordCount} parole in ${languages.length} lingue: ${languageNames}. Usa il selettore di lingua sopra il campo per cambiare il dizionario di ricerca.` },
+      { q: 'Funziona in ogni turno?', a: 'Funziona ogni volta che conosci almeno una lettera o la lunghezza della parola. Più lettere hai, meno (e più precisi) saranno i risultati.' },
+    ],
+    solverText: {
+      words: 'parole',
+      use: 'Usa',
+      helper: 'per le lettere nascoste',
+      helperGtb: 'spazi per i temi con più parole',
+      example: 'Esempio',
+      match: 'risultato',
+      matches: 'risultati',
+      noMatches: 'Nessun risultato per',
+      tryReplacing: 'Prova a sostituire una lettera incerta con un trattino basso.',
+      clickToCopy: 'Clicca per copiare',
+      copied: '✓ Copiato',
     },
   },
 } as const;
@@ -147,7 +249,7 @@ const t = copy[lang];
           example={t.example}
           text={t.solverText}
           defaultLangCode={lang}
-          locale={lang === 'pt' ? 'pt-BR' : 'en-US'}
+          locale={langLocales[lang]}
         />
       </div>
 

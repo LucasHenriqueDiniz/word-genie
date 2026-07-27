@@ -2,7 +2,7 @@
 import Layout from '../Layout.astro';
 import SimpleSolver from '../SimpleSolver.tsx';
 import gtbWordsData from '../../data/words/guess-build-real.json';
-import { localizePath, type Lang } from '../../i18n/utils';
+import { localizePath, langLocales, type Lang } from '../../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -15,7 +15,7 @@ const languages = Object.entries(gtbWordsData.languages).map(([code, data]) => (
   label: data.label,
   words: data.words,
 }));
-const wordCount = languages[0].words.length.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US');
+const wordCount = languages[0].words.length.toLocaleString(langLocales[lang]);
 
 const copy = {
   en: {
@@ -70,6 +70,105 @@ const copy = {
       tryReplacing: 'Tente trocar uma letra incerta por um underline.',
       clickToCopy: 'Clique para copiar',
       copied: '✓ Copiado',
+    },
+  },
+  es: {
+    title: 'Solucionador de Guess The Build - Ayuda de Palabras de Hypixel | Word Genie',
+    description: 'Resuelve temas de Guess The Build de Hypixel con búsqueda rápida por letras reveladas y vocabulario seleccionado de construcciones de Minecraft.',
+    back: 'Volver a Juegos',
+    other: 'Solucionador Gartic',
+    badge: `Optimizado para Hypixel · ${wordCount} temas`,
+    h1a: 'Solucionador de',
+    h1b: 'Guess The Build',
+    sub: 'Encuentra temas de construcciones de Minecraft por las letras visibles. Con soporte para espacios. Aún queda tiempo en la ronda.',
+    solverLabel: 'Patrón del tema',
+    placeholder: 'Escribe aquí, ej.: ap_le',
+    tips: ['Incluye espacios en temas compuestos', 'Empieza por la longitud de la palabra', 'Haz clic en un resultado para copiarlo'],
+    faqTitle: 'Preguntas Frecuentes',
+    faqs: [
+      { q: '¿Qué es Guess The Build?', a: 'Guess The Build es un popular minijuego de Hypixel (Minecraft) donde un jugador construye un tema secreto y los demás intentan adivinarlo por la estructura y las letras reveladas.' },
+      { q: '¿Cómo busco temas de varias palabras?', a: 'Incluye un espacio donde el tema tiene un espacio. Por ejemplo, air h___ encuentra un tema de dos palabras como "air horn" manteniendo la segunda parcialmente oculta.' },
+      { q: '¿En qué idioma están los temas?', a: `Esta lista está en inglés (${wordCount} temas), y cubre edificios, fantasía, comida, objetos y más. Hay una lista en otros idiomas planificada para el futuro.` },
+      { q: '¿Funciona a mitad de ronda?', a: 'Sí. Actualiza el patrón a medida que se revelan más letras y la lista de resultados se estrecha automáticamente en tiempo real.' },
+    ],
+    solverText: {
+      words: 'temas',
+      use: 'Usa',
+      helper: 'para letras ocultas',
+      helperGtb: 'espacios para temas de varias palabras',
+      example: 'Ejemplo',
+      match: 'resultado',
+      matches: 'resultados',
+      noMatches: 'Sin resultados para',
+      tryReplacing: 'Prueba a sustituir una letra dudosa por un guion bajo.',
+      clickToCopy: 'Haz clic para copiar',
+      copied: '✓ Copiado',
+    },
+  },
+  fr: {
+    title: 'Solveur Guess The Build - Aide aux Mots Hypixel | Word Genie',
+    description: 'Résolvez les thèmes de Guess The Build sur Hypixel avec une recherche rapide par lettres révélées et un vocabulaire sélectionné de constructions Minecraft.',
+    back: 'Retour aux Jeux',
+    other: 'Solveur Gartic',
+    badge: `Optimisé pour Hypixel · ${wordCount} thèmes`,
+    h1a: 'Solveur',
+    h1b: 'Guess The Build',
+    sub: 'Trouvez les thèmes de constructions Minecraft grâce aux lettres visibles. Espaces pris en charge. La manche est encore en cours.',
+    solverLabel: 'Motif du thème',
+    placeholder: 'Tapez ici, ex. : ap_le',
+    tips: ['Incluez les espaces des thèmes composés', 'Commencez par la longueur du mot', 'Cliquez sur un résultat pour le copier'],
+    faqTitle: 'Questions Fréquentes',
+    faqs: [
+      { q: 'Qu’est-ce que Guess The Build ?', a: 'Guess The Build est un mini-jeu populaire de Hypixel (Minecraft) où un joueur construit un thème secret et les autres devinent de quoi il s’agit à partir de la structure et des lettres révélées.' },
+      { q: 'Comment chercher un thème à plusieurs mots ?', a: 'Incluez un espace là où le thème en contient un. Par exemple, air h___ correspond à un thème de deux mots comme « air horn » en gardant le second partiellement caché.' },
+      { q: 'Dans quelle langue sont les thèmes ?', a: `Cette liste est en anglais (${wordCount} thèmes) et couvre bâtiments, fantasy, nourriture, objets et plus. Des listes dans d’autres langues sont prévues.` },
+      { q: 'Ça marche en cours de manche ?', a: 'Oui. Mettez à jour le motif au fur et à mesure que les lettres se révèlent et la liste de résultats se resserre automatiquement en temps réel.' },
+    ],
+    solverText: {
+      words: 'thèmes',
+      use: 'Utilisez',
+      helper: 'pour les lettres cachées',
+      helperGtb: 'des espaces pour les thèmes à plusieurs mots',
+      example: 'Exemple',
+      match: 'résultat',
+      matches: 'résultats',
+      noMatches: 'Aucun résultat pour',
+      tryReplacing: 'Essayez de remplacer une lettre incertaine par un tiret bas.',
+      clickToCopy: 'Cliquez pour copier',
+      copied: '✓ Copié',
+    },
+  },
+  it: {
+    title: 'Risolutore Guess The Build - Aiuto Parole Hypixel | Word Genie',
+    description: 'Risolvi i temi di Guess The Build su Hypixel con ricerca rapida per lettere rivelate e vocabolario selezionato di costruzioni Minecraft.',
+    back: 'Torna ai Giochi',
+    other: 'Risolutore Gartic',
+    badge: `Ottimizzato per Hypixel · ${wordCount} temi`,
+    h1a: 'Risolutore',
+    h1b: 'Guess The Build',
+    sub: 'Trova i temi delle costruzioni Minecraft dalle lettere visibili. Spazi supportati. Il turno è ancora in corso.',
+    solverLabel: 'Schema del tema',
+    placeholder: 'Digita qui, es.: ap_le',
+    tips: ['Includi gli spazi nei temi composti', 'Parti dalla lunghezza della parola', 'Clicca un risultato per copiarlo'],
+    faqTitle: 'Domande Frequenti',
+    faqs: [
+      { q: 'Cos’è Guess The Build?', a: 'Guess The Build è un popolare minigioco di Hypixel (Minecraft) in cui un giocatore costruisce un tema segreto e gli altri indovinano cos’è dalla struttura e dalle lettere rivelate.' },
+      { q: 'Come cerco temi con più parole?', a: 'Includi uno spazio dove il tema ha uno spazio. Per esempio, air h___ trova un tema di due parole come "air horn" mantenendo la seconda parzialmente nascosta.' },
+      { q: 'In che lingua sono i temi?', a: `Questa lista è in inglese (${wordCount} temi) e copre edifici, fantasy, cibo, oggetti e altro. Liste in altre lingue sono in programma.` },
+      { q: 'Funziona a metà turno?', a: 'Sì. Aggiorna lo schema man mano che vengono rivelate più lettere e la lista dei risultati si restringe automaticamente in tempo reale.' },
+    ],
+    solverText: {
+      words: 'temi',
+      use: 'Usa',
+      helper: 'per le lettere nascoste',
+      helperGtb: 'spazi per i temi con più parole',
+      example: 'Esempio',
+      match: 'risultato',
+      matches: 'risultati',
+      noMatches: 'Nessun risultato per',
+      tryReplacing: 'Prova a sostituire una lettera incerta con un trattino basso.',
+      clickToCopy: 'Clicca per copiare',
+      copied: '✓ Copiato',
     },
   },
 } as const;
@@ -142,7 +241,7 @@ const t = copy[lang];
           placeholder={t.placeholder}
           example={{ pattern: 'ap_le', word: 'apple' }}
           text={t.solverText}
-          locale={lang === 'pt' ? 'pt-BR' : 'en-US'}
+          locale={langLocales[lang]}
         />
       </div>
 

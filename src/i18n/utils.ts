@@ -1,7 +1,19 @@
 export const languages = {
   en: 'English',
   pt: 'Português',
+  es: 'Español',
+  fr: 'Français',
+  it: 'Italiano',
 } as const;
+
+/** BCP 47 locale for each language (html lang, number/date formatting, hreflang). */
+export const langLocales: Record<Lang, string> = {
+  en: 'en-US',
+  pt: 'pt-BR',
+  es: 'es-ES',
+  fr: 'fr-FR',
+  it: 'it-IT',
+};
 
 export type Lang = keyof typeof languages;
 

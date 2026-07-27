@@ -8,6 +8,9 @@ const l = (p: string) => localizePath(p, lang);
 const labels = {
   en: { games: 'Games', blog: 'Blog', about: 'About', contact: 'Contact' },
   pt: { games: 'Jogos', blog: 'Blog', about: 'Sobre', contact: 'Contato' },
+  es: { games: 'Juegos', blog: 'Blog', about: 'Acerca de', contact: 'Contacto' },
+  fr: { games: 'Jeux', blog: 'Blog', about: 'À propos', contact: 'Contact' },
+  it: { games: 'Giochi', blog: 'Blog', about: 'Chi siamo', contact: 'Contatti' },
 } as const;
 const t = labels[lang];
 
@@ -18,9 +21,12 @@ const navLinks = [
   { href: l('/about'), base: '/about', label: t.about },
 ];
 
-const langOptions: { code: Lang; label: string }[] = [
-  { code: 'en', label: 'EN' },
-  { code: 'pt', label: 'PT' },
+const langOptions: { code: Lang; label: string; name: string }[] = [
+  { code: 'en', label: 'EN', name: 'English' },
+  { code: 'pt', label: 'PT', name: 'Português' },
+  { code: 'es', label: 'ES', name: 'Español' },
+  { code: 'fr', label: 'FR', name: 'Français' },
+  { code: 'it', label: 'IT', name: 'Italiano' },
 ];
 ---
 
@@ -124,7 +130,7 @@ const langOptions: { code: Lang; label: string }[] = [
                 : 'border-outline-variant bg-surface-container-lowest text-on-surface-variant',
             ]}
           >
-            {opt.label === 'EN' ? 'English' : 'Português'}
+            {opt.name}
           </a>
         ))}
       </div>

@@ -3,7 +3,7 @@ import Layout from '../Layout.astro';
 import { games } from '../../data/games';
 import garticWords from '../../data/words/gartic-real.json';
 import gtbWords from '../../data/words/guess-build-real.json';
-import { localizePath, type Lang } from '../../i18n/utils';
+import { localizePath, langLocales, type Lang } from '../../i18n/utils';
 
 interface Props {
   lang: Lang;
@@ -98,6 +98,126 @@ const copy = {
     ctaTitle: 'Pronto para vencer a rodada?',
     ctaSub: 'Sem cadastro. Sem espera. Só digite o padrão e veja as respostas aparecerem.',
     ctaButton: 'Comece grátis',
+  },
+  es: {
+    title: 'Word Genie - Solucionador de Palabras Ultrarrápido para Gartic y Guess The Build',
+    description: 'Word Genie - Solucionador de palabras ultrarrápido para Gartic Phone y Guess The Build. Más de 26.000 palabras seleccionadas con búsqueda por patrón en tiempo real.',
+    badge: `+${totalWords.toLocaleString('es-ES')} palabras · búsqueda en vivo`,
+    heroLine1: '¿Atascado en',
+    heroLine2: 'Genie lo',
+    heroHighlight: 'deletrea.',
+    heroSub: 'El solucionador de precisión para Gartic Phone y Guess The Build. Escribe las letras que ves y recibe resultados en milisegundos — hecho para el temporizador de la ronda.',
+    launchSolver: 'Abrir Solucionador',
+    seeHow: 'Cómo funciona',
+    pattern: 'PATRÓN',
+    live: 'EN VIVO',
+    match: 'MATCH',
+    letters: 'letras',
+    ticker: [
+      `+${totalWords.toLocaleString('es-ES')} palabras seleccionadas`,
+      'resultados en menos de 50ms',
+      '100% gratis para siempre',
+      'funciona en cualquier dispositivo',
+      '5 idiomas disponibles',
+      'sin registro',
+    ],
+    howLabel: 'Cómo funciona',
+    howTitle: 'De atascado a ganador en tres pasos',
+    howSub: 'Sin registro, sin tutorial, sin curva de aprendizaje.',
+    steps: [
+      { num: '1', title: 'Elige tu juego', desc: 'Gartic Phone o Guess The Build — cada uno tiene su propia base de palabras, ajustada a cómo juega la gente de verdad.' },
+      { num: '2', title: 'Escribe el patrón', desc: 'Introduce las letras que puedes ver. Guion bajo para las ocultas, espacio para temas de varias palabras. Esa es toda la sintaxis.' },
+      { num: '3', title: 'Copia la respuesta', desc: 'Los resultados aparecen mientras escribes, ordenados por probabilidad. Haz clic en una palabra para copiarla y gana la ronda antes de que acabe el tiempo.' },
+    ],
+    chooseTitle: 'Elige tu juego',
+    chooseSub: 'Cada solucionador está ajustado al vocabulario y los patrones de su plataforma.',
+    words: 'palabras',
+    garticDesc: 'Optimizado para Gartic.io y Gartic Phone. Patrones en PT, EN, ES, FR e IT con búsqueda rápida por tema.',
+    gtbDesc: 'Diseñado para las construcciones de Hypixel y Minecraft. Vocabulario de construcción creativa y soporte para temas de varias palabras.',
+    startSolving: 'Empezar ahora',
+    ctaTitle: '¿Listo para ganar la ronda?',
+    ctaSub: 'Sin registro. Sin esperas. Solo escribe el patrón y mira aparecer las respuestas.',
+    ctaButton: 'Empieza gratis',
+  },
+  fr: {
+    title: 'Word Genie - Solveur de Mots Ultra-Rapide pour Gartic et Guess The Build',
+    description: 'Word Genie - Solveur de mots ultra-rapide pour Gartic Phone et Guess The Build. Plus de 26 000 mots sélectionnés avec recherche par motif en temps réel.',
+    badge: `+${totalWords.toLocaleString('fr-FR')} mots · recherche en direct`,
+    heroLine1: 'Bloqué sur',
+    heroLine2: 'Genie',
+    heroHighlight: 'l’épelle.',
+    heroSub: 'Le solveur de précision pour Gartic Phone et Guess The Build. Tapez les lettres que vous voyez et obtenez des résultats en quelques millisecondes — conçu pour le chrono de la manche.',
+    launchSolver: 'Ouvrir le Solveur',
+    seeHow: 'Comment ça marche',
+    pattern: 'MOTIF',
+    live: 'EN DIRECT',
+    match: 'MATCH',
+    letters: 'lettres',
+    ticker: [
+      `+${totalWords.toLocaleString('fr-FR')} mots sélectionnés`,
+      'résultats en moins de 50ms',
+      '100% gratuit pour toujours',
+      'fonctionne sur tout appareil',
+      '5 langues disponibles',
+      'sans inscription',
+    ],
+    howLabel: 'Comment ça marche',
+    howTitle: 'De bloqué à gagnant en trois étapes',
+    howSub: 'Sans inscription, sans tutoriel, sans courbe d’apprentissage.',
+    steps: [
+      { num: '1', title: 'Choisissez votre jeu', desc: 'Gartic Phone ou Guess The Build — chacun a sa propre base de mots, adaptée à la façon dont les gens jouent vraiment.' },
+      { num: '2', title: 'Tapez le motif', desc: 'Saisissez les lettres que vous voyez. Tiret bas pour les lettres cachées, espace pour les thèmes à plusieurs mots. C’est toute la syntaxe.' },
+      { num: '3', title: 'Copiez la réponse', desc: 'Les résultats apparaissent pendant que vous tapez, classés par probabilité. Cliquez sur un mot pour le copier et gagnez la manche avant la fin du chrono.' },
+    ],
+    chooseTitle: 'Choisissez votre jeu',
+    chooseSub: 'Chaque solveur est adapté au vocabulaire et aux motifs de sa plateforme.',
+    words: 'mots',
+    garticDesc: 'Optimisé pour Gartic.io et Gartic Phone. Motifs en PT, EN, ES, FR et IT avec recherche rapide par thème.',
+    gtbDesc: 'Conçu pour les constructions Hypixel et Minecraft. Vocabulaire de construction créative et prise en charge des thèmes à plusieurs mots.',
+    startSolving: 'Commencer',
+    ctaTitle: 'Prêt à gagner la manche ?',
+    ctaSub: 'Sans inscription. Sans attente. Tapez le motif et regardez les réponses apparaître.',
+    ctaButton: 'Commencez gratuitement',
+  },
+  it: {
+    title: 'Word Genie - Risolutore di Parole Ultraveloce per Gartic e Guess The Build',
+    description: 'Word Genie - Risolutore di parole ultraveloce per Gartic Phone e Guess The Build. Oltre 26.000 parole selezionate con ricerca per schema in tempo reale.',
+    badge: `+${totalWords.toLocaleString('it-IT')} parole · ricerca dal vivo`,
+    heroLine1: 'Bloccato su',
+    heroLine2: 'Genie la',
+    heroHighlight: 'scrive.',
+    heroSub: 'Il risolutore di precisione per Gartic Phone e Guess The Build. Digita le lettere che vedi e ottieni risultati in millisecondi — fatto per il timer del turno.',
+    launchSolver: 'Apri il Risolutore',
+    seeHow: 'Come funziona',
+    pattern: 'SCHEMA',
+    live: 'LIVE',
+    match: 'MATCH',
+    letters: 'lettere',
+    ticker: [
+      `+${totalWords.toLocaleString('it-IT')} parole selezionate`,
+      'risultati in meno di 50ms',
+      '100% gratis per sempre',
+      'funziona su qualsiasi dispositivo',
+      '5 lingue disponibili',
+      'senza registrazione',
+    ],
+    howLabel: 'Come funziona',
+    howTitle: 'Da bloccato a vincitore in tre mosse',
+    howSub: 'Senza registrazione, senza tutorial, senza curva di apprendimento.',
+    steps: [
+      { num: '1', title: 'Scegli il tuo gioco', desc: 'Gartic Phone o Guess The Build — ognuno ha il proprio database di parole, calibrato su come gioca davvero la gente.' },
+      { num: '2', title: 'Digita lo schema', desc: 'Inserisci le lettere che riesci a vedere. Trattino basso per quelle nascoste, spazio per i temi con più parole. Tutta qui la sintassi.' },
+      { num: '3', title: 'Copia la risposta', desc: 'I risultati appaiono mentre digiti, ordinati per probabilità. Clicca una parola per copiarla e vinci il turno prima che scada il tempo.' },
+    ],
+    chooseTitle: 'Scegli il tuo gioco',
+    chooseSub: 'Ogni risolutore è calibrato sul vocabolario e sugli schemi della sua piattaforma.',
+    words: 'parole',
+    garticDesc: 'Ottimizzato per Gartic.io e Gartic Phone. Schemi in PT, EN, ES, FR e IT con ricerca rapida per tema.',
+    gtbDesc: 'Progettato per le costruzioni di Hypixel e Minecraft. Vocabolario di costruzione creativa e supporto per temi con più parole.',
+    startSolving: 'Inizia ora',
+    ctaTitle: 'Pronto a vincere il turno?',
+    ctaSub: 'Senza registrazione. Senza attese. Digita lo schema e guarda apparire le risposte.',
+    ctaButton: 'Inizia gratis',
   },
 } as const;
 const t = copy[lang];
@@ -321,7 +441,7 @@ const heroTiles = [
                 }
               </div>
               <span class="rotate-2 rounded-full border-2 border-on-surface bg-surface-container px-3 py-1 text-xs font-bold text-on-surface shadow-[2px_2px_0_#0b1c30]">
-                {wordCounts[game.slug as keyof typeof wordCounts].toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US')} {t.words}
+                {wordCounts[game.slug as keyof typeof wordCounts].toLocaleString(langLocales[lang])} {t.words}
               </span>
             </div>
 

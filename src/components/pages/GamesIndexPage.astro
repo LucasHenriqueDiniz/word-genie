@@ -2,14 +2,14 @@
 import Layout from '../Layout.astro';
 import garticWords from '../../data/words/gartic-real.json';
 import gtbWords from '../../data/words/guess-build-real.json';
-import { localizePath, type Lang } from '../../i18n/utils';
+import { localizePath, langLocales, type Lang } from '../../i18n/utils';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const l = (p: string) => localizePath(p, lang);
-const nf = (n: number) => n.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US');
+const nf = (n: number) => n.toLocaleString(langLocales[lang]);
 
 const garticTotal = Object.values(garticWords.languages).reduce((sum, l) => sum + l.totalWords, 0);
 const totalWords = garticTotal + gtbWords.languages.en.totalWords;
@@ -51,6 +51,63 @@ const copy = {
       { title: 'Resultados instantâneos', desc: 'Busca por padrão em tempo real enquanto você digita', icon: 'zap', rotate: '-rotate-1' },
       { title: 'Banco selecionado', desc: 'Palavras escolhidas a dedo para cada jogo', icon: 'book', rotate: 'rotate-1' },
       { title: 'Copie com um clique', desc: 'Copie resultados direto para a área de transferência', icon: 'copy', rotate: '-rotate-1' },
+    ],
+  },
+  es: {
+    title: 'Elige Tu Juego - Word Genie',
+    description: 'Elige tu juego y empieza a resolver. Solucionadores de Gartic Phone y Guess The Build con bases de palabras seleccionadas.',
+    badge: `+${nf(totalWords)} palabras listas`,
+    h1a: 'Elige tu',
+    h1b: 'juego',
+    sub: 'Cada solucionador está ajustado al vocabulario y los patrones de su plataforma. Elige uno y empieza a ganar.',
+    words: 'palabras',
+    themes: 'temas',
+    garticDesc: 'Búsqueda por patrón en tiempo real para Gartic.io y Gartic Phone. Cinco idiomas de vocabulario seleccionado de juegos de dibujo.',
+    gtbDesc: 'Optimizado para las construcciones de Hypixel y Minecraft. Vocabulario de construcción creativa y soporte para temas de varias palabras.',
+    startMatching: 'Empezar a buscar',
+    startBuilding: 'Empezar a construir',
+    features: [
+      { title: 'Resultados instantáneos', desc: 'Búsqueda por patrón en tiempo real mientras escribes', icon: 'zap', rotate: '-rotate-1' },
+      { title: 'Base seleccionada', desc: 'Palabras elegidas a mano para cada juego', icon: 'book', rotate: 'rotate-1' },
+      { title: 'Copia con un clic', desc: 'Copia resultados directamente al portapapeles', icon: 'copy', rotate: '-rotate-1' },
+    ],
+  },
+  fr: {
+    title: 'Choisissez Votre Jeu - Word Genie',
+    description: 'Choisissez votre jeu et commencez à résoudre. Solveurs Gartic Phone et Guess The Build avec des bases de mots sélectionnés.',
+    badge: `+${nf(totalWords)} mots prêts`,
+    h1a: 'Choisissez votre',
+    h1b: 'jeu',
+    sub: 'Chaque solveur est adapté au vocabulaire et aux motifs de sa plateforme. Choisissez-en un et commencez à gagner.',
+    words: 'mots',
+    themes: 'thèmes',
+    garticDesc: 'Recherche par motif en temps réel pour Gartic.io et Gartic Phone. Cinq langues de vocabulaire sélectionné de jeux de dessin.',
+    gtbDesc: 'Optimisé pour les constructions Hypixel et Minecraft. Vocabulaire de construction créative et prise en charge des thèmes à plusieurs mots.',
+    startMatching: 'Commencer la recherche',
+    startBuilding: 'Commencer à construire',
+    features: [
+      { title: 'Résultats instantanés', desc: 'Recherche par motif en temps réel pendant la saisie', icon: 'zap', rotate: '-rotate-1' },
+      { title: 'Base sélectionnée', desc: 'Mots choisis à la main pour chaque jeu', icon: 'book', rotate: 'rotate-1' },
+      { title: 'Copie en un clic', desc: 'Copiez les résultats directement dans le presse-papiers', icon: 'copy', rotate: '-rotate-1' },
+    ],
+  },
+  it: {
+    title: 'Scegli il Tuo Gioco - Word Genie',
+    description: 'Scegli il tuo gioco e inizia a risolvere. Risolutori per Gartic Phone e Guess The Build con database di parole selezionate.',
+    badge: `+${nf(totalWords)} parole pronte`,
+    h1a: 'Scegli il tuo',
+    h1b: 'gioco',
+    sub: 'Ogni risolutore è calibrato sul vocabolario e sugli schemi della sua piattaforma. Scegline uno e inizia a vincere.',
+    words: 'parole',
+    themes: 'temi',
+    garticDesc: 'Ricerca per schema in tempo reale per Gartic.io e Gartic Phone. Cinque lingue di vocabolario selezionato dai giochi di disegno.',
+    gtbDesc: 'Ottimizzato per le costruzioni di Hypixel e Minecraft. Vocabolario di costruzione creativa e supporto per temi con più parole.',
+    startMatching: 'Inizia a cercare',
+    startBuilding: 'Inizia a costruire',
+    features: [
+      { title: 'Risultati istantanei', desc: 'Ricerca per schema in tempo reale mentre digiti', icon: 'zap', rotate: '-rotate-1' },
+      { title: 'Database selezionato', desc: 'Parole scelte a mano per ogni gioco', icon: 'book', rotate: 'rotate-1' },
+      { title: 'Copia con un clic', desc: 'Copia i risultati direttamente negli appunti', icon: 'copy', rotate: '-rotate-1' },
     ],
   },
 } as const;

@@ -2,14 +2,14 @@
 import Layout from '../Layout.astro';
 import garticWords from '../../data/words/gartic-real.json';
 import gtbWords from '../../data/words/guess-build-real.json';
-import { localizePath, type Lang } from '../../i18n/utils';
+import { localizePath, langLocales, type Lang } from '../../i18n/utils';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const l = (p: string) => localizePath(p, lang);
-const nf = (n: number) => n.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US');
+const nf = (n: number) => n.toLocaleString(langLocales[lang]);
 
 const garticCount = nf(Object.values(garticWords.languages).reduce((sum, l) => sum + l.totalWords, 0));
 const gtbCount = nf(gtbWords.languages.en.totalWords);
@@ -88,6 +88,117 @@ const copy = {
     ctaTitle: 'Fale com a gente',
     ctaSub: 'Tem sugestões? Achou um bug? Adoraríamos ouvir você!',
     ctaButton: 'Fale Conosco',
+  },
+  es: {
+    title: 'Acerca de Word Genie | Nuestra Misión e Historia',
+    description: 'Conoce Word Genie, nuestra misión de ayudar a las comunidades de jugadores y por qué creamos esta herramienta.',
+    badge: 'Nuestra Historia',
+    h1a: 'Hecho por gamers,',
+    h1b: 'para gamers.',
+    sub: 'Word Genie existe para eliminar lo único que arruina las rondas de juegos de palabras: gastar segundos preciosos buscando la respuesta correcta en lugar de jugar.',
+    missionTitle: 'Nuestra Misión',
+    missionP1: 'Word Genie fue creado con una misión simple: mejorar la experiencia de los jugadores de Gartic y Guess The Build ofreciendo inspiración instantánea de palabras seleccionadas.',
+    missionP2: 'Creemos que tener acceso rápido a las palabras correctas ayuda a los jugadores a centrarse en lo que más aman — la diversión y la competición de los juegos, no la búsqueda de ideas.',
+    whyTitle: 'Por Qué Lo Creamos',
+    whyP1: 'Durante las partidas de Gartic, siempre estábamos buscando palabras para dibujar o adivinar. En Guess The Build, queríamos construir mejor pero nos faltaba inspiración.',
+    whyP2: 'En vez de guardarnos la solución, creamos Word Genie como una herramienta gratuita para toda la comunidad. Lo que empezó como un proyecto personal hoy ayuda a miles de jugadores en todo el mundo.',
+    offerLabel: 'Qué ofrecemos',
+    features: [
+      { icon: 'database', title: 'Bases de Palabras Seleccionadas', desc: `${garticCount} palabras de Gartic y ${gtbCount} temas de Guess The Build, extraídos de partidas reales.` },
+      { icon: 'zap', title: 'Búsqueda Instantánea por Patrón', desc: 'Escribe las letras que conoces, usa guiones bajos para el resto y recibe resultados en tiempo real — sin recargar la página.' },
+      { icon: 'bolt', title: 'Hecho para la Prisa de la Ronda', desc: 'Sin buscar páginas ni navegar por categorías — solo el solucionador, listo mientras corre el reloj.' },
+      { icon: 'mobile', title: 'Optimizado para Móvil', desc: 'Usa Word Genie en cualquier dispositivo, durante la propia partida. El campo es grande, rápido y táctil.' },
+      { icon: 'free', title: '100% Gratis', desc: 'Sin suscripciones, sin costes ocultos. Gratis para la comunidad, para siempre.' },
+      { icon: 'heart', title: 'Impulsado por la Comunidad', desc: 'Hecho por entusiastas de los juegos para entusiastas de los juegos. Tus sugerencias moldean la herramienta directamente.' },
+    ],
+    affTitle: 'Aviso de Afiliación',
+    affStrong: 'Word Genie no está afiliado, respaldado ni conectado con',
+    affRest: ' Gartic Inc., Minecraft, Hypixel Studios, Mojang Studios ni Microsoft Corporation. Somos una herramienta independiente, creada por fans para mejorar la experiencia de juego. Todas las marcas y títulos de juegos pertenecen a sus respectivos dueños.',
+    commitTitle: 'Nuestro Compromiso',
+    commitments: [
+      'Mantener Word Genie gratuito y accesible',
+      'Mantener listas de palabras precisas y actualizadas',
+      'Respetar la privacidad y los datos de los jugadores',
+      'Mejorar continuamente nuestras herramientas y funciones',
+      'Apoyar a las comunidades de jugadores que servimos',
+    ],
+    ctaTitle: 'Ponte en contacto',
+    ctaSub: '¿Tienes sugerencias? ¿Encontraste un bug? ¡Nos encantaría saber de ti!',
+    ctaButton: 'Contáctanos',
+  },
+  fr: {
+    title: 'À propos de Word Genie | Notre Mission et Notre Histoire',
+    description: 'Découvrez Word Genie, notre mission d’aider les communautés de joueurs et pourquoi nous avons créé cet outil.',
+    badge: 'Notre Histoire',
+    h1a: 'Fait par des gamers,',
+    h1b: 'pour des gamers.',
+    sub: 'Word Genie existe pour éliminer la seule chose qui gâche les manches des jeux de mots : perdre de précieuses secondes à chercher la bonne réponse au lieu de jouer.',
+    missionTitle: 'Notre Mission',
+    missionP1: 'Word Genie a été créé avec une mission simple : améliorer l’expérience des joueurs de Gartic et Guess The Build en offrant une inspiration instantanée de mots sélectionnés.',
+    missionP2: 'Nous pensons qu’un accès rapide aux bons mots aide les joueurs à se concentrer sur ce qu’ils aiment le plus — le plaisir et la compétition des jeux, pas la recherche d’idées.',
+    whyTitle: 'Pourquoi Nous l’Avons Créé',
+    whyP1: 'Pendant les parties de Gartic, nous passions notre temps à chercher des mots à dessiner ou à deviner. Sur Guess The Build, nous voulions mieux construire mais l’inspiration manquait.',
+    whyP2: 'Plutôt que de garder la solution pour nous, nous avons créé Word Genie comme un outil gratuit pour toute la communauté. Ce qui a commencé comme un projet personnel aide aujourd’hui des milliers de joueurs dans le monde.',
+    offerLabel: 'Ce que nous offrons',
+    features: [
+      { icon: 'database', title: 'Bases de Mots Sélectionnés', desc: `${garticCount} mots Gartic et ${gtbCount} thèmes Guess The Build, issus de vraies parties.` },
+      { icon: 'zap', title: 'Recherche Instantanée par Motif', desc: 'Tapez les lettres que vous connaissez, des tirets bas pour le reste, et obtenez des résultats en temps réel — sans recharger la page.' },
+      { icon: 'bolt', title: 'Conçu pour l’Urgence de la Manche', desc: 'Pas de pages à chercher ni de catégories à parcourir — juste le solveur, prêt pendant que le chrono tourne.' },
+      { icon: 'mobile', title: 'Optimisé Mobile', desc: 'Utilisez Word Genie sur n’importe quel appareil, pendant la partie elle-même. Le champ est grand, rapide et tactile.' },
+      { icon: 'free', title: '100% Gratuit', desc: 'Pas d’abonnements, pas de coûts cachés. Gratuit pour la communauté, pour toujours.' },
+      { icon: 'heart', title: 'Porté par la Communauté', desc: 'Fait par des passionnés de jeux pour des passionnés de jeux. Vos suggestions façonnent directement l’outil.' },
+    ],
+    affTitle: 'Avis de Non-Affiliation',
+    affStrong: 'Word Genie n’est ni affilié, ni approuvé, ni lié à',
+    affRest: ' Gartic Inc., Minecraft, Hypixel Studios, Mojang Studios ou Microsoft Corporation. Nous sommes un outil indépendant, créé par des fans pour améliorer l’expérience de jeu. Toutes les marques et titres de jeux appartiennent à leurs propriétaires respectifs.',
+    commitTitle: 'Notre Engagement',
+    commitments: [
+      'Garder Word Genie gratuit et accessible',
+      'Maintenir des listes de mots précises et à jour',
+      'Respecter la vie privée et les données des joueurs',
+      'Améliorer continuellement nos outils et fonctionnalités',
+      'Soutenir les communautés de joueurs que nous servons',
+    ],
+    ctaTitle: 'Contactez-nous',
+    ctaSub: 'Des suggestions ? Un bug ? Nous serions ravis de vous lire !',
+    ctaButton: 'Nous Contacter',
+  },
+  it: {
+    title: 'Chi Siamo - Word Genie | La Nostra Missione e Storia',
+    description: 'Scopri Word Genie, la nostra missione di aiutare le community di giocatori e perché abbiamo creato questo strumento.',
+    badge: 'La Nostra Storia',
+    h1a: 'Fatto da gamer,',
+    h1b: 'per gamer.',
+    sub: 'Word Genie esiste per eliminare l’unica cosa che rovina i turni dei giochi di parole: sprecare secondi preziosi a caccia della risposta giusta invece di giocare.',
+    missionTitle: 'La Nostra Missione',
+    missionP1: 'Word Genie è nato con una missione semplice: migliorare l’esperienza dei giocatori di Gartic e Guess The Build offrendo ispirazione istantanea con parole selezionate.',
+    missionP2: 'Crediamo che l’accesso rapido alle parole giuste aiuti i giocatori a concentrarsi su ciò che amano di più — il divertimento e la competizione dei giochi, non la ricerca di idee.',
+    whyTitle: 'Perché l’Abbiamo Creato',
+    whyP1: 'Durante le partite di Gartic, passavamo il tempo a cercare parole da disegnare o indovinare. Su Guess The Build volevamo costruire meglio ma mancava l’ispirazione.',
+    whyP2: 'Invece di tenerci la soluzione, abbiamo creato Word Genie come strumento gratuito per tutta la community. Quello che è nato come progetto personale oggi aiuta migliaia di giocatori nel mondo.',
+    offerLabel: 'Cosa offriamo',
+    features: [
+      { icon: 'database', title: 'Database di Parole Selezionate', desc: `${garticCount} parole Gartic e ${gtbCount} temi Guess The Build, estratti da partite reali.` },
+      { icon: 'zap', title: 'Ricerca Istantanea per Schema', desc: 'Digita le lettere che conosci, trattini bassi per il resto, e ottieni risultati in tempo reale — senza ricaricare la pagina.' },
+      { icon: 'bolt', title: 'Fatto per la Fretta del Turno', desc: 'Niente pagine da cercare né categorie da sfogliare — solo il risolutore, pronto mentre il tempo corre.' },
+      { icon: 'mobile', title: 'Ottimizzato per Mobile', desc: 'Usa Word Genie su qualsiasi dispositivo, durante la partita stessa. Il campo è grande, veloce e touch-friendly.' },
+      { icon: 'free', title: '100% Gratis', desc: 'Niente abbonamenti, niente costi nascosti. Gratis per la community, per sempre.' },
+      { icon: 'heart', title: 'Guidato dalla Community', desc: 'Fatto da appassionati di giochi per appassionati di giochi. I tuoi suggerimenti plasmano direttamente lo strumento.' },
+    ],
+    affTitle: 'Avviso di Affiliazione',
+    affStrong: 'Word Genie non è affiliato, approvato o collegato a',
+    affRest: ' Gartic Inc., Minecraft, Hypixel Studios, Mojang Studios o Microsoft Corporation. Siamo uno strumento indipendente, creato da fan per migliorare l’esperienza di gioco. Tutti i marchi e i titoli dei giochi appartengono ai rispettivi proprietari.',
+    commitTitle: 'Il Nostro Impegno',
+    commitments: [
+      'Mantenere Word Genie gratuito e accessibile',
+      'Mantenere liste di parole precise e aggiornate',
+      'Rispettare la privacy e i dati dei giocatori',
+      'Migliorare continuamente strumenti e funzionalità',
+      'Sostenere le community di giocatori che serviamo',
+    ],
+    ctaTitle: 'Mettiti in contatto',
+    ctaSub: 'Hai suggerimenti? Trovato un bug? Ci piacerebbe sentirti!',
+    ctaButton: 'Contattaci',
   },
 } as const;
 const t = copy[lang];
