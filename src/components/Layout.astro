@@ -1,6 +1,7 @@
 ---
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import { getLangFromUrl, switchLangPath } from '../i18n/utils';
 import '../styles/globals.css';
 
 export interface Props {
@@ -8,27 +9,40 @@ export interface Props {
   description?: string;
   image?: string;
   noIndex?: boolean;
+  /** Page exists in every language; emit hreflang alternates. */
+  localized?: boolean;
 }
 
 const {
   title,
-  description = 'Word Genie - Ultra-fast word solver for Gartic Phone and Guess The Build games. 15,000+ curated words with real-time pattern matching.',
+  description = 'Word Genie - Ultra-fast word solver for Gartic Phone and Guess The Build games. 26,000+ curated words with real-time pattern matching.',
   image = 'https://wordgenie.app/og-image.png',
   noIndex = false,
+  localized = false,
 } = Astro.props;
 
+const lang = getLangFromUrl(Astro.url);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const enUrl = new URL(switchLangPath(Astro.url.pathname, 'en'), Astro.site).toString();
+const ptUrl = new URL(switchLangPath(Astro.url.pathname, 'pt'), Astro.site).toString();
 const themeColor = '#0058be';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang === 'pt' ? 'pt-BR' : 'en'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {localized && (
+      <>
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="pt-BR" href={ptUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
+      </>
+    )}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

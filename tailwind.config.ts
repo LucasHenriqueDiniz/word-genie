@@ -94,7 +94,9 @@ export default {
       },
 
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Schibsted Grotesk', 'system-ui', 'sans-serif'],
+        display: ['Bricolage Grotesque', 'Schibsted Grotesk', 'system-ui', 'sans-serif'],
+        mono: ['Spline Sans Mono', 'ui-monospace', 'monospace'],
       },
 
       fontSize: {
@@ -145,6 +147,10 @@ export default {
         'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
         'blob': 'blob 8s ease-in-out infinite',
         'blob-slow': 'blob 12s ease-in-out infinite',
+        'marquee': 'marquee 28s linear infinite',
+        'tile-pop': 'tilePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both',
+        'floaty': 'floaty 5s ease-in-out infinite',
+        'caret': 'caret 1s steps(1) infinite',
       },
 
       keyframes: {
@@ -164,6 +170,22 @@ export default {
           '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
           '33%': { transform: 'translate(30px, -30px) scale(1.1)' },
           '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+        },
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        tilePop: {
+          from: { opacity: '0', transform: 'scale(0.3) rotate(-12deg)' },
+          to: { opacity: '1', transform: 'scale(1) rotate(0deg)' },
+        },
+        floaty: {
+          '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+          '50%': { transform: 'translateY(-10px) rotate(3deg)' },
+        },
+        caret: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0' },
         },
       },
 

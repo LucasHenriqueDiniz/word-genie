@@ -1,0 +1,195 @@
+---
+import Layout from '../Layout.astro';
+import SimpleSolver from '../SimpleSolver.tsx';
+import garticWordsData from '../../data/words/gartic-real.json';
+import { localizePath, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const l = (p: string) => localizePath(p, lang);
+
+const languages = Object.entries(garticWordsData.languages).map(([code, data]) => ({
+  code,
+  label: data.label,
+  words: data.words,
+}));
+const nf = (n: number) => n.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US');
+const totalWordCount = nf(languages.reduce((sum, langEntry) => sum + langEntry.words.length, 0));
+const languageNames = languages.map((langEntry) => langEntry.label).join(', ');
+
+const copy = {
+  en: {
+    title: 'Gartic Solver - Fast Word Matching in 5 Languages | Word Genie',
+    description: 'Use the Gartic solver to match hidden-letter patterns against curated drawing-game word lists in Portuguese, English, Spanish, French, and Italian.',
+    back: 'Back to Games',
+    other: 'GTB Solver',
+    badge: `${totalWordCount} words · ${languages.length} languages`,
+    h1a: 'Gartic',
+    h1b: 'Solver',
+    sub: 'Type the pattern you see on screen. Get instant matches. Win the round.',
+    solverLabel: 'Gartic pattern',
+    placeholder: 'Type here, e.g. c_t',
+    example: { pattern: 'c_t', word: 'cat' },
+    tips: ['Count the letter slots first', 'Use _ for unknown letters', 'Click any result to copy'],
+    faqTitle: 'Frequently Asked Questions',
+    faqs: [
+      { q: 'What is Gartic Phone / Gartic.io?', a: 'Gartic Phone and Gartic.io are online drawing-and-guessing games where one player draws a secret word while others try to guess it before time runs out.' },
+      { q: 'How do I use the pattern?', a: 'Type the letters you already know and replace unknown letters with an underscore (_). For example, c__t matches any 4-letter word starting with c and ending in t, like cart or chat.' },
+      { q: 'What languages are the words in?', a: `${totalWordCount} words across ${languages.length} languages: ${languageNames}. Use the language switcher above the input to change which dictionary the solver matches against.` },
+      { q: 'Does this work for every round?', a: 'It works whenever you know at least one letter or the word length. The more letters you have, the fewer (and more accurate) the matches.' },
+    ],
+    solverText: undefined,
+  },
+  pt: {
+    title: 'Solver de Gartic - Busca Rápida de Palavras em 5 Idiomas | Word Genie',
+    description: 'Use o solver de Gartic para encontrar palavras a partir de letras reveladas, com listas selecionadas de jogos de desenho em Português, Inglês, Espanhol, Francês e Italiano.',
+    back: 'Voltar aos Jogos',
+    other: 'Solver de GTB',
+    badge: `${totalWordCount} palavras · ${languages.length} idiomas`,
+    h1a: 'Solver de',
+    h1b: 'Gartic',
+    sub: 'Digite o padrão que aparece na tela. Receba resultados na hora. Vença a rodada.',
+    solverLabel: 'Padrão do Gartic',
+    placeholder: 'Digite aqui, ex.: gat_',
+    example: { pattern: 'gat_', word: 'gato' },
+    tips: ['Conte os espaços de letras primeiro', 'Use _ para letras desconhecidas', 'Clique num resultado para copiar'],
+    faqTitle: 'Perguntas Frequentes',
+    faqs: [
+      { q: 'O que é Gartic Phone / Gartic.io?', a: 'Gartic Phone e Gartic.io são jogos online de desenhar e adivinhar, em que um jogador desenha uma palavra secreta enquanto os outros tentam adivinhar antes do tempo acabar.' },
+      { q: 'Como uso o padrão?', a: 'Digite as letras que você já conhece e substitua as desconhecidas por underline (_). Por exemplo, c__o encontra qualquer palavra de 4 letras que começa com c e termina em o, como caro ou cabo.' },
+      { q: 'Em que idiomas estão as palavras?', a: `${totalWordCount} palavras em ${languages.length} idiomas: ${languageNames}. Use o seletor de idioma acima do campo para trocar o dicionário usado na busca.` },
+      { q: 'Funciona em qualquer rodada?', a: 'Funciona sempre que você souber pelo menos uma letra ou o tamanho da palavra. Quanto mais letras você tiver, menos (e mais precisos) serão os resultados.' },
+    ],
+    solverText: {
+      words: 'palavras',
+      use: 'Use',
+      helper: 'para letras ocultas',
+      helperGtb: 'espaços para temas com várias palavras',
+      example: 'Exemplo',
+      match: 'resultado',
+      matches: 'resultados',
+      noMatches: 'Nenhum resultado para',
+      tryReplacing: 'Tente trocar uma letra incerta por um underline.',
+      clickToCopy: 'Clique para copiar',
+      copied: '✓ Copiado',
+    },
+  },
+} as const;
+const t = copy[lang];
+---
+
+<Layout title={t.title} description={t.description} localized>
+  <main class="relative min-h-screen overflow-hidden">
+    <!-- Graph-paper background, fading out downward -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background-image: linear-gradient(to right, rgba(0,88,190,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,88,190,0.08) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 90%); mask-image: linear-gradient(to bottom, black 45%, transparent 90%);"
+    ></div>
+
+    <!-- Floating doodles -->
+    <svg class="animate-floaty pointer-events-none absolute left-[6%] top-40 hidden h-12 w-12 text-tertiary lg:block" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M24 6l4.6 13.4L42 24l-13.4 4.6L24 42l-4.6-13.4L6 24l13.4-4.6L24 6z" />
+    </svg>
+    <svg class="animate-floaty pointer-events-none absolute right-[7%] top-1/3 hidden h-14 w-14 text-primary lg:block" style="animation-delay: 1.2s" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 4L12 28h10l-4 16 16-24H24l2-16z" />
+    </svg>
+
+    <!-- Floating badges (absolute, don't affect layout flow) -->
+    <div class="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-5 lg:px-10">
+      <a href={l('/games')} class="group inline-flex items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-4 py-1.5 text-sm font-bold text-on-surface shadow-[3px_3px_0_#0b1c30] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0b1c30]">
+        <svg class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        {t.back}
+      </a>
+      <a href={l('/games/guess-build')} class="inline-flex items-center gap-2 rounded-full border-2 border-on-surface bg-tertiary px-4 py-1.5 text-sm font-bold text-white shadow-[3px_3px_0_#0b1c30] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0b1c30]">
+        {t.other}
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Hero + Solver -->
+    <section class="relative z-10 flex min-h-[calc(100vh-4.0625rem)] flex-col items-center justify-center px-6 py-16 lg:px-10">
+      <div class="animate-in text-center">
+        <span class="inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-4 py-1.5 text-sm font-bold text-on-surface shadow-[3px_3px_0_#0b1c30]">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-success"></span>
+          </span>
+          {t.badge}
+        </span>
+
+        <h1 class="mt-6 font-display text-4xl font-extrabold leading-tight tracking-tight text-on-surface sm:text-6xl lg:text-7xl">
+          {t.h1a}
+          <span class="relative inline-block whitespace-nowrap px-2">
+            <span class="absolute inset-x-0 bottom-[0.05em] top-[0.15em] -rotate-1 rounded-[0.3em] bg-primary-fixed"></span>
+            <span class="relative">{t.h1b}</span>
+          </span>
+        </h1>
+        <p class="mx-auto mt-4 max-w-xl text-lg text-on-surface-variant sm:text-xl">
+          {t.sub}
+        </p>
+      </div>
+
+      <!-- Solver -->
+      <div class="mt-8 w-full max-w-3xl">
+        <SimpleSolver
+          client:load
+          languages={languages}
+          game="gartic"
+          accent="blue"
+          label={t.solverLabel}
+          placeholder={t.placeholder}
+          example={t.example}
+          text={t.solverText}
+          defaultLangCode={lang}
+          locale={lang === 'pt' ? 'pt-BR' : 'en-US'}
+        />
+      </div>
+
+      <!-- Tips -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        {t.tips.map((tip, i) => (
+          <div class:list={['flex items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-3 py-1.5 text-xs font-bold text-on-surface shadow-[2px_2px_0_#0b1c30]', i % 2 === 0 ? '-rotate-1' : 'rotate-1']}>
+            <span class="grid h-4 w-4 flex-none place-items-center rounded bg-primary font-mono text-[10px] font-bold text-white">{i + 1}</span>
+            {tip}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="relative z-10 border-t border-outline-variant/30 bg-surface-container-low/50 py-20">
+      <div class="container-main max-w-3xl">
+        <h2 class="mb-8 text-center font-display text-3xl font-extrabold tracking-tight text-on-surface">{t.faqTitle}</h2>
+        <div class="space-y-4">
+          {t.faqs.map((faq) => (
+            <details class="group overflow-hidden rounded-2xl border-2 border-outline-variant bg-surface-container-lowest transition-all open:border-on-surface open:shadow-[5px_5px_0_#0b1c30]">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-bold text-on-surface">
+                {faq.q}
+                <svg class="h-5 w-5 flex-none text-on-surface-variant transition-transform duration-300 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <div class="px-5 pb-5 text-on-surface-variant">{faq.a}</div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: t.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    })} />
+  </main>
+</Layout>

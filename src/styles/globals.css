@@ -1,5 +1,5 @@
-/* Inter font import */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+/* Fonts: Bricolage Grotesque (display), Schibsted Grotesk (body), Spline Sans Mono (tiles) */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Spline+Sans+Mono:wght@500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -27,15 +27,15 @@
   }
 
   h1 {
-    @apply text-display-lg font-extrabold tracking-tight text-on-surface;
+    @apply font-display text-display-lg font-extrabold tracking-tight text-on-surface;
   }
 
   h2 {
-    @apply text-headline-md font-bold tracking-tight text-on-surface;
+    @apply font-display text-headline-md font-bold tracking-tight text-on-surface;
   }
 
   h3 {
-    @apply text-headline-sm font-semibold text-on-surface;
+    @apply font-display text-headline-sm font-semibold text-on-surface;
   }
 
   h4, h5, h6 {
