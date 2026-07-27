@@ -1,9 +1,32 @@
 {
   "name": "word-genie",
   "version": "1.0.0",
-  "description": "Word Helper for Gartic and Guess The Build games",
+  "description": "Ultra-fast word solver for Gartic Phone and Guess The Build. Real-time pattern matching, 26,426+ words in 5 languages, 100% free.",
+  "author": "Lucas Henrique Diniz <lucas.hdo@hotmail.com>",
+  "license": "MIT",
+  "homepage": "https://wordgenie.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LucasHenriqueDiniz/word-genie.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LucasHenriqueDiniz/word-genie/issues",
+    "email": "support@wordgenie.app"
+  },
+  "keywords": [
+    "gartic",
+    "gartic-phone",
+    "guess-the-build",
+    "hypixel",
+    "minecraft",
+    "word-game",
+    "pattern-matching",
+    "solver",
+    "i18n",
+    "astro"
+  ],
   "type": "module",
-  "private": true,
+  "private": false,
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
