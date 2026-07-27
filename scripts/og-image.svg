@@ -1,77 +1,132 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f8fbff" />
-      <stop offset="45%" stop-color="#eef6ff" />
-      <stop offset="100%" stop-color="#fff7ed" />
+    <linearGradient id="paperBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf9f8" />
+      <stop offset="100%" stop-color="#f5f1ee" />
     </linearGradient>
+
+    <!-- Graph paper pattern -->
+    <pattern id="gridPattern" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M 34 0 L 0 0 0 34" fill="none" stroke="rgba(0,88,190,0.08)" stroke-width="1"/>
+    </pattern>
+
+    <!-- Washi tape shadows -->
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="5" dy="5" stdDeviation="0" flood-opacity="0.3" flood-color="#0b1c30" />
+    </filter>
   </defs>
 
-  <rect width="1200" height="630" fill="url(#bg)" />
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#paperBg)" />
+  <rect width="1200" height="630" fill="url(#gridPattern)" />
 
-  <!-- Logo -->
-  <g transform="translate(80,86)">
-    <rect width="64" height="64" rx="16" fill="#0058be" />
-    <path d="M22 8v16M14 20h16M20 60v16m-8-8h16M42 8l9.14 27.43L78 44l-22.86 8.57L46 80l-8.57-27.43L10 44l27.43-8.57z"
-      transform="translate(2,2) scale(0.7)"
-      fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="84" y="43" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" fill="#020617" letter-spacing="-1">Word Genie</text>
+  <!-- Floating doodles -->
+  <!-- Star left -->
+  <g transform="translate(120,80)" opacity="0.6">
+    <path d="M12 2l3.6 10.8L27 16l-10.8 3.6L12 30l-3.6-10.8L0 16l10.8-3.6z"
+      fill="none" stroke="#d46d4c" stroke-width="2.5" stroke-linecap="round" />
   </g>
 
-  <!-- Headline -->
-  <text x="80" y="252" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="900" fill="#020617" textLength="620" lengthAdjust="spacingAndGlyphs">
-    Instant Word
-  </text>
-  <text x="80" y="330" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="900" fill="#0058be" textLength="500" lengthAdjust="spacingAndGlyphs">
-    Solver
-  </text>
-
-  <!-- Subheadline -->
-  <text x="80" y="400" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="600" fill="#42474f" textLength="640" lengthAdjust="spacingAndGlyphs">
-    For Gartic Phone &amp; Guess The Build
-  </text>
-
-  <!-- Stat pills -->
-  <g transform="translate(80,450)" font-family="Arial, Helvetica, sans-serif" font-weight="800">
-    <rect width="200" height="56" rx="28" fill="#0058be" fill-opacity="0.1" />
-    <text x="100" y="36" font-size="21" fill="#0058be" text-anchor="middle" textLength="150" lengthAdjust="spacingAndGlyphs">6,063+ words</text>
-
-    <rect x="216" width="150" height="56" rx="28" fill="#0058be" fill-opacity="0.1" />
-    <text x="291" y="36" font-size="21" fill="#0058be" text-anchor="middle" textLength="100" lengthAdjust="spacingAndGlyphs">100% Free</text>
-
-    <rect x="382" width="180" height="56" rx="28" fill="#924700" fill-opacity="0.1" />
-    <text x="472" y="36" font-size="21" fill="#924700" text-anchor="middle" textLength="130" lengthAdjust="spacingAndGlyphs">Real-time</text>
+  <!-- Lightning right -->
+  <g transform="translate(1050,520)" opacity="0.5">
+    <path d="M8 0L4 12h8l-6 18 14-22h-8z"
+      fill="none" stroke="#0058be" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
   </g>
 
-  <!-- Pattern card (right side) -->
-  <g transform="translate(830,150)">
-    <rect width="290" height="330" rx="28" fill="#ffffff" stroke="#c2c6d6" stroke-width="2" />
+  <!-- Main content card with washi tape -->
+  <g filter="url(#shadow)">
+    <!-- Washi tape effect (top left) -->
+    <rect x="50" y="28" width="900" height="24" rx="4" fill="#0058be" opacity="0.75" transform="rotate(-3)" />
 
-    <text x="28" y="46" font-family="monospace" font-size="15" font-weight="700" fill="#727785">PATTERN</text>
+    <!-- Card body -->
+    <rect x="50" y="50" width="900" height="520" rx="24" fill="#ffffff" stroke="#0b1c30" stroke-width="2.5" />
 
-    <!-- letter tiles: G _ N _ -->
-    <g font-family="monospace" font-size="30" font-weight="800" text-anchor="middle">
-      <rect x="28" y="62" width="56" height="56" rx="12" fill="#0058be" fill-opacity="0.12" stroke="#0058be" stroke-width="2" />
-      <text x="56" y="100" fill="#0058be">G</text>
+    <!-- Content inside card -->
+    <g transform="translate(70,70)">
+      <!-- Logo + Brand -->
+      <g>
+        <rect width="48" height="48" rx="10" fill="#0058be" />
+        <path d="M14 6v12M10 15h12M14 42v12m-6-6h12M30 6l6.5 19.5L52 28l-16.5 6.5L30 58l-6.5-19.5L0 28l16.5-6.5z"
+          transform="translate(2,2) scale(0.5)"
+          fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <text x="60" y="32" font-family="Bricolage Grotesque, sans-serif" font-size="32" font-weight="900" fill="#0b1c30">Word Genie</text>
 
-      <rect x="94" y="62" width="56" height="56" rx="12" fill="#ffffff" stroke="#c2c6d6" stroke-width="2" stroke-dasharray="6 6" />
-      <text x="122" y="100" fill="#c2c6d6">_</text>
+      <!-- Main headline -->
+      <text x="0" y="100" font-family="Bricolage Grotesque, sans-serif" font-size="56" font-weight="900" fill="#0b1c30" letter-spacing="-1">
+        Instant Word Solver
+      </text>
 
-      <rect x="160" y="62" width="56" height="56" rx="12" fill="#0058be" fill-opacity="0.12" stroke="#0058be" stroke-width="2" />
-      <text x="188" y="100" fill="#0058be">N</text>
+      <!-- Subheadline -->
+      <text x="0" y="150" font-family="Bricolage Grotesque, sans-serif" font-size="18" font-weight="600" fill="#666" letter-spacing="0.5">
+        Real-time pattern matching for Gartic Phone &amp; Guess The Build
+      </text>
 
-      <rect x="226" y="62" width="56" height="56" rx="12" fill="#ffffff" stroke="#c2c6d6" stroke-width="2" stroke-dasharray="6 6" />
-      <text x="254" y="100" fill="#c2c6d6">_</text>
+      <!-- Stats badges (rotated, sticker-like) -->
+      <g transform="translate(0,180)">
+        <!-- Badge 1: Words -->
+        <g transform="translate(0,0) rotate(-2)">
+          <rect width="160" height="48" rx="12" fill="#0058be" stroke="#0b1c30" stroke-width="2" />
+          <text x="80" y="31" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">
+            26,426 Words
+          </text>
+        </g>
+
+        <!-- Badge 2: Languages -->
+        <g transform="translate(180,5) rotate(2)">
+          <rect width="160" height="48" rx="12" fill="#d46d4c" stroke="#0b1c30" stroke-width="2" />
+          <text x="80" y="31" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">
+            5 Languages
+          </text>
+        </g>
+
+        <!-- Badge 3: Free -->
+        <g transform="translate(360,-3) rotate(-1.5)">
+          <rect width="120" height="48" rx="12" fill="#2d82c0" stroke="#0b1c30" stroke-width="2" />
+          <text x="60" y="31" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">
+            100% Free
+          </text>
+        </g>
+      </g>
+
+      <!-- Example section -->
+      <g transform="translate(0,280)">
+        <text x="0" y="0" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="700" fill="#0058be" letter-spacing="1">
+          EXAMPLE
+        </text>
+
+        <!-- Pattern input box -->
+        <rect x="0" y="15" width="220" height="50" rx="10" fill="#eef6ff" stroke="#0058be" stroke-width="1.5" stroke-dasharray="4 4" />
+        <text x="110" y="48" font-family="monospace" font-size="24" font-weight="800" fill="#0058be" text-anchor="middle">
+          g_t_
+        </text>
+
+        <!-- Arrow -->
+        <path d="M 240 35 L 280 35" stroke="#0b1c30" stroke-width="2.5" fill="none" stroke-linecap="round" marker-end="url(#arrowhead)" />
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <polygon points="0 0, 10 3, 0 6" fill="#0b1c30" />
+          </marker>
+        </defs>
+
+        <!-- Results -->
+        <g transform="translate(300,15)">
+          <rect width="200" height="50" rx="10" fill="#d46d4c" opacity="0.15" />
+          <text x="100" y="30" font-family="Bricolage Grotesque, sans-serif" font-size="18" font-weight="800" fill="#d46d4c" text-anchor="middle">
+            gato • gate • gate
+          </text>
+        </g>
+      </g>
+
+      <!-- Tagline -->
+      <text x="0" y="400" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="600" fill="#333">
+        Type. Match. Win. No signup required.
+      </text>
     </g>
-
-    <rect x="28" y="150" width="234" height="52" rx="12" fill="#0058be" fill-opacity="0.1" />
-    <text x="46" y="183" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#0058be">GENIE</text>
-    <text x="262" y="183" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0058be" text-anchor="end">98% MATCH</text>
-
-    <rect x="28" y="212" width="234" height="52" rx="12" fill="#eff4ff" />
-    <text x="46" y="245" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#727785">GENOME</text>
-
-    <text x="28" y="300" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#727785">Type letters you know.</text>
-    <text x="28" y="322" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="600" fill="#727785">Get matches in milliseconds.</text>
   </g>
+
+  <!-- Small decorative circles (scattered) -->
+  <circle cx="1100" cy="100" r="6" fill="#d46d4c" opacity="0.4" />
+  <circle cx="100" cy="550" r="4" fill="#0058be" opacity="0.3" />
+  <circle cx="950" cy="80" r="5" fill="#2d82c0" opacity="0.35" />
 </svg>
