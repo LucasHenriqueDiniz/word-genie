@@ -3,14 +3,14 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Made with Astro](https://img.shields.io/badge/Made%20with-Astro-FF5D01?style=flat&logo=astro)](https://astro.build)
 [![Hosted on Cloudflare Pages](https://img.shields.io/badge/Hosted%20on-Cloudflare%20Pages-F38020?style=flat&logo=cloudflare)](https://pages.cloudflare.com)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-wordgenie.app-0058be?style=flat)](https://wordgenie.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-word--genie.pages.dev-0058be?style=flat)](https://word-genie.pages.dev)
 
 **Ultra-fast word solver for Gartic Phone and Guess The Build.** Type the pattern you see, get instant matches in milliseconds. No signup, no ads, no waiting.
 
 <div align="center">
-  <a href="https://wordgenie.app"><strong>→ Try Word Genie Now</strong></a> • 
+  <a href="https://word-genie.pages.dev"><strong>→ Try Word Genie Now</strong></a> • 
   <a href="https://github.com/LucasHenriqueDiniz/word-genie/issues">Report Bug</a> • 
-  <a href="mailto:suggest@wordgenie.app">Request Feature</a>
+  <a href="https://github.com/LucasHenriqueDiniz/word-genie/issues">Request Feature</a>
 </div>
 
 ---
@@ -155,12 +155,14 @@ word-genie/
 | `/games/guess-build` | GTB theme matcher (English) |
 | `/blog` | Articles on strategy and word lists |
 | `/about` | Mission, team, commitments |
-| `/contact` | Support email, feedback forms |
+| `/contact` | Support and feedback |
 | `/privacy-policy` | GDPR/privacy compliance |
 | `/terms` | Terms of service |
 | `/disclaimer` | Affiliation disclaimer |
 
 All main pages (home, games, about, contact) exist in 5 languages under `/pt/`, `/es/`, `/fr/`, `/it/`.
+
+**Live:** https://word-genie.pages.dev
 
 ---
 
@@ -207,7 +209,7 @@ We're always looking for:
 
 **How to contribute:**
 1. Open an [issue](https://github.com/LucasHenriqueDiniz/word-genie/issues)
-2. Or email [suggest@wordgenie.app](mailto:suggest@wordgenie.app)
+2. Or start a [discussion](https://github.com/LucasHenriqueDiniz/word-genie/discussions)
 
 ---
 
@@ -232,11 +234,9 @@ All game names and trademarks are property of their respective owners. This is a
 ## 📧 Support & Contact
 
 - 🐛 **Report bugs:** [GitHub Issues](https://github.com/LucasHenriqueDiniz/word-genie/issues)
-- 💡 **Suggestions:** [suggest@wordgenie.app](mailto:suggest@wordgenie.app)
-- ❓ **Questions:** [support@wordgenie.app](mailto:support@wordgenie.app)
-- 🌐 **Visit:** [wordgenie.app](https://wordgenie.app)
-
-**Response time:** We aim to reply within 48 hours.
+- 💡 **Suggestions:** [GitHub Discussions](https://github.com/LucasHenriqueDiniz/word-genie/discussions)
+- ❓ **Questions:** [GitHub Discussions](https://github.com/LucasHenriqueDiniz/word-genie/discussions)
+- 🌐 **Visit:** [word-genie.pages.dev](https://word-genie.pages.dev)
 
 ---
 
