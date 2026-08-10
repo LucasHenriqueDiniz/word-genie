@@ -35,9 +35,9 @@ The best drawings are instantly recognizable. Details come second to clear outli
 Know 100+ drawable words across different difficulties. This breadth helps you adapt to any word.
 
 **Building vocabulary:**
-- [Browse easy words →](https://wordgenie.app/games/gartic)
-- [Master medium words →](https://wordgenie.app/games/gartic)
-- [Challenge yourself with hard words →](https://wordgenie.app/games/gartic)
+- [Browse easy words →](/games/gartic)
+- [Master medium words →](/games/gartic)
+- [Challenge yourself with hard words →](/games/gartic)
 - Practice drawing 5 new words daily
 
 ## Daily Practice Routine (15 minutes)
@@ -127,10 +127,10 @@ If 5 people guess "elephant" and it's not that, what else is big and gray?
 
 Use Word Genie to organize your practice:
 
-- [All animal words by difficulty →](https://wordgenie.app/games/gartic)
-- [All food words →](https://wordgenie.app/games/gartic)
-- [All place words →](https://wordgenie.app/games/gartic)
-- [All character/role words →](https://wordgenie.app/games/gartic)
+- [All animal words by difficulty →](/games/gartic)
+- [All food words →](/games/gartic)
+- [All place words →](/games/gartic)
+- [All character/role words →](/games/gartic)
 
 ## The Path to Mastery
 

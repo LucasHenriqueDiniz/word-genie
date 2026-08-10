@@ -50,7 +50,7 @@ Background elements matter:
 - "Scribbles" probably means action, not a random object
 - Stick figures are people doing things, not specific professions
 
-[Browse word lists by category →](https://wordgenie.app/games)
+[Browse word lists by category →](/games)
 
 ## Word Selection Strategy
 
@@ -90,7 +90,7 @@ Background elements matter:
 
 "**Practice your speed drawing**" - The faster you draw, the faster people guess correctly.
 
-"**Know your word lists**" - Familiarity breeds speed. Practice drawing words from [each category →](https://wordgenie.app/games/gartic)
+"**Know your word lists**" - Familiarity breeds speed. Practice drawing words from [each category →](/games/gartic)
 
 "**Read the guesses**" - If people keep guessing wrong, your drawing might be ambiguous. Restart with clearer lines.
 
@@ -100,10 +100,10 @@ Background elements matter:
 
 Use our category guides to build your drawing repertoire:
 
-- [Easy animals to start with →](https://wordgenie.app/games/gartic)
-- [Medium objects for variety →](https://wordgenie.app/games/gartic)
-- [Hard words to show skill →](https://wordgenie.app/games/gartic)
-- [Strategic food words →](https://wordgenie.app/games/gartic)
+- [Easy animals to start with →](/games/gartic)
+- [Medium objects for variety →](/games/gartic)
+- [Hard words to show skill →](/games/gartic)
+- [Strategic food words →](/games/gartic)
 
 ## The Winning Formula
 

@@ -16,7 +16,7 @@ export interface Props {
 const {
   title,
   description = 'Word Genie - Ultra-fast word solver for Gartic Phone and Guess The Build games. 26,000+ curated words with real-time pattern matching.',
-  image = 'https://wordgenie.app/og-image.png',
+  image = new URL('/og-image.png', Astro.site).toString(),
   noIndex = false,
   localized = false,
 } = Astro.props;
@@ -70,17 +70,6 @@ const themeColor = '#0058be';
     <!-- Preconnect to external services -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
-    <link rel="preconnect" href="https://www.google-analytics.com" />
-
-    <!-- Google Analytics (Replace with actual ID) -->
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-PLACEHOLDER');
-    </script>
 
     <!-- Theme & PWA -->
     <meta name="theme-color" content={themeColor} />

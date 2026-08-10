@@ -30,7 +30,7 @@ These animals have unique features that are easy to mess up:
 
 **Giraffe** - Long neck is everything. A simple giraffe is a long vertical line with a small head and spotted pattern.
 
-[Browse all challenging animal words →](https://wordgenie.app/games/gartic)
+[Browse all challenging animal words →](/games/gartic)
 
 ## Complex Objects & Instruments
 
@@ -74,7 +74,7 @@ Master these progressions:
 - Painting → Microscope
 - Sushi → Croissant
 
-[View all hard difficulty words →](https://wordgenie.app/games/gartic)
+[View all hard difficulty words →](/games/gartic)
 
 ## Practice Routine for Hard Words
 
