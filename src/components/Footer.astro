@@ -36,11 +36,11 @@ const t = labels[lang];
 // Blog and legal pages only exist in English for now.
 const links = [
   { href: l('/games'), label: t.games },
-  { href: '/blog', label: t.blog },
+  { href: '/blog/', label: t.blog },
   { href: l('/about'), label: t.about },
   { href: l('/contact'), label: t.contact },
-  { href: '/privacy-policy', label: t.privacy },
-  { href: '/terms', label: t.terms },
+  { href: '/privacy-policy/', label: t.privacy },
+  { href: '/terms/', label: t.terms },
 ];
 ---
 
@@ -67,7 +67,7 @@ const links = [
   <div class="border-t border-outline-variant/40">
     <div class="container-main flex flex-col items-center gap-1 py-4 text-center text-xs text-on-surface-variant sm:flex-row sm:justify-between sm:text-left">
       <p>{t.rights}</p>
-      <a href="/disclaimer" class="font-semibold hover:text-primary">{t.disclaimer}</a>
+      <a href="/disclaimer/" class="font-semibold hover:text-primary">{t.disclaimer}</a>
     </div>
   </div>
 </footer>

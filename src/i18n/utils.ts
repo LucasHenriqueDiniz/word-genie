@@ -26,10 +26,12 @@ export function getLangFromUrl(url: URL): Lang {
   return defaultLang;
 }
 
-/** Prefix a root-relative path with the language segment (default language stays unprefixed). */
+/** Prefix a root-relative path with the language segment (default language stays unprefixed).
+ * Always returns a trailing slash — Cloudflare Pages serves directories with one, so
+ * slash-less links and hreflang alternates would 308-redirect. */
 export function localizePath(path: string, lang: Lang): string {
-  if (lang === defaultLang) return path;
-  return path === '/' ? `/${lang}` : `/${lang}${path}`;
+  const p = lang === defaultLang ? path : path === '/' ? `/${lang}` : `/${lang}${path}`;
+  return p.endsWith('/') ? p : `${p}/`;
 }
 
 /** Strip a language prefix from a pathname, returning the default-language path. */

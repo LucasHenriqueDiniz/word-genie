@@ -11,6 +11,10 @@ export interface Props {
   noIndex?: boolean;
   /** Page exists in every language; emit hreflang alternates. */
   localized?: boolean;
+  /** Open Graph type; blog posts use 'article'. */
+  type?: 'website' | 'article';
+  /** ISO date for article:published_time (articles only). */
+  publishedDate?: string;
 }
 
 const {
@@ -19,6 +23,8 @@ const {
   image = new URL('/og-image.png', Astro.site).toString(),
   noIndex = false,
   localized = false,
+  type = 'website',
+  publishedDate,
 } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
@@ -48,11 +54,20 @@ const themeColor = '#0058be';
     )}
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Word Genie" />
+    <meta property="og:locale" content={langLocales[lang].replace('-', '_')} />
+    {localized &&
+      (Object.keys(languages) as Lang[])
+        .filter((code) => code !== lang)
+        .map((code) => <meta property="og:locale:alternate" content={langLocales[code].replace('-', '_')} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
     <meta property="og:url" content={canonicalUrl} />
+    {type === 'article' && publishedDate && (
+      <meta property="article:published_time" content={new Date(publishedDate).toISOString()} />
+    )}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />

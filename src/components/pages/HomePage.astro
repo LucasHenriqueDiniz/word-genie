@@ -231,6 +231,27 @@ const heroTiles = [
 ---
 
 <Layout title={t.title} description={t.description} localized>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'Word Genie',
+      description: t.description,
+      url: new URL(l('/'), Astro.site).toString(),
+      inLanguage: langLocales[lang],
+      applicationCategory: 'UtilityApplication',
+      operatingSystem: 'Any',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      featureList: [
+        'Pattern-based word matching for Gartic and Guess The Build',
+        'Real-time results ranked by likelihood',
+        'Multi-word theme support',
+        'Word lists in 5 languages',
+      ],
+    })}
+  />
   <!-- ============ HERO ============ -->
   <section class="relative overflow-hidden">
     <!-- Graph-paper background, fading out downward -->

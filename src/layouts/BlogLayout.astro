@@ -25,7 +25,28 @@ const categoryStyles: Record<string, string> = {
 };
 ---
 
-<Layout title={frontmatter.title} description={frontmatter.description}>
+<Layout
+  title={frontmatter.title}
+  description={frontmatter.description}
+  type="article"
+  publishedDate={frontmatter.date}
+>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: frontmatter.title,
+      description: frontmatter.description,
+      datePublished: new Date(frontmatter.date).toISOString(),
+      inLanguage: 'en-US',
+      image: new URL('/og-image.png', Astro.site).toString(),
+      author: { '@type': 'Organization', name: 'Word Genie' },
+      publisher: { '@type': 'Organization', name: 'Word Genie', url: Astro.site?.toString() },
+      mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+    })}
+  />
   <!-- Hero -->
   <section class="relative overflow-hidden py-16 lg:py-20">
     <!-- Graph-paper background, fading out downward -->
@@ -40,7 +61,7 @@ const categoryStyles: Record<string, string> = {
 
     <div class="container-main relative z-10 max-w-3xl">
       <div class="animate-in">
-        <a href="/blog" class="group mb-6 inline-flex items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-4 py-1.5 text-sm font-bold text-on-surface shadow-[3px_3px_0_#0b1c30] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0b1c30]">
+        <a href="/blog/" class="group mb-6 inline-flex items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-4 py-1.5 text-sm font-bold text-on-surface shadow-[3px_3px_0_#0b1c30] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0b1c30]">
           <svg class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
           </svg>
@@ -85,7 +106,7 @@ const categoryStyles: Record<string, string> = {
           <h2 class="font-display text-2xl font-extrabold tracking-tight text-inverse-on-surface">Ready to master your game?</h2>
           <p class="mt-3 text-inverse-on-surface/70">Use Word Genie to find the perfect words for {frontmatter.category}. Search by pattern and get instant matches.</p>
           <a
-            href="/games"
+            href="/games/"
             class="group mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-inverse-on-surface bg-tertiary-container px-6 py-3 font-bold text-white shadow-[4px_4px_0_#eaf1ff] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#eaf1ff]"
           >
             Find words now
@@ -101,11 +122,11 @@ const categoryStyles: Record<string, string> = {
     <div class="container-main max-w-3xl">
       <h2 class="mb-6 font-display text-2xl font-extrabold tracking-tight text-on-surface">Keep reading</h2>
       <div class="grid gap-6 sm:grid-cols-2">
-        <a href="/blog" class="group -rotate-[0.5deg] rounded-2xl border-2 border-on-surface bg-surface-container-lowest p-6 shadow-[4px_4px_0_#0b1c30] transition-all duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_#0b1c30]">
+        <a href="/blog/" class="group -rotate-[0.5deg] rounded-2xl border-2 border-on-surface bg-surface-container-lowest p-6 shadow-[4px_4px_0_#0b1c30] transition-all duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_#0b1c30]">
           <h3 class="font-display font-bold text-on-surface">Back to Blog</h3>
           <p class="mt-1 text-sm text-on-surface-variant">View all articles and guides</p>
         </a>
-        <a href="/games" class="group rotate-[0.5deg] rounded-2xl border-2 border-on-surface bg-surface-container-lowest p-6 shadow-[4px_4px_0_#0b1c30] transition-all duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_#0b1c30]">
+        <a href="/games/" class="group rotate-[0.5deg] rounded-2xl border-2 border-on-surface bg-surface-container-lowest p-6 shadow-[4px_4px_0_#0b1c30] transition-all duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_#0b1c30]">
           <h3 class="font-display font-bold text-on-surface">Word Solvers</h3>
           <p class="mt-1 text-sm text-on-surface-variant">Find words by pattern in real time</p>
         </a>
