@@ -3,7 +3,7 @@
 
 export const siteConfig = {
   siteName: 'Word Genie',
-  siteUrl: 'https://word-genie.pages.dev',
+  siteUrl: 'https://wordgenie.lucashdo.com',
   description: 'Fast word solver for Gartic and Guess The Build games with hidden-letter pattern matching.',
   author: 'Word Genie Team',
   email: 'support@wordgenie.app',
@@ -57,8 +57,8 @@ export const schemaConfig = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Word Genie',
-    url: 'https://word-genie.pages.dev',
-    logo: 'https://word-genie.pages.dev/og-image.png',
+    url: 'https://wordgenie.lucashdo.com',
+    logo: 'https://wordgenie.lucashdo.com/og-image.png',
     description: 'Word Helper for Gartic and Guess The Build games',
     sameAs: ['https://twitter.com/wordgenie'],
     contactPoint: {
@@ -73,7 +73,7 @@ export const schemaConfig = {
     '@type': 'WebApplication',
     name: 'Word Genie',
     description: 'Word Helper for Drawing and Building Games',
-    url: 'https://word-genie.pages.dev',
+    url: 'https://wordgenie.lucashdo.com',
     applicationCategory: 'UtilityApplication',
     offers: {
       '@type': 'Offer',
@@ -94,7 +94,7 @@ export const schemaConfig = {
     '@type': 'LocalBusiness',
     name: 'Word Genie',
     description: 'Online Game Word Helper Tool',
-    url: 'https://word-genie.pages.dev',
+    url: 'https://wordgenie.lucashdo.com',
     email: 'support@wordgenie.app',
   },
 };

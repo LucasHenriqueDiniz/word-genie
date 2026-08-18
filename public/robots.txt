@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://word-genie.pages.dev/sitemap-index.xml
+Sitemap: https://wordgenie.lucashdo.com/sitemap-index.xml

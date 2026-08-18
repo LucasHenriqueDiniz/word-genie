@@ -4,7 +4,7 @@
   "description": "Ultra-fast word solver for Gartic Phone and Guess The Build. Real-time pattern matching, 26,426+ words in 5 languages, 100% free.",
   "author": "Lucas Henrique Diniz <lucas.hdo@hotmail.com>",
   "license": "MIT",
-  "homepage": "https://word-genie.pages.dev",
+  "homepage": "https://wordgenie.lucashdo.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/LucasHenriqueDiniz/word-genie.git"
