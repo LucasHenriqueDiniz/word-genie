@@ -1,17 +1,14 @@
 // SEO Configuration for Word Genie
 // This file centralizes all SEO metadata and strategies
+import { contactEmail } from './contact';
 
 export const siteConfig = {
   siteName: 'Word Genie',
   siteUrl: 'https://wordgenie.lucashdo.com',
   description: 'Fast word solver for Gartic and Guess The Build games with hidden-letter pattern matching.',
   author: 'Word Genie Team',
-  email: 'support@wordgenie.app',
+  email: contactEmail,
   language: 'en-US',
-  socialProfiles: {
-    twitter: '@wordgenie',
-    github: 'wordgenie',
-  },
 };
 
 export const seoPages = {
@@ -60,11 +57,10 @@ export const schemaConfig = {
     url: 'https://wordgenie.lucashdo.com',
     logo: 'https://wordgenie.lucashdo.com/og-image.png',
     description: 'Word Helper for Gartic and Guess The Build games',
-    sameAs: ['https://twitter.com/wordgenie'],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Customer Support',
-      email: 'support@wordgenie.app',
+      email: contactEmail,
     },
   },
 
@@ -95,7 +91,7 @@ export const schemaConfig = {
     name: 'Word Genie',
     description: 'Online Game Word Helper Tool',
     url: 'https://wordgenie.lucashdo.com',
-    email: 'support@wordgenie.app',
+    email: contactEmail,
   },
 };
 

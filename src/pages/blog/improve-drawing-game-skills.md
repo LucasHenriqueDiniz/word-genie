@@ -7,8 +7,6 @@ category: General
 readTime: 9 min read
 ---
 
-# Improve Your Drawing Game Skills: The Complete Guide
-
 Whether you're playing Gartic, Skribbl.io, or Drawful, drawing game skills follow the same fundamentals. Master speed, recognition, and vocabulary, and you'll dominate any drawing game.
 
 ## The Three Pillars of Drawing Game Mastery
@@ -35,9 +33,9 @@ The best drawings are instantly recognizable. Details come second to clear outli
 Know 100+ drawable words across different difficulties. This breadth helps you adapt to any word.
 
 **Building vocabulary:**
-- [Browse easy words →](/games/gartic)
-- [Master medium words →](/games/gartic)
-- [Challenge yourself with hard words →](/games/gartic)
+- [Browse easy words →](/games/gartic/)
+- [Master medium words →](/games/gartic/)
+- [Challenge yourself with hard words →](/games/gartic/)
 - Practice drawing 5 new words daily
 
 ## Daily Practice Routine (15 minutes)
@@ -127,10 +125,10 @@ If 5 people guess "elephant" and it's not that, what else is big and gray?
 
 Use Word Genie to organize your practice:
 
-- [All animal words by difficulty →](/games/gartic)
-- [All food words →](/games/gartic)
-- [All place words →](/games/gartic)
-- [All character/role words →](/games/gartic)
+- [All animal words by difficulty →](/games/gartic/)
+- [All food words →](/games/gartic/)
+- [All place words →](/games/gartic/)
+- [All character/role words →](/games/gartic/)
 
 ## The Path to Mastery
 
@@ -144,4 +142,4 @@ The more you play, the better you get. Set aside 15 minutes daily, practice inte
 
 ---
 
-**Ready to play?** Start with our [easy word guide →](/blog/easy-words-to-draw)
+**Ready to play?** Start with our [easy word guide →](/blog/easy-words-to-draw/)

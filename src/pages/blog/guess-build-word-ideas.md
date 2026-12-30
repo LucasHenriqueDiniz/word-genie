@@ -7,8 +7,6 @@ category: Guess The Build
 readTime: 7 min read
 ---
 
-# Guess The Build Mastery: Best Words & Building Ideas
-
 Guess The Build is about turning concepts into Minecraft structures. Whether you're building a chicken coop or a wizard tower, having the right words in mind makes all the difference.
 
 ## Building by Category
@@ -34,7 +32,7 @@ For experienced builders:
 - **Wizard Tower** - Tall tower with magical elements. Stars and mystical touches.
 - **Lost City** - Ruins and ancient architecture. Atmospheric building.
 
-[Browse all building categories →](/games/guess-build)
+[Browse all building categories →](/games/guess-build/)
 
 ## Strategy for Different Build Types
 
@@ -66,10 +64,10 @@ Lean on magical aesthetics. Glowing blocks, mystical colors, floating elements. 
 
 ## Browse by Theme
 
-[Animal Structures →](/games/guess-build)  
-[Fantasy & Magic →](/games/guess-build)  
-[Food & Farms →](/games/guess-build)  
-[Geographic Features →](/games/guess-build)  
+[Animal Structures →](/games/guess-build/)  
+[Fantasy & Magic →](/games/guess-build/)  
+[Food & Farms →](/games/guess-build/)  
+[Geographic Features →](/games/guess-build/)  
 
 ## Pro Building Secrets
 
@@ -101,4 +99,4 @@ Best builders know their theme. They practice the same 10 structures until they 
 
 ---
 
-**Ready to improve?** Check our [drawing game skills guide →](/blog/improve-drawing-game-skills)
+**Ready to improve?** Check our [drawing game skills guide →](/blog/improve-drawing-game-skills/)

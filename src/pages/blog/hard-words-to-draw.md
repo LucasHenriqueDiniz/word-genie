@@ -7,8 +7,6 @@ category: Gartic
 readTime: 6 min read
 ---
 
-# Hard Gartic Words: Challenge Yourself with Complex Drawings
-
 Hard words separate the casual players from the Gartic pros. Drawing a platypus or croissant quickly shows you've practiced. These words build respect and make teammates trust your abilities.
 
 ## Why Draw Hard Words?
@@ -30,7 +28,7 @@ These animals have unique features that are easy to mess up:
 
 **Giraffe** - Long neck is everything. A simple giraffe is a long vertical line with a small head and spotted pattern.
 
-[Browse all challenging animal words →](/games/gartic)
+[Browse all challenging animal words →](/games/gartic/)
 
 ## Complex Objects & Instruments
 
@@ -74,7 +72,7 @@ Master these progressions:
 - Painting → Microscope
 - Sushi → Croissant
 
-[View all hard difficulty words →](/games/gartic)
+[View all hard difficulty words →](/games/gartic/)
 
 ## Practice Routine for Hard Words
 
@@ -90,4 +88,4 @@ Hard words offer something easy words don't: the thrill of landing a perfect dra
 
 ---
 
-**Next:** Learn strategies for winning consistently with our [Gartic Tips & Strategies →](/blog/gartic-tips-and-strategies)
+**Next:** Learn strategies for winning consistently with our [Gartic Tips & Strategies →](/blog/gartic-tips-and-strategies/)

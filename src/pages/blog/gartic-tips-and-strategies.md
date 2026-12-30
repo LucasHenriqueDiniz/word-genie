@@ -7,8 +7,6 @@ category: Gartic
 readTime: 8 min read
 ---
 
-# How to Win More Gartic Games: Tips & Strategies
-
 Winning consistently in Gartic comes down to three things: fast drawing, accurate guessing, and smart word selection. Master these fundamentals and you'll win way more games.
 
 ## Drawing Strategy
@@ -50,7 +48,7 @@ Background elements matter:
 - "Scribbles" probably means action, not a random object
 - Stick figures are people doing things, not specific professions
 
-[Browse word lists by category →](/games)
+[Browse word lists by category →](/games/)
 
 ## Word Selection Strategy
 
@@ -90,7 +88,7 @@ Background elements matter:
 
 "**Practice your speed drawing**" - The faster you draw, the faster people guess correctly.
 
-"**Know your word lists**" - Familiarity breeds speed. Practice drawing words from [each category →](/games/gartic)
+"**Know your word lists**" - Familiarity breeds speed. Practice drawing words from [each category →](/games/gartic/)
 
 "**Read the guesses**" - If people keep guessing wrong, your drawing might be ambiguous. Restart with clearer lines.
 
@@ -100,10 +98,10 @@ Background elements matter:
 
 Use our category guides to build your drawing repertoire:
 
-- [Easy animals to start with →](/games/gartic)
-- [Medium objects for variety →](/games/gartic)
-- [Hard words to show skill →](/games/gartic)
-- [Strategic food words →](/games/gartic)
+- [Easy animals to start with →](/games/gartic/)
+- [Medium objects for variety →](/games/gartic/)
+- [Hard words to show skill →](/games/gartic/)
+- [Strategic food words →](/games/gartic/)
 
 ## The Winning Formula
 
@@ -113,4 +111,4 @@ Spend 5 minutes daily practicing drawing words. Check Word Genie between games. 
 
 ---
 
-**Want to challenge yourself?** Check our [hard word guide →](/blog/hard-words-to-draw)
+**Want to challenge yourself?** Check our [hard word guide →](/blog/hard-words-to-draw/)
