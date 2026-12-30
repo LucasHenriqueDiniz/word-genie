@@ -10,7 +10,7 @@ export interface GarticLanguage {
   themes: Record<string, string[]>;
   /** Every word of the language once: the number the site shows. */
   words: string[];
-  /** What the solver searches: `words` plus the game spellings the fixes replaced. */
+  /** What the solver searches: `words` plus the game's other spellings of them. */
   solver: string[];
 }
 

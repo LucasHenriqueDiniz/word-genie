@@ -65,8 +65,7 @@ export function unite(lists: Iterable<readonly string[]>, lang: string): string[
 function clean(themes: RawThemes, fixes: Fixes, lang: string) {
   const drop = new Set(fixes.drop);
   const fix = new Map(Object.entries(fixes.fix ?? {}));
-  // Game spellings replaced by a fix that differs in more than accents.
-  const originals = new Set<string>();
+  const spellings = new Set<string>();
   const cleaned: Record<string, string[]> = {};
 
   for (const [theme, { words }] of Object.entries(themes)) {
@@ -77,13 +76,12 @@ function clean(themes: RawThemes, fixes: Fixes, lang: string) {
     for (const raw of words) {
       const word = tidy(raw);
       if (!isUsable(word) || dropHere.has(word) || drop.has(word)) continue;
-      const fixed = fix.get(word) ?? word;
-      if (fold(fixed) !== fold(word)) originals.add(word);
-      kept.push(fixed);
+      spellings.add(word);
+      kept.push(fix.get(word) ?? word);
     }
     cleaned[theme] = unite([kept], lang);
   }
-  return { cleaned, originals };
+  return { cleaned, spellings };
 }
 
 /** The words of each theme, as the pages show them. */
@@ -91,12 +89,14 @@ export function cleanThemes(themes: RawThemes, fixes: Fixes, lang: string): Reco
   return clean(themes, fixes, lang).cleaned;
 }
 
-/** The words the solver searches: every theme, plus the game spellings the fixes replaced. */
+/** The words the solver searches: every theme, plus the game's other spellings of them, but for accents. */
 export function solverWords(themes: RawThemes, fixes: Fixes, lang: string): string[] {
-  const { cleaned, originals } = clean(themes, fixes, lang);
-  const words = new Set(unite(Object.values(cleaned), lang));
-  for (const original of originals) words.add(original);
-  return [...words].sort((a, b) => a.localeCompare(b, lang));
+  const { cleaned, spellings } = clean(themes, fixes, lang);
+  const words = new Map(unite(Object.values(cleaned), lang).map((word) => [fold(word), word]));
+  for (const spelling of spellings) {
+    if (!words.has(fold(spelling))) words.set(fold(spelling), spelling);
+  }
+  return [...words.values()].sort((a, b) => a.localeCompare(b, lang));
 }
 
 /** Letters and digits only: what the game draws as blanks. */
@@ -126,9 +126,12 @@ export function factsOf(groups: readonly LetterGroup[]) {
   };
 }
 
+/** Folded, with the straight apostrophe of the lists: phones type the curly one. */
+const plain = (typed: string) => fold(typed.replace(/[\u00b4`’‘]/g, "'"));
+
 /** What the visitor typed, ready to compare with folded words. */
 export function foldTyped(typed: string): string {
-  return fold(typed.replace(/[\u00b4`’‘]/g, "'")).replace(/\s+/g, ' ').trim();
+  return plain(typed).replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -149,4 +152,21 @@ export function matchesFolded(typed: string, word: string): boolean {
 
 export function matches(typed: string, word: string): boolean {
   return matchesFolded(foldTyped(typed), fold(word));
+}
+
+/**
+ * The solver's rule: where the words that fit the pattern are in a list already folded. A pattern has as
+ * many characters as the word, and `_` and a space stand for any of them.
+ */
+export function solverMatches(pattern: string, words: readonly string[]): number[] {
+  const typed = plain(pattern);
+  const found: number[] = [];
+  words.forEach((word, index) => {
+    if (word.length !== typed.length) return;
+    for (let i = 0; i < typed.length; i++) {
+      if (typed[i] !== '_' && typed[i] !== ' ' && typed[i] !== word[i]) return;
+    }
+    found.push(index);
+  });
+  return found;
 }

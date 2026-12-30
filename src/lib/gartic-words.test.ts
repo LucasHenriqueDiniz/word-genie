@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import {
   cleanThemes,
   factsOf,
+  fold,
   groupByLetters,
   lettersOf,
   matches,
+  solverMatches,
   solverWords,
   tidy,
   type Fixes,
@@ -46,12 +48,35 @@ test('repeats differing in accent, space or hyphen keep the best spelling', () =
   assert.deepEqual(objects, ['manga', 'peixe-boi']);
 });
 
-test('the solver also knows the game spelling of a fixed word, unless only the accent changed', () => {
+test('the solver also knows the other spellings of the game, unless only the accent changed', () => {
   const words = solverWords(themes, fixes, 'pt');
   assert.ok(words.includes('yakisoba'));
   assert.ok(words.includes('yakissoba'));
+  assert.ok(words.includes('peixe-boi'));
+  assert.ok(words.includes('peixe boi'));
   assert.ok(!words.includes('feijao'));
   assert.ok(!words.includes('xxx'));
+});
+
+const solves = (pattern: string, word: string) => solverMatches(pattern, [fold(word)]).length === 1;
+
+test('the solver compares the whole word and ignores accents', () => {
+  assert.ok(solves('austria', 'áustria'));
+  assert.ok(solves('au_____', 'áustria'));
+  assert.ok(solves('ÁUSTRIA', 'áustria'));
+  assert.ok(solves('pau d’_gua', "pau d'água"));
+  assert.ok(!solves('ustria', 'áustria'));
+  assert.ok(!solves('au______', 'áustria'));
+});
+
+test('the solver says where in the list the words are', () => {
+  assert.deepEqual(solverMatches('_ato', ['gato', 'rio', 'pato', 'gatos']), [0, 2]);
+});
+
+test('in the solver a space is any one character', () => {
+  assert.ok(solves('mr   ean', 'mr. bean'));
+  assert.ok(solves('peixe boi', 'peixe-boi'));
+  assert.ok(!solves('g o', 'gato'));
 });
 
 test('letters exclude spaces, hyphens, apostrophes and dots', () => {

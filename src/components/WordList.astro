@@ -111,6 +111,7 @@ const groupText = (k: number) => (k === 1 ? text.groupOne : text.groupMany.repla
 
 <script>
   import { fold, foldTyped, matchesFolded } from '../lib/gartic-words';
+  import { copyText } from '../lib/copy';
 
   const root = document.querySelector<HTMLElement>('[data-word-list]');
   if (root) {
@@ -187,20 +188,18 @@ const groupText = (k: number) => (k === 1 ? text.groupOne : text.groupMany.repla
 
     let copied: HTMLElement | undefined;
     let timer = 0;
-    results.addEventListener('click', (event) => {
+    results.addEventListener('click', async (event) => {
       const li = (event.target as Element).closest('li');
-      if (!li) return;
-      navigator.clipboard.writeText(li.textContent!).then(() => {
-        copied?.classList.remove('wl-copied');
-        copied = li;
-        li.classList.add('wl-copied');
-        toast.textContent = toast.dataset.text!;
-        window.clearTimeout(timer);
-        timer = window.setTimeout(() => {
-          li.classList.remove('wl-copied');
-          toast.textContent = '';
-        }, 1200);
-      });
+      if (!li || !(await copyText(li.textContent!, li))) return;
+      copied?.classList.remove('wl-copied');
+      copied = li;
+      li.classList.add('wl-copied');
+      toast.textContent = toast.dataset.text!;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        li.classList.remove('wl-copied');
+        toast.textContent = '';
+      }, 1200);
     });
   }
 </script>

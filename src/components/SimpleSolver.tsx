@@ -1,5 +1,7 @@
 import { useMemo, useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { fold, solverMatches } from '../lib/gartic-words';
+import { copyText } from '../lib/copy';
 
 export interface LanguageOption {
   code: string;
@@ -77,19 +79,11 @@ export default function SimpleSolver({
     return () => clearTimeout(t);
   }, []);
 
+  const folded = useMemo(() => words.map(fold), [words]);
   const matches = useMemo(() => {
     if (!cleanPattern) return [];
-    return words
-      .filter(word => {
-        const w = word.toLowerCase();
-        if (w.length !== cleanPattern.length) return false;
-        for (let i = 0; i < cleanPattern.length; i++) {
-          if (cleanPattern[i] !== '_' && cleanPattern[i] !== ' ' && cleanPattern[i] !== w[i]) return false;
-        }
-        return true;
-      })
-      .slice(0, 200);
-  }, [cleanPattern, words]);
+    return solverMatches(cleanPattern, folded).slice(0, 200).map((index) => words[index]);
+  }, [cleanPattern, words, folded]);
 
   useEffect(() => {
     if (cleanPattern) setShowResults(true);
@@ -100,8 +94,8 @@ export default function SimpleSolver({
     ? { text: 'text-tertiary', bg: 'bg-tertiary', bgLight: 'bg-tertiary/10', border: 'border-tertiary', ring: 'focus-within:border-tertiary', gradient: 'from-tertiary/5', hoverBgLight: 'hover:bg-tertiary/10', hoverBorder: 'hover:border-on-surface' }
     : { text: 'text-primary', bg: 'bg-primary', bgLight: 'bg-primary/10', border: 'border-primary', ring: 'focus-within:border-primary', gradient: 'from-primary/5', hoverBgLight: 'hover:bg-primary/10', hoverBorder: 'hover:border-on-surface' };
 
-  const copyWord = async (word: string) => {
-    await navigator.clipboard.writeText(word);
+  const copyWord = async (word: string, button: HTMLElement) => {
+    if (!(await copyText(word, button))) return;
     setCopiedWord(word);
     setTimeout(() => setCopiedWord(null), 1200);
   };
@@ -266,7 +260,7 @@ export default function SimpleSolver({
                       transition={{ delay: Math.min(i * 0.02, 0.5), duration: 0.3, ease: 'easeOut' }}
                       whileHover={{ scale: 1.05, y: -2 }}
                       whileTap={{ scale: 0.97 }}
-                      onClick={() => copyWord(word)}
+                      onClick={(event) => copyWord(word, event.currentTarget)}
                       className={`group relative min-h-16 overflow-hidden rounded-2xl border-2 border-outline-variant bg-surface-container-lowest px-3 py-4 text-center transition-all ${accentColors.hoverBgLight} ${accentColors.hoverBorder} hover:shadow-[4px_4px_0_#0b1c30]`}
                       title={text.clickToCopy}
                     >
