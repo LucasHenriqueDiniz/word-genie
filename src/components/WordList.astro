@@ -1,0 +1,205 @@
+---
+// A word list grouped by number of letters, complete without JavaScript; the script adds the filter.
+import type { LetterGroup } from '../lib/gartic-words';
+import { langLocales, type Lang } from '../i18n/utils';
+
+export interface WordListText {
+  label: string;
+  placeholder: string;
+  help: string;
+  countOne: string;
+  /** `{x}` is the number. */
+  countMany: string;
+  none: string;
+  groupOne: string;
+  /** `{k}` is the number. */
+  groupMany: string;
+  copied: string;
+}
+
+interface Props {
+  lang: Lang;
+  groups: LetterGroup[];
+  text: WordListText;
+  /** Link shown with the "nothing fits" message. */
+  solver: { href: string; label: string };
+}
+const { lang, groups, text, solver } = Astro.props;
+const nf = (n: number) => n.toLocaleString(langLocales[lang]);
+const total = groups.reduce((sum, group) => sum + group.words.length, 0);
+const countText = (n: number) => (n === 1 ? text.countOne : text.countMany.replace('{x}', nf(n)));
+const groupText = (k: number) => (k === 1 ? text.groupOne : text.groupMany.replace('{k}', nf(k)));
+---
+
+<div class="wl" data-word-list data-locale={langLocales[lang]} data-one={text.countOne} data-many={text.countMany}>
+  <div class="wl-bar">
+    <div class="wl-field" data-field hidden>
+      <div class="flex items-baseline justify-between gap-3">
+        <label for="word-filter" class="text-sm font-bold text-on-surface">{text.label}</label>
+        <span class="whitespace-nowrap font-mono text-xs font-bold text-on-surface-variant" aria-live="polite" data-count>{countText(total)}</span>
+      </div>
+      <input
+        id="word-filter"
+        type="search"
+        placeholder={text.placeholder}
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        class="mt-1 w-full rounded-2xl border-2 border-on-surface bg-surface-container-lowest px-4 py-2 font-mono text-xl font-bold tracking-wider text-on-surface shadow-[4px_4px_0_#0b1c30] placeholder:text-on-surface/30"
+      />
+    </div>
+    <p class="wl-help text-sm text-on-surface-variant" data-help hidden>{text.help}</p>
+    <nav class="wl-numbers">
+      {groups.map((group) => (
+        <a href={`#l-${group.letters}`} aria-label={`${groupText(group.letters)}: ${countText(group.words.length)}`}>
+          <b>{nf(group.letters)}</b> <span>{nf(group.words.length)}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+
+  <div data-results>
+    <p class="wl-none" data-none hidden>
+      {text.none} <a href={solver.href} class="font-bold underline">{solver.label}</a>
+    </p>
+    {groups.map((group) => (
+      <section id={`l-${group.letters}`} class="wl-group" data-group>
+        <h2>{groupText(group.letters)} <span>{nf(group.words.length)}</span></h2>
+        <ul style={`--n:${group.words.length}`}>{group.words.map((word) => <li>{word}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+
+  <p class="wl-toast" role="status" data-toast data-text={text.copied}></p>
+</div>
+
+<!-- Global and class-based: scoped styles would put an attribute on each of the thousands of words. -->
+<style is:global>
+  .wl [hidden] { display: none !important; }
+  .wl-bar { display: contents; }
+  .wl-field { position: sticky; top: 4.0625rem; z-index: 30; margin: 0 -1rem; padding: 0.5rem 1rem 0.75rem; background: #f8f9ff; border-bottom: 2px solid #0b1c30; }
+  .wl-help { margin-top: 0.75rem; }
+  .wl-numbers { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.75rem 2px; }
+  .wl-numbers a { flex: none; display: inline-flex; align-items: baseline; gap: 0.375rem; border: 2px solid #0b1c30; border-radius: 0.75rem; background: #fff; box-shadow: 2px 2px 0 #0b1c30; padding: 0.25rem 0.625rem; color: #0b1c30; font-family: 'Spline Sans Mono', ui-monospace, monospace; }
+  .wl-numbers span { font-size: 0.75rem; color: #424754; }
+  .wl-group { scroll-margin-top: var(--wl-offset, 5rem); margin-top: 1.5rem; }
+  .wl-group h2 { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid #0b1c30; padding-bottom: 0.25rem; }
+  .wl-group h2 span { font-family: 'Spline Sans Mono', ui-monospace, monospace; font-size: 0.875rem; color: #424754; }
+  /* Off-screen lists are not laid out, so filtering thousands of words stays fast; their height is
+     estimated from the number of words and columns. */
+  .wl-group ul { --cols: 2; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: 1rem; padding-top: 0.5rem; font-size: 1rem; line-height: 1.5; content-visibility: auto; contain-intrinsic-height: calc((var(--n) / var(--cols) + 0.5) * 2rem); }
+  .wl-group li { padding: 0.25rem 0.25rem; overflow-wrap: anywhere; border-radius: 0.25rem; }
+  .wl-js .wl-group li { cursor: pointer; }
+  .wl-js .wl-group li:hover { background: #e5eeff; }
+  .wl-group li.wl-copied, .wl-js .wl-group li.wl-copied:hover { background: #0058be; color: #fff; }
+  .wl-none { margin-top: 1.5rem; border: 2px dashed #727785; border-radius: 1rem; padding: 1.5rem 1rem; text-align: center; }
+  .wl-toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 40; border: 2px solid #0b1c30; border-radius: 9999px; background: #fff; box-shadow: 3px 3px 0 #0b1c30; padding: 0.375rem 1rem; font-weight: 700; }
+  .wl-toast:empty { display: none; }
+  @media (min-width: 640px) { .wl-group ul { --cols: 3; } }
+  @media (min-width: 768px) {
+    .wl-bar { display: block; position: sticky; top: 4.0625rem; z-index: 30; background: #f8f9ff; border-bottom: 2px solid #0b1c30; padding-top: 0.5rem; }
+    .wl-field { position: static; margin: 0; padding: 0; border: 0; }
+    .wl-help { margin-top: 0.5rem; }
+    .wl-numbers { flex-wrap: wrap; overflow: visible; gap: 0.375rem; padding: 0.5rem 2px; }
+    .wl-numbers a { padding: 0 0.5rem; }
+    .wl-group { scroll-margin-top: var(--wl-offset, 12rem); }
+    .wl-group ul { --cols: 4; }
+  }
+  @media (min-width: 1024px) { .wl-group ul { --cols: 5; } }
+  @media (min-width: 1280px) { .wl-group ul { --cols: 6; } }
+</style>
+
+<script>
+  import { fold, foldTyped, matchesFolded } from '../lib/gartic-words';
+  import { copyText } from '../lib/copy';
+
+  const root = document.querySelector<HTMLElement>('[data-word-list]');
+  if (root) {
+    const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+    const bar = find('.wl-bar');
+    const field = find('[data-field]');
+    const input = find<HTMLInputElement>('input');
+    const count = find('[data-count]');
+    const none = find('[data-none]');
+    const results = find('[data-results]');
+    const toast = find('[data-toast]');
+    const nf = new Intl.NumberFormat(root.dataset.locale);
+
+    const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-group]'), (section) => {
+      const chip = find(`a[href="#${section.id}"]`);
+      return {
+        section,
+        chip,
+        totals: [section.querySelector('h2 span')!, chip.querySelector('span')!],
+        list: section.querySelector('ul')!,
+        items: Array.from(section.querySelectorAll('li'), (li) => ({ li, word: fold(li.textContent!) })),
+        matched: '',
+      };
+    });
+
+    for (const group of groups) group.matched = group.items.map(({ li }) => li.textContent).join('\n');
+    root.classList.add('wl-js');
+    field.hidden = false;
+    find('[data-help]').hidden = false;
+
+    // Anchors must land below whatever stays on screen: the header, plus the bar or the field.
+    const setOffset = () => {
+      const stuck = getComputedStyle(bar).display === 'contents' ? field : bar;
+      root.style.setProperty('--wl-offset', `${73 + stuck.offsetHeight}px`);
+    };
+    const observer = new ResizeObserver(setOffset);
+    observer.observe(field);
+    observer.observe(find('.wl-numbers'));
+    window.addEventListener('resize', setOffset);
+    setOffset();
+
+    const filter = () => {
+      const typed = foldTyped(input.value);
+      let total = 0;
+      for (const group of groups) {
+        const found = typed === '' ? group.items : group.items.filter(({ word }) => matchesFolded(typed, word));
+        total += found.length;
+        const matched = found.map(({ li }) => li.textContent).join('\n');
+        if (matched === group.matched) continue;
+        group.matched = matched;
+        // Words are taken out of the list, not hidden, and go into a new list: the browser then lays out
+        // only what is on screen. Filling the old one again would lay out thousands of words at once.
+        const list = group.list.cloneNode(false) as HTMLUListElement;
+        list.append(...found.map(({ li }) => li));
+        list.style.setProperty('--n', String(found.length));
+        group.list.replaceWith(list);
+        group.list = list;
+        group.section.hidden = group.chip.hidden = found.length === 0;
+        for (const element of group.totals) element.textContent = nf.format(found.length);
+      }
+      none.hidden = total > 0;
+      count.textContent = total === 1 ? root.dataset.one! : root.dataset.many!.replace('{x}', nf.format(total));
+
+      // Someone typing from the middle of the list has to see the first results.
+      // Reading the position forces a layout, so only do it when the page is scrolled.
+      if (window.scrollY === 0) return;
+      const offset = parseFloat(root.style.getPropertyValue('--wl-offset'));
+      const above = offset - results.getBoundingClientRect().top;
+      if (above > 0) window.scrollBy({ top: -above, behavior: 'instant' });
+    };
+    input.addEventListener('input', filter);
+    // The browser may restore the field's text when coming back to the page.
+    if (input.value) filter();
+
+    let copied: HTMLElement | undefined;
+    let timer = 0;
+    results.addEventListener('click', async (event) => {
+      const li = (event.target as Element).closest('li');
+      if (!li || !(await copyText(li.textContent!, li))) return;
+      copied?.classList.remove('wl-copied');
+      copied = li;
+      li.classList.add('wl-copied');
+      toast.textContent = toast.dataset.text!;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        li.classList.remove('wl-copied');
+        toast.textContent = '';
+      }, 1200);
+    });
+  }
+</script>

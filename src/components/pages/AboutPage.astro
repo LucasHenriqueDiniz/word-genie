@@ -1,7 +1,6 @@
 ---
 import Layout from '../Layout.astro';
-import garticWords from '../../data/words/gartic-real.json';
-import gtbWords from '../../data/words/guess-build-real.json';
+import { siteCounts } from '../../data/counts';
 import { localizePath, langLocales, type Lang } from '../../i18n/utils';
 
 interface Props {
@@ -11,8 +10,9 @@ const { lang } = Astro.props;
 const l = (p: string) => localizePath(p, lang);
 const nf = (n: number) => n.toLocaleString(langLocales[lang]);
 
-const garticCount = nf(Object.values(garticWords.languages).reduce((sum, l) => sum + l.totalWords, 0));
-const gtbCount = nf(gtbWords.languages.en.totalWords);
+const counts = siteCounts();
+const garticCount = nf(counts.gartic);
+const gtbCount = nf(counts.guessBuild);
 
 const copy = {
   en: {

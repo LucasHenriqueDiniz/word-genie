@@ -1,0 +1,23 @@
+{
+  "fix": {
+    "abonded mansion": "abandoned mansion",
+    "basket ball": "basketball",
+    "bill board": "billboard",
+    "book shelf": "bookshelf",
+    "bowtie": "bow tie",
+    "drum sticks": "drumsticks",
+    "hair brush": "hairbrush",
+    "handgliding": "hang gliding",
+    "hanggliding": "hang gliding",
+    "mousepad": "mouse pad",
+    "photoframe": "photo frame",
+    "policecar": "police car",
+    "sand castle": "sandcastle",
+    "santa workshop": "santa's workshop",
+    "santas workshop": "santa's workshop",
+    "table cloth": "tablecloth",
+    "the moon": "moon",
+    "waterslide": "water slide"
+  },
+  "drop": []
+}

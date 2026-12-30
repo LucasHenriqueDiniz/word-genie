@@ -1,0 +1,331 @@
+{
+  "pt": {
+    "fix": {
+      "américa de cáli": "américa de cali",
+      "aratuipe": "aratuípe",
+      "aronpoga": "araponga",
+      "atletico paranaençe": "atlético paranaense",
+      "austria": "áustria",
+      "austria hungria": "áustria-hungria",
+      "balde de lavar": "balde de lava",
+      "barçelona": "barcelona",
+      "bayer de munique": "bayern de munique",
+      "bayer leverkussen": "bayer leverkusen",
+      "bayern leverkusen": "bayer leverkusen",
+      "bebe dragão": "bebê dragão",
+      "bielorrussia sovietica": "bielorrússia soviética",
+      "bloco de lãn": "bloco de lã",
+      "bom jardim de goias": "bom jardim de goiás",
+      "borrusia dortmund": "borussia dortmund",
+      "bota fogo": "botafogo",
+      "butia": "butiá",
+      "cabeça de whiter": "cabeça de wither",
+      "caixa de shuker": "caixa de shulker",
+      "camaroes": "camarões",
+      "camêlo": "camelo",
+      "capirava": "capivara",
+      "cartao amarelo": "cartão amarelo",
+      "cartao vermelho": "cartão vermelho",
+      "cazaquistão sovietico": "cazaquistão soviético",
+      "celltic": "celtic",
+      "centenario": "centenário",
+      "champecoense": "chapecoense",
+      "cocalzinho de goias": "cocalzinho de goiás",
+      "colombia": "colômbia",
+      "coréia do norte": "coreia do norte",
+      "coréia do sul": "coreia do sul",
+      "coronavairus": "coronavírus",
+      "corrintias": "corinthians",
+      "creeper eletrico": "creeper elétrico",
+      "crepeer": "creeper",
+      "croacia": "croácia",
+      "curuja": "coruja",
+      "ecuador": "equador",
+      "enchada": "enxada",
+      "ender drangon": "ender dragon",
+      "ender gragon": "ender dragon",
+      "escorpiao": "escorpião",
+      "esqueleto whitter": "esqueleto wither",
+      "esquelto": "esqueleto",
+      "estados unidos da america": "estados unidos da américa",
+      "estonia sovietica": "estônia soviética",
+      "famalicao": "famalicão",
+      "figuerense": "figueirense",
+      "flexa": "flecha",
+      "fluminençe": "fluminense",
+      "furao": "furão",
+      "georgia sovietica": "geórgia soviética",
+      "giboia": "jiboia",
+      "goianapolis": "goianápolis",
+      "groelândia": "groenlândia",
+      "ilha de men": "ilha de man",
+      "ilhas caymann": "ilhas cayman",
+      "ilhas virgens britanicas": "ilhas virgens britânicas",
+      "imperio aericano": "império americano",
+      "imperio alemão": "império alemão",
+      "imperio austriaco": "império austríaco",
+      "imperio do brasil": "império do brasil",
+      "imperio espanhol": "império espanhol",
+      "imperio holandes": "império holandês",
+      "imperio italiano": "império italiano",
+      "imperio japones": "império japonês",
+      "imperio otomano": "império otomano",
+      "imperio romano": "império romano",
+      "imperio russo": "império russo",
+      "indienpiendente": "independiente",
+      "islandia": "islândia",
+      "italia": "itália",
+      "itau": "itaú",
+      "japura": "japurá",
+      "lagarticha": "lagartixa",
+      "lage": "laje",
+      "largarto": "lagarto",
+      "largata": "lagarta",
+      "letonia sovietica": "letônia soviética",
+      "lituania sovietica": "lituânia soviética",
+      "mambai": "mambaí",
+      "megalodon!": "megalodon",
+      "mexico": "méxico",
+      "minecarti": "minecart",
+      "minerio": "minério",
+      "moldavia sovietica": "moldávia soviética",
+      "morro agudo de goias": "morro agudo de goiás",
+      "new castle": "newcastle",
+      "newclaste": "newcastle",
+      "nigeria": "nigéria",
+      "nirgeria": "nigéria",
+      "onitorrinco": "ornitorrinco",
+      "open ai": "openai",
+      "oste": "oeste",
+      "pa de diamante": "pá de diamante",
+      "pa de ferro": "pá de ferro",
+      "pa de madeira": "pá de madeira",
+      "pa de pedra": "pá de pedra",
+      "pássarinho": "passarinho",
+      "perola do ender": "pérola do ender",
+      "piriquito": "periquito",
+      "prussia": "prússia",
+      "quirgustão sovietico": "quirguistão soviético",
+      "rocha matiz": "rocha matriz",
+      "russia": "rússia",
+      "russia sovietica": "rússia soviética",
+      "sampaio correia": "sampaio corrêa",
+      "sao vicente e granadinas": "são vicente e granadinas",
+      "ségio mallandro": "sérgio mallandro",
+      "seleção da australia": "seleção da austrália",
+      "seleção françesa": "seleção francesa",
+      "sevillia": "sevilla",
+      "shaktar": "shakhtar",
+      "shaktar donetsk": "shakhtar donetsk",
+      "spartar moscou": "spartak moscou",
+      "suecia": "suécia",
+      "suiça": "suíça",
+      "suporte de poç'ões": "suporte de poções",
+      "taperoa": "taperoá",
+      "totem da imortabilidade": "totem da imortalidade",
+      "tupiramã": "tupirama",
+      "turkia": "turquia",
+      "uzbequistao sovietico": "uzbequistão soviético",
+      "whiter": "wither",
+      "zumbie": "zumbi"
+    },
+    "drop": [
+      "(escolha um animal)",
+      "barcelona 6x1 psg",
+      "escolha um animal carnívoro",
+      "escolha um animal herbívoro",
+      "jandaíra2",
+      "jandaíra3",
+      "se você pegou isso é gay"
+    ],
+    "dropFrom": {
+      "animals": [
+        "coronavairus",
+        "livre"
+      ],
+      "flags": [
+        "siriguela"
+      ]
+    }
+  },
+  "en": {
+    "fix": {
+      "andeside": "andesite",
+      "cheast": "chest",
+      "pumba": "pumbaa",
+      "raw beaf": "raw beef",
+      "rek sai": "rek'sai",
+      "skin hair": "body hair",
+      "skulker": "shulker",
+      "skulker shell": "shulker shell",
+      "sushiman": "sushi chef",
+      "vez": "vex",
+      "woodleg": "wooden leg",
+      "yakissoba": "yakisoba"
+    },
+    "drop": [
+      "no title"
+    ],
+    "dropFrom": {
+      "foods": [
+        "pinecone"
+      ],
+      "jobs": [
+        "metallurgical"
+      ],
+      "verbs": [
+        "knockout",
+        "rollover"
+      ]
+    }
+  },
+  "es": {
+    "fix": {
+      "arãna del mar": "araña del mar",
+      "bloco": "bloque",
+      "cafatería": "cafetería",
+      "caranguejo": "cangrejo",
+      "celeri": "celerí",
+      "coati": "coatí",
+      "el cadaver de la novia": "el cadáver de la novia",
+      "fantasia": "fantasía",
+      "fantasma de la opera": "fantasma de la ópera",
+      "fuenton": "fuentón",
+      "guia telefónica": "guía telefónica",
+      "harpa": "arpa",
+      "maquina de helado": "máquina de helado",
+      "muntanya russa": "montaña rusa",
+      "pastele de cangrejo": "pastel de cangrejo",
+      "tamandua": "tamanduá",
+      "trampolim": "trampolín"
+    },
+    "drop": [],
+    "dropFrom": {
+      "foods": [
+        "músculo",
+        "óleo"
+      ],
+      "jobs": [
+        "mágico"
+      ],
+      "objects": [
+        "macarrón",
+        "pegar"
+      ],
+      "verbs": [
+        "masaje",
+        "persecución"
+      ]
+    }
+  },
+  "fr": {
+    "fix": {
+      "aiguiller": "aiguille",
+      "amaranthus": "amarante",
+      "ambrosia": "ambroisie",
+      "anana": "ananas",
+      "anemone": "anémone",
+      "anu": "ani",
+      "baionnette": "baïonnette",
+      "capuccino": "cappuccino",
+      "chou de bruxeles": "chou de bruxelles",
+      "choux-vert": "chou vert",
+      "code barre": "code-barres",
+      "crème abbronzanti": "crème bronzante",
+      "déjeune": "déjeuner",
+      "déltaplane": "deltaplane",
+      "funghi": "champignons",
+      "gâteau au limón": "gâteau au citron",
+      "l'argent": "argent",
+      "mousse au fraise": "mousse à la fraise",
+      "mousse au limon": "mousse au citron",
+      "petit gateau": "petit gâteau",
+      "porte-avion": "porte-avions",
+      "sideré": "sidéré",
+      "thè à la menthe": "thé à la menthe",
+      "vicugna": "vigogne"
+    },
+    "drop": [
+      "beirut"
+    ],
+    "dropFrom": {
+      "foods": [
+        "brièveté",
+        "glacer",
+        "muscle",
+        "oeillet",
+        "pomme de pin"
+      ],
+      "jobs": [
+        "archiver",
+        "biomédicale",
+        "pharmaceutique"
+      ],
+      "objects": [
+        "stériliser"
+      ],
+      "verbs": [
+        "appel",
+        "aube",
+        "auxiliaire",
+        "faillite",
+        "gargarisme",
+        "odeur",
+        "photocopie",
+        "retour",
+        "saut",
+        "secours",
+        "tombée de la nuit"
+      ]
+    }
+  },
+  "it": {
+    "fix": {
+      "accenare": "accennare",
+      "addetto alla recepcion": "addetto alla reception",
+      "aiudante": "aiutante",
+      "animale de peluche": "animale di peluche",
+      "annafiare": "annaffiare",
+      "avvivcinare": "avvicinare",
+      "capidoglio": "capodoglio",
+      "ciglie finte": "ciglia finte",
+      "emú": "emù",
+      "fissare um appuntamento": "fissare un appuntamento",
+      "fucile a repetizione": "fucile a ripetizione",
+      "hamburguer": "hamburger",
+      "lan house": "internet point",
+      "mangia cassette": "mangiacassette",
+      "molleta": "molletta",
+      "motoboy": "fattorino in moto",
+      "pannollino": "pannolino",
+      "pâtè": "pâté",
+      "pedaló": "pedalò",
+      "petit gateu": "petit gâteau",
+      "politco": "politico",
+      "quibe": "kibbeh",
+      "scipanzé": "scimpanzé",
+      "statua della libertá": "statua della libertà",
+      "taglia unghie": "tagliaunghie",
+      "tiramisú": "tiramisù",
+      "uovo rotoli": "involtini primavera",
+      "yatch": "yacht"
+    },
+    "drop": [],
+    "dropFrom": {
+      "animals": [
+        "fabbro",
+        "grinta"
+      ],
+      "foods": [
+        "pigna",
+        "rughe"
+      ],
+      "jobs": [
+        "magico"
+      ],
+      "verbs": [
+        "picnic"
+      ]
+    }
+  }
+}

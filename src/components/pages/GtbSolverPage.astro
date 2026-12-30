@@ -1,7 +1,7 @@
 ---
 import Layout from '../Layout.astro';
 import SimpleSolver from '../SimpleSolver.tsx';
-import gtbWordsData from '../../data/words/guess-build-real.json';
+import { guessBuildData } from '../../data/guess-build';
 import { localizePath, langLocales, type Lang } from '../../i18n/utils';
 
 interface Props {
@@ -10,12 +10,9 @@ interface Props {
 const { lang } = Astro.props;
 const l = (p: string) => localizePath(p, lang);
 
-const languages = Object.entries(gtbWordsData.languages).map(([code, data]) => ({
-  code,
-  label: data.label,
-  words: data.words,
-}));
-const wordCount = languages[0].words.length.toLocaleString(langLocales[lang]);
+const gtb = guessBuildData();
+const languages = [{ code: 'en', label: gtb.label, words: gtb.solver, count: gtb.words.length }];
+const wordCount = gtb.words.length.toLocaleString(langLocales[lang]);
 
 const copy = {
   en: {
@@ -173,6 +170,13 @@ const copy = {
   },
 } as const;
 const t = copy[lang];
+const allThemes = {
+  en: `See all ${wordCount} themes`,
+  pt: `Ver os ${wordCount} temas (em inglês)`,
+  es: `Ver los ${wordCount} temas (en inglés)`,
+  fr: `Voir les ${wordCount} thèmes (en anglais)`,
+  it: `Vedi i ${wordCount} temi (in inglese)`,
+}[lang];
 ---
 
 <Layout title={t.title} description={t.description} localized>
@@ -254,6 +258,13 @@ const t = copy[lang];
           </div>
         ))}
       </div>
+    </section>
+
+    <!-- Theme list -->
+    <section class="relative z-10 border-t border-outline-variant/30 py-14 text-center">
+      <a href="/games/guess-build/words/" class="inline-flex items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-5 py-2 text-sm font-bold text-on-surface shadow-[3px_3px_0_#0b1c30] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0b1c30]">
+        {allThemes}
+      </a>
     </section>
 
     <!-- FAQ -->

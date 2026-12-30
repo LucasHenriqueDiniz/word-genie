@@ -1,0 +1,32 @@
+---
+import { garticData } from '../data/gartic';
+import { garticThemes } from '../data/gartic-themes';
+import { localizePath, langLocales, type Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Theme key to leave out: the page being read. */
+  except?: string;
+}
+const { lang, except } = Astro.props;
+const { themes } = garticData()[lang];
+const links = Object.entries(garticThemes[lang])
+  .filter(([key]) => key !== except)
+  .map(([key, theme]) => ({
+    href: localizePath(`/games/gartic/${theme.slug}`, lang),
+    name: theme.name,
+    count: themes[key].length.toLocaleString(langLocales[lang]),
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name, lang));
+---
+
+<ul class="flex flex-wrap justify-center gap-3">
+  {links.map((link) => (
+    <li>
+      <a href={link.href} class="inline-flex items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-4 py-1.5 text-sm font-bold text-on-surface shadow-[2px_2px_0_#0b1c30] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_#0b1c30]">
+        {link.name}
+        <span class="font-mono text-xs text-on-surface-variant">{link.count}</span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,8 @@
+---
+import GarticThemePage from '../../../components/pages/GarticThemePage.astro';
+import { themePaths } from '../../../data/gartic-themes';
+
+export const getStaticPaths = () => themePaths('en');
+---
+
+<GarticThemePage lang="en" themeKey={Astro.props.themeKey} />

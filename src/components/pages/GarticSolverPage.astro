@@ -1,7 +1,9 @@
 ---
 import Layout from '../Layout.astro';
 import SimpleSolver from '../SimpleSolver.tsx';
-import garticWordsData from '../../data/words/gartic-real.json';
+import ThemeLinks from '../ThemeLinks.astro';
+import { garticData } from '../../data/gartic';
+import { siteCounts } from '../../data/counts';
 import { localizePath, langLocales, type Lang } from '../../i18n/utils';
 
 interface Props {
@@ -10,13 +12,14 @@ interface Props {
 const { lang } = Astro.props;
 const l = (p: string) => localizePath(p, lang);
 
-const languages = Object.entries(garticWordsData.languages).map(([code, data]) => ({
+const languages = Object.values(garticData()).map(({ code, label, words, solver }) => ({
   code,
-  label: data.label,
-  words: data.words,
+  label,
+  words: solver,
+  count: words.length,
 }));
 const nf = (n: number) => n.toLocaleString(langLocales[lang]);
-const totalWordCount = nf(languages.reduce((sum, langEntry) => sum + langEntry.words.length, 0));
+const totalWordCount = nf(siteCounts().gartic);
 const languageNames = languages.map((langEntry) => langEntry.label).join(', ');
 
 const copy = {
@@ -180,6 +183,13 @@ const copy = {
   },
 } as const;
 const t = copy[lang];
+const themesSection = {
+  en: ['Answers by theme', 'Know the theme of the room? Open its list.'],
+  pt: ['Respostas por tema', 'Sabe o tema da sala? Abra a lista dele.'],
+  es: ['Respuestas por tema', '¿Sabes el tema de la sala? Abre su lista.'],
+  fr: ['Réponses par thème', 'Vous connaissez le thème du salon ? Ouvrez sa liste.'],
+  it: ['Risposte per tema', 'Conosci il tema della stanza? Apri la sua lista.'],
+}[lang];
 ---
 
 <Layout title={t.title} description={t.description} localized>
@@ -261,6 +271,15 @@ const t = copy[lang];
             {tip}
           </div>
         ))}
+      </div>
+    </section>
+
+    <!-- Theme lists -->
+    <section class="relative z-10 border-t border-outline-variant/30 py-14">
+      <div class="container-main max-w-3xl text-center">
+        <h2 class="mb-2 font-display text-3xl font-extrabold tracking-tight text-on-surface">{themesSection[0]}</h2>
+        <p class="mb-8 text-on-surface-variant">{themesSection[1]}</p>
+        <ThemeLinks lang={lang} />
       </div>
     </section>
 

@@ -3,6 +3,7 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import { getLangFromUrl, switchLangPath, languages, langLocales, type Lang } from '../i18n/utils';
 import '../styles/globals.css';
+import { siteCounts } from '../data/counts';
 
 export interface Props {
   title: string;
@@ -11,6 +12,8 @@ export interface Props {
   noIndex?: boolean;
   /** Page exists in every language; emit hreflang alternates. */
   localized?: boolean;
+  /** Page exists in some languages only: their paths, for hreflang between them. */
+  alternatePaths?: Partial<Record<Lang, string>>;
   /** Open Graph type; blog posts use 'article'. */
   type?: 'website' | 'article';
   /** ISO date for article:published_time (articles only). */
@@ -19,21 +22,23 @@ export interface Props {
 
 const {
   title,
-  description = 'Word Genie - Ultra-fast word solver for Gartic Phone and Guess The Build games. 26,000+ curated words with real-time pattern matching.',
+  description = `Word Genie - Ultra-fast word solver for Gartic Phone and Guess The Build games. ${siteCounts().thousands.toLocaleString('en-US')}+ curated words with real-time pattern matching.`,
   image = new URL('/og-image.png', Astro.site).toString(),
   noIndex = false,
   localized = false,
+  alternatePaths,
   type = 'website',
   publishedDate,
 } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
-const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
-  hreflang: langLocales[code],
-  href: new URL(switchLangPath(Astro.url.pathname, code), Astro.site).toString(),
-}));
-const defaultUrl = new URL(switchLangPath(Astro.url.pathname, 'en'), Astro.site).toString();
+const allLangs = Object.keys(languages) as Lang[];
+const altLangs = alternatePaths ? allLangs.filter((code) => alternatePaths[code]) : localized ? allLangs : [];
+// A page in a single language has no alternates.
+const hasAlternates = altLangs.length > 1;
+const urlFor = (code: Lang) =>
+  new URL(alternatePaths?.[code] ?? switchLangPath(Astro.url.pathname, code), Astro.site).toString();
 const themeColor = '#0058be';
 ---
 
@@ -45,10 +50,10 @@ const themeColor = '#0058be';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {localized && (
+    {hasAlternates && (
       <>
-        {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
-        <link rel="alternate" hreflang="x-default" href={defaultUrl} />
+        {altLangs.map((code) => <link rel="alternate" hreflang={langLocales[code]} href={urlFor(code)} />)}
+        {altLangs.includes('en') && <link rel="alternate" hreflang="x-default" href={urlFor('en')} />}
       </>
     )}
 
@@ -56,8 +61,8 @@ const themeColor = '#0058be';
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Word Genie" />
     <meta property="og:locale" content={langLocales[lang].replace('-', '_')} />
-    {localized &&
-      (Object.keys(languages) as Lang[])
+    {hasAlternates &&
+      altLangs
         .filter((code) => code !== lang)
         .map((code) => <meta property="og:locale:alternate" content={langLocales[code].replace('-', '_')} />)}
     <meta property="og:title" content={title} />

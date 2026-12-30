@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- The picture shown when a link to the site is shared (public/og-image.png). To draw it again, from the root:
+     msedge --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=5000 --screenshot=%CD%\public\og-image.png %CD%\scripts\og-image.html -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schibsted+Grotesk:wght@400..900&family=Spline+Sans+Mono:wght@700&display=block" />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body { position: relative; width: 1200px; height: 630px; overflow: hidden; padding: 62px 76px; background: #f8f9ff; color: #0b1c30; font: 500 34px/1.3 'Schibsted Grotesk'; }
+      body::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, #0058be17 2px, transparent 2px) 0 0/48px 48px, linear-gradient(#0058be17 2px, transparent 2px) 0 0/48px 48px; }
+      body > * { position: relative; }
+      header { display: flex; align-items: center; gap: 18px; font: 800 40px/1 'Bricolage Grotesque'; letter-spacing: -0.02em; }
+      header svg { padding: 12px; border-radius: 14px; background: #0058be; color: #fff; }
+      h1 { margin-top: 48px; font: 800 104px/1 'Bricolage Grotesque'; letter-spacing: -0.045em; }
+      .row { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; }
+      .tiles { display: flex; gap: 14px; font: 700 76px/1 'Spline Sans Mono'; }
+      .tiles b { display: grid; place-items: center; width: 108px; height: 116px; border: 5px solid #0b1c30; border-radius: 22px; background: #0058be; color: #fff; box-shadow: 7px 7px 0 #0b1c30; }
+      .tiles i { width: 108px; height: 116px; border: 5px dashed #727785; border-radius: 22px; background: #fff; }
+      ul { display: grid; gap: 18px; padding: 0; list-style: none; }
+      li { padding: 6px 26px 9px; border: 4px solid #0b1c30; border-radius: 99px; background: #ffc59b; box-shadow: 5px 5px 0 #0b1c30; font: 700 36px/1.3 'Spline Sans Mono'; }
+      li:nth-child(2) { transform: translateX(-26px) rotate(-3deg); }
+      p { position: absolute; bottom: 62px; left: 76px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L11 21l-2.143-6.857L1 12l6.857-2.143L11 3z" /></svg>
+      Word Genie
+    </header>
+    <h1>Stuck on this word?</h1>
+    <div class="row">
+      <div class="tiles"><i></i><b>O</b><i></i><b>K</b><b>E</b><b>T</b></div>
+      <ul><li>pocket</li><li>rocket</li><li>socket</li></ul>
+    </div>
+    <p>Answers for Gartic and Guess the Build</p>
+  </body>
+</html>
