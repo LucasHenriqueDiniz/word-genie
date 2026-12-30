@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: How to Win More Games - Gartic Tips & Strategies
-description: Master Gartic strategies. Drawing tips, guessing techniques, and word selection strategies to dominate.
+description: How to win more Gartic rounds. What to draw first, how to guess faster, which word to pick, and the common mistakes that cost points.
 date: 2026-06-24
 category: Gartic
 readTime: 8 min read

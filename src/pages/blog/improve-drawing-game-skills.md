@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: Improve Your Drawing Game Skills - Complete Guide
-description: Master drawing games fundamentals. Speed, guessing, vocabulary. Become a drawing game pro.
+description: Get better at drawing games with a 15-minute daily routine and a 30-day plan for drawing faster, guessing sooner and knowing more words.
 date: 2026-06-22
 category: General
 readTime: 9 min read

@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: Easy Words to Draw in Gartic - Complete Guide
-description: Master the simplest Gartic words to warm up and win more games. Perfect for beginners and casual players.
+description: The easiest Gartic words to draw, from animals to objects and food, with tips to draw them fast and a short practice routine for beginners.
 date: 2026-06-26
 category: Gartic
 readTime: 5 min read

@@ -23,7 +23,7 @@ export interface Props {
 const {
   title,
   description = `Word Genie - Ultra-fast word solver for Gartic Phone and Guess The Build games. ${siteCounts().thousands.toLocaleString('en-US')}+ curated words with real-time pattern matching.`,
-  image = new URL('/og-image.png', Astro.site).toString(),
+  image = new URL('/og-image.png?v=2', Astro.site).toString(),
   noIndex = false,
   localized = false,
   alternatePaths,
