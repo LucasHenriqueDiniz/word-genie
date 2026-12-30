@@ -1,2 +1,2 @@
-/** Where every message of the site goes: it has no e-mail of its own. */
-export const contactEmail = 'lucashdo@protonmail.com';
+/** Where every message of the site goes. Cloudflare Email Routing, on lucashdo.com, forwards it. */
+export const contactEmail = 'wordgenie@lucashdo.com';
