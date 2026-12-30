@@ -1,4 +1,5 @@
 ---
+import EmailLink from '../EmailLink.astro';
 import Layout from '../Layout.astro';
 import { type Lang } from '../../i18n/utils';
 
@@ -184,12 +185,9 @@ const iconMap: Record<string, string> = {
           </div>
           <h3 class="font-display text-xl font-bold text-on-surface">{t.emailTitle}</h3>
           <p class="mt-2 flex-1 text-sm text-on-surface-variant">{t.emailDesc}</p>
-          <a
-            href="mailto:support@wordgenie.app"
+          <EmailLink
             class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-on-surface bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-[3px_3px_0_#0b1c30] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0b1c30]"
-          >
-            support@wordgenie.app
-          </a>
+          />
         </div>
       </div>
 
@@ -203,12 +201,12 @@ const iconMap: Record<string, string> = {
           </div>
           <h3 class="font-display text-xl font-bold text-on-surface">{t.suggestTitle}</h3>
           <p class="mt-2 flex-1 text-sm text-on-surface-variant">{t.suggestDesc}</p>
-          <a
-            href="mailto:suggest@wordgenie.app"
+          <EmailLink
+            subject={`Word Genie: ${t.suggestTitle}`}
             class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-on-surface bg-tertiary px-4 py-2.5 text-sm font-bold text-white shadow-[3px_3px_0_#0b1c30] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0b1c30]"
           >
             {t.suggestButton}
-          </a>
+          </EmailLink>
         </div>
       </div>
     </div>
