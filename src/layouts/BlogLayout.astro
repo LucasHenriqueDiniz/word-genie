@@ -17,89 +17,139 @@ const formattedDate = new Date(frontmatter.date).toLocaleDateString('en-US', {
   month: 'long',
   day: 'numeric',
 });
+
+const categoryStyles: Record<string, string> = {
+  'Gartic': 'bg-primary text-white',
+  'Guess The Build': 'bg-tertiary text-white',
+  'General': 'bg-surface-container text-on-surface',
+};
 ---
 
-<Layout title={frontmatter.title} description={frontmatter.description}>
-  <article class="container-main py-12 max-w-3xl">
-    <!-- Header -->
-    <div class="mb-8">
-      <div class="flex items-center gap-3 mb-4">
-        <span class={`text-xs font-bold px-3 py-1 rounded-full ${
-          frontmatter.category === 'Gartic' ? 'bg-blue-100 text-blue-700' :
-          frontmatter.category === 'Guess The Build' ? 'bg-orange-100 text-orange-700' :
-          'bg-gray-100 text-gray-700'
-        }`}>
-          {frontmatter.category}
-        </span>
-        <span class="text-xs text-gray-500">{frontmatter.readTime}</span>
-      </div>
-      <h1 class="text-5xl font-bold mb-4">{frontmatter.title}</h1>
-      <div class="flex items-center gap-4 text-gray-600 mb-8 pb-8 border-b-2">
-        <time>{formattedDate}</time>
+<Layout
+  title={frontmatter.title}
+  description={frontmatter.description}
+  type="article"
+  publishedDate={frontmatter.date}
+>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: frontmatter.title,
+      description: frontmatter.description,
+      datePublished: new Date(frontmatter.date).toISOString(),
+      inLanguage: 'en-US',
+      image: new URL('/og-image.png', Astro.site).toString(),
+      author: { '@type': 'Organization', name: 'Word Genie' },
+      publisher: { '@type': 'Organization', name: 'Word Genie', url: Astro.site?.toString() },
+      mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+    })}
+  />
+  <!-- Hero -->
+  <section class="relative overflow-hidden py-16 lg:py-20">
+    <!-- Graph-paper background, fading out downward -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background-image: linear-gradient(to right, rgba(0,88,190,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,88,190,0.08) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%); mask-image: linear-gradient(to bottom, black 40%, transparent 100%);"
+    ></div>
+
+    <svg class="animate-floaty pointer-events-none absolute right-[7%] top-16 hidden h-12 w-12 text-tertiary lg:block" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M24 6l4.6 13.4L42 24l-13.4 4.6L24 42l-4.6-13.4L6 24l13.4-4.6L24 6z" />
+    </svg>
+
+    <div class="container-main relative z-10 max-w-3xl">
+      <div class="animate-in">
+        <a href="/blog/" class="group mb-6 inline-flex items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-4 py-1.5 text-sm font-bold text-on-surface shadow-[3px_3px_0_#0b1c30] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0b1c30]">
+          <svg class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          All articles
+        </a>
+
+        <div class="mb-5 flex items-center gap-3">
+          <span class={`-rotate-1 rounded-full border-2 border-on-surface px-3 py-1 text-xs font-bold shadow-[2px_2px_0_#0b1c30] ${categoryStyles[frontmatter.category] ?? categoryStyles['General']}`}>
+            {frontmatter.category}
+          </span>
+          <span class="text-xs font-semibold text-on-surface-variant">{frontmatter.readTime}</span>
+          <span class="text-xs text-on-surface-variant">·</span>
+          <time class="text-xs font-semibold text-on-surface-variant">{formattedDate}</time>
+        </div>
+
+        <h1 class="font-display text-3xl font-extrabold leading-tight tracking-tight text-on-surface sm:text-4xl lg:text-5xl">{frontmatter.title}</h1>
+
+        <div class="mt-8 h-1 w-24 rounded-full bg-tertiary-fixed-dim"></div>
       </div>
     </div>
+  </section>
 
-    <!-- Content -->
+  <!-- Content -->
+  <div class="container-main max-w-3xl py-8">
     <div class="prose prose-lg max-w-none">
       <slot />
     </div>
+  </div>
 
-    <!-- Footer CTA -->
-    <div class="mt-12 pt-8 border-t-2 bg-blue-50 p-6 rounded-lg">
-      <h3 class="text-2xl font-bold mb-3">Ready to Master Your Game?</h3>
-      <p class="text-gray-700 mb-4">
-        Use Word Genie to find the perfect words for {frontmatter.category}. Search by difficulty, category, and get instant tips!
-      </p>
-      <a href="/games" class="btn btn-primary">Find Words Now</a>
+  <!-- CTA -->
+  <section class="py-12">
+    <div class="container-main max-w-3xl">
+      <div class="relative overflow-hidden rounded-[2rem] border-2 border-on-surface bg-on-surface p-8 shadow-[8px_8px_0_rgba(11,28,48,0.25)] lg:p-10">
+        <div
+          class="pointer-events-none absolute inset-0"
+          style="background-image: linear-gradient(to right, rgba(234,241,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(234,241,255,0.06) 1px, transparent 1px); background-size: 30px 30px;"
+        ></div>
+        <svg class="animate-floaty pointer-events-none absolute right-8 top-6 h-6 w-6 text-tertiary-fixed-dim" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <path d="M24 6l4.6 13.4L42 24l-13.4 4.6L24 42l-4.6-13.4L6 24l13.4-4.6L24 6z" />
+        </svg>
+        <div class="relative z-10">
+          <h2 class="font-display text-2xl font-extrabold tracking-tight text-inverse-on-surface">Ready to master your game?</h2>
+          <p class="mt-3 text-inverse-on-surface/70">Use Word Genie to find the perfect words for {frontmatter.category}. Search by pattern and get instant matches.</p>
+          <a
+            href="/games/"
+            class="group mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-inverse-on-surface bg-tertiary-container px-6 py-3 font-bold text-white shadow-[4px_4px_0_#eaf1ff] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#eaf1ff]"
+          >
+            Find words now
+            <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <!-- Related Posts -->
-    <div class="mt-12">
-      <h3 class="text-2xl font-bold mb-6">Read More</h3>
-      <div class="grid md:grid-cols-2 gap-4">
-        <a href="/blog" class="card hover:shadow-lg transition">
-          <h4 class="font-bold mb-2">← Back to Blog</h4>
-          <p class="text-sm text-gray-600">View all articles and guides</p>
+  <!-- Related -->
+  <section class="pb-20">
+    <div class="container-main max-w-3xl">
+      <h2 class="mb-6 font-display text-2xl font-extrabold tracking-tight text-on-surface">Keep reading</h2>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <a href="/blog/" class="group -rotate-[0.5deg] rounded-2xl border-2 border-on-surface bg-surface-container-lowest p-6 shadow-[4px_4px_0_#0b1c30] transition-all duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_#0b1c30]">
+          <h3 class="font-display font-bold text-on-surface">Back to Blog</h3>
+          <p class="mt-1 text-sm text-on-surface-variant">View all articles and guides</p>
         </a>
-        <a href="/games" class="card hover:shadow-lg transition">
-          <h4 class="font-bold mb-2">Word Lists →</h4>
-          <p class="text-sm text-gray-600">Find words by category and difficulty</p>
+        <a href="/games/" class="group rotate-[0.5deg] rounded-2xl border-2 border-on-surface bg-surface-container-lowest p-6 shadow-[4px_4px_0_#0b1c30] transition-all duration-200 hover:-translate-y-1 hover:shadow-[6px_6px_0_#0b1c30]">
+          <h3 class="font-display font-bold text-on-surface">Word Solvers</h3>
+          <p class="mt-1 text-sm text-on-surface-variant">Find words by pattern in real time</p>
         </a>
       </div>
     </div>
-  </article>
+  </section>
 </Layout>
 
 <style is:global>
-  .prose h2 {
-    @apply text-3xl font-bold mt-8 mb-4;
-  }
-
-  .prose h3 {
-    @apply text-2xl font-bold mt-6 mb-3;
-  }
-
-  .prose ul, .prose ol {
-    @apply my-4 ml-6;
-  }
-
-  .prose li {
-    @apply my-2;
-  }
-
-  .prose a {
-    @apply text-blue-600 hover:text-blue-700 font-semibold;
-  }
-
-  .prose strong {
-    @apply font-bold text-gray-900;
-  }
-
-  .prose code {
-    @apply bg-gray-100 px-2 py-1 rounded text-sm;
-  }
-
-  .prose blockquote {
-    @apply border-l-4 border-blue-600 pl-4 italic text-gray-700;
-  }
+  .prose h2 { @apply font-display text-2xl font-bold tracking-tight text-on-surface mt-10 mb-4; }
+  .prose h3 { @apply font-display text-xl font-bold text-on-surface mt-8 mb-3; }
+  .prose ul, .prose ol { @apply my-4 ml-6; }
+  .prose ul { list-style: none; }
+  .prose ul > li { @apply relative pl-6; }
+  .prose ul > li::before { content: '✦'; @apply absolute left-0 top-0 text-sm text-tertiary; }
+  .prose ol { @apply list-decimal; }
+  .prose li { @apply my-2 text-on-surface-variant; }
+  .prose a { @apply text-primary hover:text-primary-container font-semibold transition-colors; }
+  .prose strong { @apply font-bold text-on-surface; }
+  .prose code { @apply bg-surface-container border border-outline-variant/60 px-2 py-0.5 rounded-md text-sm font-mono font-bold text-on-surface; }
+  .prose blockquote { @apply relative border-2 border-on-surface rounded-2xl px-6 py-4 my-6 not-italic text-on-surface-variant bg-tertiary/5 shadow-[4px_4px_0_#0b1c30]; }
+  .prose blockquote p { @apply my-0; }
+  .prose table { @apply w-full my-6 border-collapse overflow-hidden rounded-xl border-2 border-on-surface; }
+  .prose th { @apply bg-on-surface text-inverse-on-surface font-display font-bold text-left px-4 py-2.5 text-sm; }
+  .prose td { @apply border-t border-outline-variant/50 px-4 py-2.5 text-sm text-on-surface-variant; }
 </style>

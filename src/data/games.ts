@@ -10,7 +10,7 @@ export const games: GameDefinition[] = [
     color: 'from-blue-500 to-blue-600',
   },
   {
-    slug: 'guess-the-build',
+    slug: 'guess-build',
     name: 'Guess The Build',
     description: 'Get Minecraft building word ideas and guessing tips',
     icon: '🏗️',

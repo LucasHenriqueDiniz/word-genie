@@ -1,0 +1,353 @@
+---
+import Layout from '../Layout.astro';
+import garticWords from '../../data/words/gartic-real.json';
+import gtbWords from '../../data/words/guess-build-real.json';
+import { localizePath, langLocales, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const l = (p: string) => localizePath(p, lang);
+const nf = (n: number) => n.toLocaleString(langLocales[lang]);
+
+const garticCount = nf(Object.values(garticWords.languages).reduce((sum, l) => sum + l.totalWords, 0));
+const gtbCount = nf(gtbWords.languages.en.totalWords);
+
+const copy = {
+  en: {
+    title: 'About Word Genie | Our Mission & Story',
+    description: 'Learn about Word Genie, our mission to help gaming communities, and why we created this tool.',
+    badge: 'Our Story',
+    h1a: 'Built by gamers,',
+    h1b: 'for gamers.',
+    sub: 'Word Genie exists to eliminate the one thing that ruins word-game rounds: spending precious seconds hunting for the right answer instead of playing.',
+    missionTitle: 'Our Mission',
+    missionP1: 'Word Genie was created with a simple mission: to enhance the gaming experience for players of Gartic and Guess The Build by providing instant, curated word inspiration.',
+    missionP2: 'We believe that having quick access to the right words helps players focus on what they love most — the fun and competition of the games themselves, not searching for ideas.',
+    whyTitle: 'Why We Built This',
+    whyP1: 'During Gartic games, we found ourselves constantly searching for words to draw or guess. During Guess The Build, we wanted to build better structures but struggled to find inspiration.',
+    whyP2: 'Rather than keeping the solution to ourselves, we built Word Genie as a free tool for the entire community. What started as a personal project now helps thousands of players worldwide.',
+    offerLabel: 'What we offer',
+    features: [
+      { icon: 'database', title: 'Curated Word Databases', desc: `${garticCount} Gartic words and ${gtbCount} Guess The Build themes, sourced from real gameplay.` },
+      { icon: 'zap', title: 'Instant Pattern Solving', desc: 'Type the letters you know, use underscores for the rest, and get matches in real time — no page reloads.' },
+      { icon: 'bolt', title: 'Built For Mid-Round Speed', desc: 'No page hunting or category browsing — just the solver, ready when the clock is running.' },
+      { icon: 'mobile', title: 'Mobile-Optimized', desc: 'Use Word Genie on any device, during the game itself. The input is large, fast, and touch-friendly.' },
+      { icon: 'free', title: '100% Free', desc: 'No subscriptions, no hidden costs. Free for the community, forever.' },
+      { icon: 'heart', title: 'Community-Driven', desc: 'Built by game enthusiasts for game enthusiasts. Your suggestions directly shape the tool.' },
+    ],
+    affTitle: 'Affiliation Disclaimer',
+    affStrong: 'Word Genie is not affiliated with, endorsed by, or connected to',
+    affRest: ' Gartic Inc., Minecraft, Hypixel Studios, Mojang Studios, or Microsoft Corporation. We are an independent, fan-created tool built to enhance the gaming experience. All trademarks and game titles are the property of their respective owners.',
+    commitTitle: 'Our Commitment',
+    commitments: [
+      'Keeping Word Genie free and accessible',
+      'Maintaining accurate, up-to-date word lists',
+      'Respecting player privacy and data',
+      'Continuously improving our tools and features',
+      'Supporting the gaming communities we serve',
+    ],
+    ctaTitle: 'Get in touch',
+    ctaSub: 'Have suggestions? Found a bug? We’d love to hear from you!',
+    ctaButton: 'Contact Us',
+  },
+  pt: {
+    title: 'Sobre o Word Genie | Nossa Missão e História',
+    description: 'Conheça o Word Genie, nossa missão de ajudar as comunidades de jogos e por que criamos esta ferramenta.',
+    badge: 'Nossa História',
+    h1a: 'Feito por gamers,',
+    h1b: 'para gamers.',
+    sub: 'O Word Genie existe para eliminar a única coisa que estraga rodadas de jogos de palavras: gastar segundos preciosos caçando a resposta certa em vez de jogar.',
+    missionTitle: 'Nossa Missão',
+    missionP1: 'O Word Genie foi criado com uma missão simples: melhorar a experiência dos jogadores de Gartic e Guess The Build oferecendo inspiração instantânea de palavras selecionadas.',
+    missionP2: 'Acreditamos que ter acesso rápido às palavras certas ajuda os jogadores a focarem no que mais amam — a diversão e a competição dos jogos, não a busca por ideias.',
+    whyTitle: 'Por Que Criamos Isso',
+    whyP1: 'Durante partidas de Gartic, vivíamos procurando palavras para desenhar ou adivinhar. No Guess The Build, queríamos construir melhor mas faltava inspiração.',
+    whyP2: 'Em vez de guardar a solução para nós, criamos o Word Genie como uma ferramenta gratuita para toda a comunidade. O que começou como projeto pessoal hoje ajuda milhares de jogadores pelo mundo.',
+    offerLabel: 'O que oferecemos',
+    features: [
+      { icon: 'database', title: 'Bancos de Palavras Selecionados', desc: `${garticCount} palavras de Gartic e ${gtbCount} temas de Guess The Build, extraídos de partidas reais.` },
+      { icon: 'zap', title: 'Busca Instantânea por Padrão', desc: 'Digite as letras que você conhece, use underline para o resto e receba resultados em tempo real — sem recarregar a página.' },
+      { icon: 'bolt', title: 'Feito para a Pressa da Rodada', desc: 'Sem caçar páginas nem navegar por categorias — só o solver, pronto enquanto o relógio corre.' },
+      { icon: 'mobile', title: 'Otimizado para Celular', desc: 'Use o Word Genie em qualquer aparelho, durante o próprio jogo. O campo é grande, rápido e amigável ao toque.' },
+      { icon: 'free', title: '100% Grátis', desc: 'Sem assinaturas, sem custos escondidos. Grátis para a comunidade, para sempre.' },
+      { icon: 'heart', title: 'Guiado pela Comunidade', desc: 'Feito por entusiastas de jogos para entusiastas de jogos. Suas sugestões moldam a ferramenta diretamente.' },
+    ],
+    affTitle: 'Aviso de Afiliação',
+    affStrong: 'O Word Genie não é afiliado, endossado ou conectado a',
+    affRest: ' Gartic Inc., Minecraft, Hypixel Studios, Mojang Studios ou Microsoft Corporation. Somos uma ferramenta independente, criada por fãs para melhorar a experiência de jogo. Todas as marcas e títulos de jogos pertencem aos seus respectivos donos.',
+    commitTitle: 'Nosso Compromisso',
+    commitments: [
+      'Manter o Word Genie gratuito e acessível',
+      'Manter listas de palavras precisas e atualizadas',
+      'Respeitar a privacidade e os dados dos jogadores',
+      'Melhorar continuamente nossas ferramentas e recursos',
+      'Apoiar as comunidades de jogos que atendemos',
+    ],
+    ctaTitle: 'Fale com a gente',
+    ctaSub: 'Tem sugestões? Achou um bug? Adoraríamos ouvir você!',
+    ctaButton: 'Fale Conosco',
+  },
+  es: {
+    title: 'Acerca de Word Genie | Nuestra Misión e Historia',
+    description: 'Conoce Word Genie, nuestra misión de ayudar a las comunidades de jugadores y por qué creamos esta herramienta.',
+    badge: 'Nuestra Historia',
+    h1a: 'Hecho por gamers,',
+    h1b: 'para gamers.',
+    sub: 'Word Genie existe para eliminar lo único que arruina las rondas de juegos de palabras: gastar segundos preciosos buscando la respuesta correcta en lugar de jugar.',
+    missionTitle: 'Nuestra Misión',
+    missionP1: 'Word Genie fue creado con una misión simple: mejorar la experiencia de los jugadores de Gartic y Guess The Build ofreciendo inspiración instantánea de palabras seleccionadas.',
+    missionP2: 'Creemos que tener acceso rápido a las palabras correctas ayuda a los jugadores a centrarse en lo que más aman — la diversión y la competición de los juegos, no la búsqueda de ideas.',
+    whyTitle: 'Por Qué Lo Creamos',
+    whyP1: 'Durante las partidas de Gartic, siempre estábamos buscando palabras para dibujar o adivinar. En Guess The Build, queríamos construir mejor pero nos faltaba inspiración.',
+    whyP2: 'En vez de guardarnos la solución, creamos Word Genie como una herramienta gratuita para toda la comunidad. Lo que empezó como un proyecto personal hoy ayuda a miles de jugadores en todo el mundo.',
+    offerLabel: 'Qué ofrecemos',
+    features: [
+      { icon: 'database', title: 'Bases de Palabras Seleccionadas', desc: `${garticCount} palabras de Gartic y ${gtbCount} temas de Guess The Build, extraídos de partidas reales.` },
+      { icon: 'zap', title: 'Búsqueda Instantánea por Patrón', desc: 'Escribe las letras que conoces, usa guiones bajos para el resto y recibe resultados en tiempo real — sin recargar la página.' },
+      { icon: 'bolt', title: 'Hecho para la Prisa de la Ronda', desc: 'Sin buscar páginas ni navegar por categorías — solo el solucionador, listo mientras corre el reloj.' },
+      { icon: 'mobile', title: 'Optimizado para Móvil', desc: 'Usa Word Genie en cualquier dispositivo, durante la propia partida. El campo es grande, rápido y táctil.' },
+      { icon: 'free', title: '100% Gratis', desc: 'Sin suscripciones, sin costes ocultos. Gratis para la comunidad, para siempre.' },
+      { icon: 'heart', title: 'Impulsado por la Comunidad', desc: 'Hecho por entusiastas de los juegos para entusiastas de los juegos. Tus sugerencias moldean la herramienta directamente.' },
+    ],
+    affTitle: 'Aviso de Afiliación',
+    affStrong: 'Word Genie no está afiliado, respaldado ni conectado con',
+    affRest: ' Gartic Inc., Minecraft, Hypixel Studios, Mojang Studios ni Microsoft Corporation. Somos una herramienta independiente, creada por fans para mejorar la experiencia de juego. Todas las marcas y títulos de juegos pertenecen a sus respectivos dueños.',
+    commitTitle: 'Nuestro Compromiso',
+    commitments: [
+      'Mantener Word Genie gratuito y accesible',
+      'Mantener listas de palabras precisas y actualizadas',
+      'Respetar la privacidad y los datos de los jugadores',
+      'Mejorar continuamente nuestras herramientas y funciones',
+      'Apoyar a las comunidades de jugadores que servimos',
+    ],
+    ctaTitle: 'Ponte en contacto',
+    ctaSub: '¿Tienes sugerencias? ¿Encontraste un bug? ¡Nos encantaría saber de ti!',
+    ctaButton: 'Contáctanos',
+  },
+  fr: {
+    title: 'À propos de Word Genie | Notre Mission et Notre Histoire',
+    description: 'Découvrez Word Genie, notre mission d’aider les communautés de joueurs et pourquoi nous avons créé cet outil.',
+    badge: 'Notre Histoire',
+    h1a: 'Fait par des gamers,',
+    h1b: 'pour des gamers.',
+    sub: 'Word Genie existe pour éliminer la seule chose qui gâche les manches des jeux de mots : perdre de précieuses secondes à chercher la bonne réponse au lieu de jouer.',
+    missionTitle: 'Notre Mission',
+    missionP1: 'Word Genie a été créé avec une mission simple : améliorer l’expérience des joueurs de Gartic et Guess The Build en offrant une inspiration instantanée de mots sélectionnés.',
+    missionP2: 'Nous pensons qu’un accès rapide aux bons mots aide les joueurs à se concentrer sur ce qu’ils aiment le plus — le plaisir et la compétition des jeux, pas la recherche d’idées.',
+    whyTitle: 'Pourquoi Nous l’Avons Créé',
+    whyP1: 'Pendant les parties de Gartic, nous passions notre temps à chercher des mots à dessiner ou à deviner. Sur Guess The Build, nous voulions mieux construire mais l’inspiration manquait.',
+    whyP2: 'Plutôt que de garder la solution pour nous, nous avons créé Word Genie comme un outil gratuit pour toute la communauté. Ce qui a commencé comme un projet personnel aide aujourd’hui des milliers de joueurs dans le monde.',
+    offerLabel: 'Ce que nous offrons',
+    features: [
+      { icon: 'database', title: 'Bases de Mots Sélectionnés', desc: `${garticCount} mots Gartic et ${gtbCount} thèmes Guess The Build, issus de vraies parties.` },
+      { icon: 'zap', title: 'Recherche Instantanée par Motif', desc: 'Tapez les lettres que vous connaissez, des tirets bas pour le reste, et obtenez des résultats en temps réel — sans recharger la page.' },
+      { icon: 'bolt', title: 'Conçu pour l’Urgence de la Manche', desc: 'Pas de pages à chercher ni de catégories à parcourir — juste le solveur, prêt pendant que le chrono tourne.' },
+      { icon: 'mobile', title: 'Optimisé Mobile', desc: 'Utilisez Word Genie sur n’importe quel appareil, pendant la partie elle-même. Le champ est grand, rapide et tactile.' },
+      { icon: 'free', title: '100% Gratuit', desc: 'Pas d’abonnements, pas de coûts cachés. Gratuit pour la communauté, pour toujours.' },
+      { icon: 'heart', title: 'Porté par la Communauté', desc: 'Fait par des passionnés de jeux pour des passionnés de jeux. Vos suggestions façonnent directement l’outil.' },
+    ],
+    affTitle: 'Avis de Non-Affiliation',
+    affStrong: 'Word Genie n’est ni affilié, ni approuvé, ni lié à',
+    affRest: ' Gartic Inc., Minecraft, Hypixel Studios, Mojang Studios ou Microsoft Corporation. Nous sommes un outil indépendant, créé par des fans pour améliorer l’expérience de jeu. Toutes les marques et titres de jeux appartiennent à leurs propriétaires respectifs.',
+    commitTitle: 'Notre Engagement',
+    commitments: [
+      'Garder Word Genie gratuit et accessible',
+      'Maintenir des listes de mots précises et à jour',
+      'Respecter la vie privée et les données des joueurs',
+      'Améliorer continuellement nos outils et fonctionnalités',
+      'Soutenir les communautés de joueurs que nous servons',
+    ],
+    ctaTitle: 'Contactez-nous',
+    ctaSub: 'Des suggestions ? Un bug ? Nous serions ravis de vous lire !',
+    ctaButton: 'Nous Contacter',
+  },
+  it: {
+    title: 'Chi Siamo - Word Genie | La Nostra Missione e Storia',
+    description: 'Scopri Word Genie, la nostra missione di aiutare le community di giocatori e perché abbiamo creato questo strumento.',
+    badge: 'La Nostra Storia',
+    h1a: 'Fatto da gamer,',
+    h1b: 'per gamer.',
+    sub: 'Word Genie esiste per eliminare l’unica cosa che rovina i turni dei giochi di parole: sprecare secondi preziosi a caccia della risposta giusta invece di giocare.',
+    missionTitle: 'La Nostra Missione',
+    missionP1: 'Word Genie è nato con una missione semplice: migliorare l’esperienza dei giocatori di Gartic e Guess The Build offrendo ispirazione istantanea con parole selezionate.',
+    missionP2: 'Crediamo che l’accesso rapido alle parole giuste aiuti i giocatori a concentrarsi su ciò che amano di più — il divertimento e la competizione dei giochi, non la ricerca di idee.',
+    whyTitle: 'Perché l’Abbiamo Creato',
+    whyP1: 'Durante le partite di Gartic, passavamo il tempo a cercare parole da disegnare o indovinare. Su Guess The Build volevamo costruire meglio ma mancava l’ispirazione.',
+    whyP2: 'Invece di tenerci la soluzione, abbiamo creato Word Genie come strumento gratuito per tutta la community. Quello che è nato come progetto personale oggi aiuta migliaia di giocatori nel mondo.',
+    offerLabel: 'Cosa offriamo',
+    features: [
+      { icon: 'database', title: 'Database di Parole Selezionate', desc: `${garticCount} parole Gartic e ${gtbCount} temi Guess The Build, estratti da partite reali.` },
+      { icon: 'zap', title: 'Ricerca Istantanea per Schema', desc: 'Digita le lettere che conosci, trattini bassi per il resto, e ottieni risultati in tempo reale — senza ricaricare la pagina.' },
+      { icon: 'bolt', title: 'Fatto per la Fretta del Turno', desc: 'Niente pagine da cercare né categorie da sfogliare — solo il risolutore, pronto mentre il tempo corre.' },
+      { icon: 'mobile', title: 'Ottimizzato per Mobile', desc: 'Usa Word Genie su qualsiasi dispositivo, durante la partita stessa. Il campo è grande, veloce e touch-friendly.' },
+      { icon: 'free', title: '100% Gratis', desc: 'Niente abbonamenti, niente costi nascosti. Gratis per la community, per sempre.' },
+      { icon: 'heart', title: 'Guidato dalla Community', desc: 'Fatto da appassionati di giochi per appassionati di giochi. I tuoi suggerimenti plasmano direttamente lo strumento.' },
+    ],
+    affTitle: 'Avviso di Affiliazione',
+    affStrong: 'Word Genie non è affiliato, approvato o collegato a',
+    affRest: ' Gartic Inc., Minecraft, Hypixel Studios, Mojang Studios o Microsoft Corporation. Siamo uno strumento indipendente, creato da fan per migliorare l’esperienza di gioco. Tutti i marchi e i titoli dei giochi appartengono ai rispettivi proprietari.',
+    commitTitle: 'Il Nostro Impegno',
+    commitments: [
+      'Mantenere Word Genie gratuito e accessibile',
+      'Mantenere liste di parole precise e aggiornate',
+      'Rispettare la privacy e i dati dei giocatori',
+      'Migliorare continuamente strumenti e funzionalità',
+      'Sostenere le community di giocatori che serviamo',
+    ],
+    ctaTitle: 'Mettiti in contatto',
+    ctaSub: 'Hai suggerimenti? Trovato un bug? Ci piacerebbe sentirti!',
+    ctaButton: 'Contattaci',
+  },
+} as const;
+const t = copy[lang];
+
+const iconMap: Record<string, string> = {
+  database: 'M4 7v10c0 2 4 4 8 4s8-2 8-4V7M4 7c0 2 4 4 8 4s8-2 8-4M4 7c0-2 4-4 8-4s8 2 8 4m0 5c0 2-4 4-8 4s-8-2-8-4',
+  zap: 'M13 10V3L4 14h7v7l9-11h-7z',
+  bolt: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+  mobile: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z',
+  free: 'M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z',
+  heart: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
+};
+---
+
+<Layout title={t.title} description={t.description} localized>
+  <!-- Hero -->
+  <section class="relative overflow-hidden py-20 lg:py-28">
+    <!-- Graph-paper background, fading out downward -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background-image: linear-gradient(to right, rgba(0,88,190,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,88,190,0.08) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%); mask-image: linear-gradient(to bottom, black 40%, transparent 100%);"
+    ></div>
+
+    <!-- Floating doodles -->
+    <svg class="animate-floaty pointer-events-none absolute left-[8%] top-24 hidden h-12 w-12 text-tertiary lg:block" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M24 6l4.6 13.4L42 24l-13.4 4.6L24 42l-4.6-13.4L6 24l13.4-4.6L24 6z" />
+    </svg>
+    <svg class="animate-floaty pointer-events-none absolute right-[9%] top-40 hidden h-14 w-14 text-primary lg:block" style="animation-delay: 1.2s" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 4L12 28h10l-4 16 16-24H24l2-16z" />
+    </svg>
+
+    <div class="container-main relative z-10 max-w-3xl text-center">
+      <div class="animate-in">
+        <span class="inline-flex rotate-2 items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-4 py-1.5 text-sm font-bold text-on-surface shadow-[3px_3px_0_#0b1c30]">
+          {t.badge}
+        </span>
+        <h1 class="mt-8 font-display text-4xl font-extrabold tracking-tight text-on-surface sm:text-5xl lg:text-6xl">
+          {t.h1a}<br />
+          <span class="relative inline-block whitespace-nowrap px-2">
+            <span class="absolute inset-x-0 bottom-[0.05em] top-[0.15em] -rotate-1 rounded-[0.3em] bg-tertiary-fixed-dim/80"></span>
+            <span class="relative">{t.h1b}</span>
+          </span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-on-surface-variant sm:text-xl">
+          {t.sub}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission + Why (two taped notes) -->
+  <section class="pb-20">
+    <div class="container-main grid max-w-5xl gap-10 md:grid-cols-2">
+      <div class="relative md:-rotate-1">
+        <div class="absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 -rotate-3 rounded-sm bg-primary-fixed/90 shadow-sm ring-1 ring-primary/20"></div>
+        <div class="h-full rounded-3xl border-2 border-on-surface bg-surface-container-lowest p-8 shadow-[6px_6px_0_#0b1c30] lg:p-10">
+          <h2 class="font-display text-2xl font-extrabold tracking-tight text-on-surface">{t.missionTitle}</h2>
+          <div class="mt-4 space-y-4 text-on-surface-variant">
+            <p>{t.missionP1}</p>
+            <p>{t.missionP2}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative md:rotate-1">
+        <div class="absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 rotate-2 rounded-sm bg-tertiary-fixed/90 shadow-sm ring-1 ring-tertiary/20"></div>
+        <div class="h-full rounded-3xl border-2 border-on-surface bg-surface-container-lowest p-8 shadow-[6px_6px_0_#0b1c30] lg:p-10">
+          <h2 class="font-display text-2xl font-extrabold tracking-tight text-on-surface">{t.whyTitle}</h2>
+          <div class="mt-4 space-y-4 text-on-surface-variant">
+            <p>{t.whyP1}</p>
+            <p>{t.whyP2}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="border-y-2 border-on-surface bg-surface-container-low py-20">
+    <div class="container-main">
+      <div class="mb-12 text-center">
+        <span class="inline-block -rotate-1 rounded-full border-2 border-on-surface bg-tertiary-fixed px-4 py-1 text-sm font-bold uppercase tracking-wider text-on-surface shadow-[3px_3px_0_#0b1c30]">
+          {t.offerLabel}
+        </span>
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {t.features.map((f, i) => (
+          <div
+            class:list={[
+              'group animate-in rounded-2xl border-2 border-on-surface bg-surface-container-lowest p-6 shadow-[5px_5px_0_#0b1c30] transition-all duration-200 hover:-translate-y-1 hover:shadow-[7px_7px_0_#0b1c30]',
+              i % 3 === 0 ? '-rotate-[0.5deg]' : i % 3 === 1 ? 'rotate-[0.5deg]' : '',
+            ]}
+            style={`animation-delay: ${i * 0.08}s`}
+          >
+            <div class="mb-4 grid h-12 w-12 place-items-center rounded-xl border-2 border-on-surface bg-primary/10 text-primary shadow-[2px_2px_0_#0b1c30] transition-transform group-hover:-rotate-6">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d={iconMap[f.icon]} /></svg>
+            </div>
+            <h3 class="mb-2 font-display font-bold text-on-surface">{f.title}</h3>
+            <p class="text-sm text-on-surface-variant">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Affiliation -->
+  <section class="py-20">
+    <div class="container-main max-w-3xl">
+      <div class="relative rotate-[0.5deg]">
+        <div class="absolute -top-3 right-10 z-10 h-6 w-20 rotate-6 rounded-sm bg-tertiary-fixed/90 shadow-sm ring-1 ring-tertiary/20"></div>
+        <div class="rounded-3xl border-2 border-on-surface bg-tertiary/5 p-8 shadow-[6px_6px_0_#0b1c30] lg:p-10">
+          <h2 class="font-display text-2xl font-extrabold text-tertiary">{t.affTitle}</h2>
+          <p class="mt-4 text-on-surface-variant">
+            <strong class="text-on-surface">{t.affStrong}</strong>{t.affRest}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commitments -->
+  <section class="pb-20">
+    <div class="container-main max-w-3xl">
+      <h2 class="mb-8 font-display text-3xl font-extrabold tracking-tight text-on-surface">{t.commitTitle}</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {t.commitments.map((c, i) => (
+          <div class="flex animate-in items-center gap-3 rounded-xl border-2 border-on-surface bg-surface-container-lowest p-4 shadow-[3px_3px_0_#0b1c30]" style={`animation-delay: ${i * 0.06}s`}>
+            <span class="grid h-8 w-8 flex-none place-items-center rounded-lg border-2 border-on-surface bg-success/15 text-success">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+            </span>
+            <span class="font-semibold text-on-surface">{c}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="pb-24">
+    <div class="container-narrow text-center">
+      <h2 class="font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">{t.ctaTitle}</h2>
+      <p class="mx-auto mt-4 max-w-lg text-lg text-on-surface-variant">{t.ctaSub}</p>
+      <a
+        href={l('/contact')}
+        class="group mt-8 inline-flex items-center gap-2 rounded-xl border-2 border-on-surface bg-primary px-7 py-3.5 text-lg font-bold text-white shadow-[5px_5px_0_#0b1c30] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_#0b1c30]"
+      >
+        {t.ctaButton}
+        <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+      </a>
+    </div>
+  </section>
+</Layout>

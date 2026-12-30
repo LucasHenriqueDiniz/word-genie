@@ -1,0 +1,519 @@
+---
+import Layout from '../Layout.astro';
+import { games } from '../../data/games';
+import garticWords from '../../data/words/gartic-real.json';
+import gtbWords from '../../data/words/guess-build-real.json';
+import { localizePath, langLocales, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const l = (p: string) => localizePath(p, lang);
+
+const garticTotal = Object.values(garticWords.languages).reduce((sum, l) => sum + l.totalWords, 0);
+const wordCounts = {
+  gartic: garticTotal,
+  'guess-build': gtbWords.languages.en.totalWords,
+};
+const totalWords = garticTotal + gtbWords.languages.en.totalWords;
+
+const copy = {
+  en: {
+    title: 'Word Genie - Ultra-Fast Word Solver for Gartic & Guess The Build',
+    description: 'Word Genie - Ultra-fast word solver for Gartic Phone and Guess The Build games. 26,000+ curated words with real-time pattern matching.',
+    badge: `${totalWords.toLocaleString('en-US')}+ words · live matching`,
+    heroLine1: 'Stuck on',
+    heroLine2: 'Genie spells',
+    heroHighlight: 'it out.',
+    heroSub: 'The precision solver for Gartic Phone and Guess The Build. Type the letters you can see, get ranked matches in milliseconds — built for the round timer.',
+    launchSolver: 'Launch Solver',
+    seeHow: 'See how it works',
+    pattern: 'PATTERN',
+    live: 'LIVE',
+    match: 'MATCH',
+    letters: 'letters',
+    ticker: [
+      `${totalWords.toLocaleString('en-US')}+ curated words`,
+      'matches in under 50ms',
+      '100% free forever',
+      'works on any device',
+      '5 languages supported',
+      'no signup needed',
+    ],
+    howLabel: 'How it works',
+    howTitle: 'From stuck to winning in three moves',
+    howSub: 'No signup, no tutorial, no learning curve.',
+    steps: [
+      { num: '1', title: 'Pick your game', desc: 'Gartic Phone or Guess The Build — each one has its own curated word database, tuned to how people actually play.' },
+      { num: '2', title: 'Type the pattern', desc: 'Enter the letters you can see. Underscores for hidden slots, spaces for multi-word themes. That’s the whole syntax.' },
+      { num: '3', title: 'Copy the answer', desc: 'Matches appear as you type, ranked by likelihood. Click a word to copy it and win the round before the timer runs out.' },
+    ],
+    chooseTitle: 'Choose your game',
+    chooseSub: 'Each solver is tuned for its platform’s vocabulary and patterns.',
+    words: 'words',
+    garticDesc: 'Optimized for Gartic.io and Gartic Phone. Multi-language patterns across PT, EN, ES, FR and IT with fast theme-aware matching.',
+    gtbDesc: 'Engineered for Hypixel and Minecraft builds. Creative building vocabulary and multi-word theme support.',
+    startSolving: 'Start solving',
+    ctaTitle: 'Ready to win the round?',
+    ctaSub: 'No signup. No waiting. Just type the pattern and watch the answers appear.',
+    ctaButton: 'Get started free',
+  },
+  pt: {
+    title: 'Word Genie - Solver de Palavras Ultrarrápido para Gartic e Guess The Build',
+    description: 'Word Genie - Solver de palavras ultrarrápido para Gartic Phone e Guess The Build. Mais de 26.000 palavras selecionadas com busca por padrão em tempo real.',
+    badge: `+${totalWords.toLocaleString('pt-BR')} palavras · busca ao vivo`,
+    heroLine1: 'Travou em',
+    heroLine2: 'O Genie',
+    heroHighlight: 'soletra.',
+    heroSub: 'O solver de precisão para Gartic Phone e Guess The Build. Digite as letras que você vê e receba resultados em milissegundos — feito para o timer da rodada.',
+    launchSolver: 'Abrir Solver',
+    seeHow: 'Como funciona',
+    pattern: 'PADRÃO',
+    live: 'AO VIVO',
+    match: 'MATCH',
+    letters: 'letras',
+    ticker: [
+      `+${totalWords.toLocaleString('pt-BR')} palavras selecionadas`,
+      'resultados em menos de 50ms',
+      '100% grátis para sempre',
+      'funciona em qualquer aparelho',
+      '5 idiomas disponíveis',
+      'sem cadastro',
+    ],
+    howLabel: 'Como funciona',
+    howTitle: 'De travado a vencedor em três passos',
+    howSub: 'Sem cadastro, sem tutorial, sem curva de aprendizado.',
+    steps: [
+      { num: '1', title: 'Escolha o jogo', desc: 'Gartic Phone ou Guess The Build — cada um tem seu próprio banco de palavras, ajustado ao jeito que as pessoas realmente jogam.' },
+      { num: '2', title: 'Digite o padrão', desc: 'Insira as letras que você consegue ver. Underline para as ocultas, espaço para temas com mais de uma palavra. Essa é toda a sintaxe.' },
+      { num: '3', title: 'Copie a resposta', desc: 'Os resultados aparecem enquanto você digita, ordenados por probabilidade. Clique numa palavra para copiar e vença a rodada antes do tempo acabar.' },
+    ],
+    chooseTitle: 'Escolha seu jogo',
+    chooseSub: 'Cada solver é ajustado ao vocabulário e aos padrões da sua plataforma.',
+    words: 'palavras',
+    garticDesc: 'Otimizado para Gartic.io e Gartic Phone. Padrões em PT, EN, ES, FR e IT com busca rápida por tema.',
+    gtbDesc: 'Feito para os builds do Hypixel e Minecraft. Vocabulário de construção criativa e suporte a temas com várias palavras.',
+    startSolving: 'Começar agora',
+    ctaTitle: 'Pronto para vencer a rodada?',
+    ctaSub: 'Sem cadastro. Sem espera. Só digite o padrão e veja as respostas aparecerem.',
+    ctaButton: 'Comece grátis',
+  },
+  es: {
+    title: 'Word Genie - Solucionador de Palabras Ultrarrápido para Gartic y Guess The Build',
+    description: 'Word Genie - Solucionador de palabras ultrarrápido para Gartic Phone y Guess The Build. Más de 26.000 palabras seleccionadas con búsqueda por patrón en tiempo real.',
+    badge: `+${totalWords.toLocaleString('es-ES')} palabras · búsqueda en vivo`,
+    heroLine1: '¿Atascado en',
+    heroLine2: 'Genie lo',
+    heroHighlight: 'deletrea.',
+    heroSub: 'El solucionador de precisión para Gartic Phone y Guess The Build. Escribe las letras que ves y recibe resultados en milisegundos — hecho para el temporizador de la ronda.',
+    launchSolver: 'Abrir Solucionador',
+    seeHow: 'Cómo funciona',
+    pattern: 'PATRÓN',
+    live: 'EN VIVO',
+    match: 'MATCH',
+    letters: 'letras',
+    ticker: [
+      `+${totalWords.toLocaleString('es-ES')} palabras seleccionadas`,
+      'resultados en menos de 50ms',
+      '100% gratis para siempre',
+      'funciona en cualquier dispositivo',
+      '5 idiomas disponibles',
+      'sin registro',
+    ],
+    howLabel: 'Cómo funciona',
+    howTitle: 'De atascado a ganador en tres pasos',
+    howSub: 'Sin registro, sin tutorial, sin curva de aprendizaje.',
+    steps: [
+      { num: '1', title: 'Elige tu juego', desc: 'Gartic Phone o Guess The Build — cada uno tiene su propia base de palabras, ajustada a cómo juega la gente de verdad.' },
+      { num: '2', title: 'Escribe el patrón', desc: 'Introduce las letras que puedes ver. Guion bajo para las ocultas, espacio para temas de varias palabras. Esa es toda la sintaxis.' },
+      { num: '3', title: 'Copia la respuesta', desc: 'Los resultados aparecen mientras escribes, ordenados por probabilidad. Haz clic en una palabra para copiarla y gana la ronda antes de que acabe el tiempo.' },
+    ],
+    chooseTitle: 'Elige tu juego',
+    chooseSub: 'Cada solucionador está ajustado al vocabulario y los patrones de su plataforma.',
+    words: 'palabras',
+    garticDesc: 'Optimizado para Gartic.io y Gartic Phone. Patrones en PT, EN, ES, FR e IT con búsqueda rápida por tema.',
+    gtbDesc: 'Diseñado para las construcciones de Hypixel y Minecraft. Vocabulario de construcción creativa y soporte para temas de varias palabras.',
+    startSolving: 'Empezar ahora',
+    ctaTitle: '¿Listo para ganar la ronda?',
+    ctaSub: 'Sin registro. Sin esperas. Solo escribe el patrón y mira aparecer las respuestas.',
+    ctaButton: 'Empieza gratis',
+  },
+  fr: {
+    title: 'Word Genie - Solveur de Mots Ultra-Rapide pour Gartic et Guess The Build',
+    description: 'Word Genie - Solveur de mots ultra-rapide pour Gartic Phone et Guess The Build. Plus de 26 000 mots sélectionnés avec recherche par motif en temps réel.',
+    badge: `+${totalWords.toLocaleString('fr-FR')} mots · recherche en direct`,
+    heroLine1: 'Bloqué sur',
+    heroLine2: 'Genie',
+    heroHighlight: 'l’épelle.',
+    heroSub: 'Le solveur de précision pour Gartic Phone et Guess The Build. Tapez les lettres que vous voyez et obtenez des résultats en quelques millisecondes — conçu pour le chrono de la manche.',
+    launchSolver: 'Ouvrir le Solveur',
+    seeHow: 'Comment ça marche',
+    pattern: 'MOTIF',
+    live: 'EN DIRECT',
+    match: 'MATCH',
+    letters: 'lettres',
+    ticker: [
+      `+${totalWords.toLocaleString('fr-FR')} mots sélectionnés`,
+      'résultats en moins de 50ms',
+      '100% gratuit pour toujours',
+      'fonctionne sur tout appareil',
+      '5 langues disponibles',
+      'sans inscription',
+    ],
+    howLabel: 'Comment ça marche',
+    howTitle: 'De bloqué à gagnant en trois étapes',
+    howSub: 'Sans inscription, sans tutoriel, sans courbe d’apprentissage.',
+    steps: [
+      { num: '1', title: 'Choisissez votre jeu', desc: 'Gartic Phone ou Guess The Build — chacun a sa propre base de mots, adaptée à la façon dont les gens jouent vraiment.' },
+      { num: '2', title: 'Tapez le motif', desc: 'Saisissez les lettres que vous voyez. Tiret bas pour les lettres cachées, espace pour les thèmes à plusieurs mots. C’est toute la syntaxe.' },
+      { num: '3', title: 'Copiez la réponse', desc: 'Les résultats apparaissent pendant que vous tapez, classés par probabilité. Cliquez sur un mot pour le copier et gagnez la manche avant la fin du chrono.' },
+    ],
+    chooseTitle: 'Choisissez votre jeu',
+    chooseSub: 'Chaque solveur est adapté au vocabulaire et aux motifs de sa plateforme.',
+    words: 'mots',
+    garticDesc: 'Optimisé pour Gartic.io et Gartic Phone. Motifs en PT, EN, ES, FR et IT avec recherche rapide par thème.',
+    gtbDesc: 'Conçu pour les constructions Hypixel et Minecraft. Vocabulaire de construction créative et prise en charge des thèmes à plusieurs mots.',
+    startSolving: 'Commencer',
+    ctaTitle: 'Prêt à gagner la manche ?',
+    ctaSub: 'Sans inscription. Sans attente. Tapez le motif et regardez les réponses apparaître.',
+    ctaButton: 'Commencez gratuitement',
+  },
+  it: {
+    title: 'Word Genie - Risolutore di Parole Ultraveloce per Gartic e Guess The Build',
+    description: 'Word Genie - Risolutore di parole ultraveloce per Gartic Phone e Guess The Build. Oltre 26.000 parole selezionate con ricerca per schema in tempo reale.',
+    badge: `+${totalWords.toLocaleString('it-IT')} parole · ricerca dal vivo`,
+    heroLine1: 'Bloccato su',
+    heroLine2: 'Genie la',
+    heroHighlight: 'scrive.',
+    heroSub: 'Il risolutore di precisione per Gartic Phone e Guess The Build. Digita le lettere che vedi e ottieni risultati in millisecondi — fatto per il timer del turno.',
+    launchSolver: 'Apri il Risolutore',
+    seeHow: 'Come funziona',
+    pattern: 'SCHEMA',
+    live: 'LIVE',
+    match: 'MATCH',
+    letters: 'lettere',
+    ticker: [
+      `+${totalWords.toLocaleString('it-IT')} parole selezionate`,
+      'risultati in meno di 50ms',
+      '100% gratis per sempre',
+      'funziona su qualsiasi dispositivo',
+      '5 lingue disponibili',
+      'senza registrazione',
+    ],
+    howLabel: 'Come funziona',
+    howTitle: 'Da bloccato a vincitore in tre mosse',
+    howSub: 'Senza registrazione, senza tutorial, senza curva di apprendimento.',
+    steps: [
+      { num: '1', title: 'Scegli il tuo gioco', desc: 'Gartic Phone o Guess The Build — ognuno ha il proprio database di parole, calibrato su come gioca davvero la gente.' },
+      { num: '2', title: 'Digita lo schema', desc: 'Inserisci le lettere che riesci a vedere. Trattino basso per quelle nascoste, spazio per i temi con più parole. Tutta qui la sintassi.' },
+      { num: '3', title: 'Copia la risposta', desc: 'I risultati appaiono mentre digiti, ordinati per probabilità. Clicca una parola per copiarla e vinci il turno prima che scada il tempo.' },
+    ],
+    chooseTitle: 'Scegli il tuo gioco',
+    chooseSub: 'Ogni risolutore è calibrato sul vocabolario e sugli schemi della sua piattaforma.',
+    words: 'parole',
+    garticDesc: 'Ottimizzato per Gartic.io e Gartic Phone. Schemi in PT, EN, ES, FR e IT con ricerca rapida per tema.',
+    gtbDesc: 'Progettato per le costruzioni di Hypixel e Minecraft. Vocabolario di costruzione creativa e supporto per temi con più parole.',
+    startSolving: 'Inizia ora',
+    ctaTitle: 'Pronto a vincere il turno?',
+    ctaSub: 'Senza registrazione. Senza attese. Digita lo schema e guarda apparire le risposte.',
+    ctaButton: 'Inizia gratis',
+  },
+} as const;
+const t = copy[lang];
+
+const heroTiles = [
+  { letter: 'W', filled: true, rotate: '-rotate-6', delay: '0.15s' },
+  { letter: '', filled: false, rotate: 'rotate-3', delay: '0.3s' },
+  { letter: 'R', filled: true, rotate: '-rotate-2', delay: '0.45s' },
+  { letter: 'D', filled: true, rotate: 'rotate-6', delay: '0.6s' },
+];
+---
+
+<Layout title={t.title} description={t.description} localized>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'Word Genie',
+      description: t.description,
+      url: new URL(l('/'), Astro.site).toString(),
+      inLanguage: langLocales[lang],
+      applicationCategory: 'UtilityApplication',
+      operatingSystem: 'Any',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      featureList: [
+        'Pattern-based word matching for Gartic and Guess The Build',
+        'Real-time results ranked by likelihood',
+        'Multi-word theme support',
+        'Word lists in 5 languages',
+      ],
+    })}
+  />
+  <!-- ============ HERO ============ -->
+  <section class="relative overflow-hidden">
+    <!-- Graph-paper background, fading out downward -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background-image: linear-gradient(to right, rgba(0,88,190,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,88,190,0.08) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%); mask-image: linear-gradient(to bottom, black 55%, transparent 100%);"
+    ></div>
+
+    <!-- Floating doodles -->
+    <svg class="animate-floaty pointer-events-none absolute left-[7%] top-32 hidden h-12 w-12 text-tertiary lg:block" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M24 6l4.6 13.4L42 24l-13.4 4.6L24 42l-4.6-13.4L6 24l13.4-4.6L24 6z" />
+    </svg>
+    <svg class="animate-floaty pointer-events-none absolute right-[9%] top-44 hidden h-14 w-14 text-primary lg:block" style="animation-delay: 1.2s" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 4L12 28h10l-4 16 16-24H24l2-16z" />
+    </svg>
+    <svg class="animate-floaty pointer-events-none absolute bottom-40 left-[12%] hidden h-16 w-16 text-secondary/60 lg:block" style="animation-delay: 2.1s" fill="none" viewBox="0 0 64 32" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M4 16c6-12 10 12 16 0s10 12 16 0 10 12 16 0" />
+    </svg>
+
+    <div class="container-main relative z-10 pb-16 pt-16 text-center sm:pt-24">
+      <div class="animate-in">
+        <!-- Sticker badge -->
+        <span class="inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-4 py-1.5 text-sm font-bold text-on-surface shadow-[3px_3px_0_#0b1c30]">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-success"></span>
+          </span>
+          {t.badge}
+        </span>
+
+        <h1 class="mx-auto mt-9 max-w-4xl font-display text-5xl font-extrabold leading-[1.06] tracking-tight text-on-surface sm:text-6xl lg:text-7xl">
+          <span class="flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
+            {t.heroLine1}
+            <span class="inline-flex gap-1.5 align-middle sm:gap-2">
+              {heroTiles.map((tile) => (
+                <span
+                  class:list={[
+                    'animate-tile-pop grid h-[1.05em] w-[1.05em] place-items-center rounded-[0.22em] border-[3px] font-mono text-[0.72em] font-bold',
+                    tile.rotate,
+                    tile.filled
+                      ? 'border-on-surface bg-primary text-white shadow-[0.08em_0.08em_0_#0b1c30]'
+                      : 'border-dashed border-outline bg-surface-container-lowest text-outline',
+                  ]}
+                  style={`animation-delay: ${tile.delay}`}
+                >{tile.filled ? tile.letter : ''}</span>
+              ))}
+            </span>
+            ?
+          </span>
+          <span class="mt-3 block">
+            {t.heroLine2}
+            <span class="relative inline-block whitespace-nowrap px-2">
+              <span class="absolute inset-x-0 bottom-[0.08em] top-[0.18em] -rotate-1 rounded-[0.3em] bg-tertiary-fixed-dim/80"></span>
+              <span class="relative">{t.heroHighlight}</span>
+            </span>
+          </span>
+        </h1>
+
+        <p class="mx-auto mt-7 max-w-2xl text-lg text-on-surface-variant sm:text-xl">
+          {t.heroSub}
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href={l('/games')}
+            class="group inline-flex items-center gap-2 rounded-xl border-2 border-on-surface bg-primary px-7 py-3.5 text-lg font-bold text-white shadow-[5px_5px_0_#0b1c30] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_#0b1c30]"
+          >
+            {t.launchSolver}
+            <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a
+            href="#how"
+            class="inline-flex items-center gap-2 rounded-xl border-2 border-on-surface bg-surface-container-lowest px-7 py-3.5 text-lg font-bold text-on-surface shadow-[5px_5px_0_#0b1c30] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_#0b1c30]"
+          >
+            {t.seeHow}
+          </a>
+        </div>
+      </div>
+
+      <!-- Solver mockup: taped-on sketchbook card -->
+      <div class="animate-in relative mx-auto mt-20 max-w-lg" style="animation-delay: 0.3s">
+        <!-- washi tape -->
+        <div class="absolute -top-3.5 left-1/2 z-20 h-7 w-28 -translate-x-1/2 -rotate-3 rounded-sm bg-tertiary-fixed/90 shadow-sm ring-1 ring-tertiary/20"></div>
+
+        <div class="-rotate-1 rounded-3xl border-2 border-on-surface bg-surface-container-lowest p-6 text-left shadow-[8px_8px_0_#0b1c30] transition-transform duration-300 hover:rotate-0">
+          <div class="mb-4 flex items-center justify-between text-xs">
+            <span class="font-mono font-bold tracking-widest text-on-surface-variant">
+              {t.pattern}: G_N_E<span class="animate-caret text-primary">▌</span>
+            </span>
+            <span class="inline-flex items-center gap-1 rounded-full border border-success/40 bg-success/10 px-2 py-0.5 font-bold text-success">
+              <span class="h-1.5 w-1.5 rounded-full bg-success"></span> {t.live}
+            </span>
+          </div>
+
+          <div class="mb-5 flex justify-center gap-2">
+            {['G', '_', 'N', '_', 'E'].map((letter, i) => (
+              <div
+                class:list={[
+                  'animate-tile-pop grid h-12 w-12 place-items-center rounded-xl border-2 font-mono text-2xl font-bold',
+                  letter !== '_'
+                    ? 'border-on-surface bg-primary/10 text-primary shadow-[2px_2px_0_#0b1c30]'
+                    : 'border-dashed border-outline-variant text-on-surface/30',
+                ]}
+                style={`animation-delay: ${0.5 + i * 0.1}s`}
+              >{letter !== '_' ? letter : ''}</div>
+            ))}
+          </div>
+
+          <div class="space-y-2">
+            <div class="animate-in flex items-center justify-between rounded-xl border-2 border-primary/30 bg-primary/5 px-4 py-3" style="animation-delay: 1.1s">
+              <span class="font-mono text-lg font-bold uppercase tracking-widest text-primary">GENIE</span>
+              <span class="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-white">98% {t.match}</span>
+            </div>
+            <div class="animate-in flex items-center justify-between rounded-xl bg-surface-container px-4 py-3" style="animation-delay: 1.25s">
+              <span class="font-mono text-lg font-bold uppercase tracking-widest text-on-surface-variant">GENRE</span>
+              <span class="text-xs font-semibold text-on-surface-variant">5 {t.letters}</span>
+            </div>
+            <div class="animate-in flex items-center justify-between rounded-xl bg-surface-container px-4 py-3" style="animation-delay: 1.4s">
+              <span class="font-mono text-lg font-bold uppercase tracking-widest text-on-surface-variant">GONZE</span>
+              <span class="text-xs font-semibold text-on-surface-variant">5 {t.letters}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <section class="overflow-hidden border-y-2 border-on-surface bg-on-surface py-4">
+    <div class="flex w-max animate-marquee items-center">
+      {[0, 1].map((dup) => (
+        <div class="flex items-center" aria-hidden={dup === 1 ? 'true' : undefined}>
+          {t.ticker.map((item) => (
+            <span class="flex items-center whitespace-nowrap font-display text-lg font-bold uppercase tracking-wide text-inverse-on-surface">
+              <span class="px-6">{item}</span>
+              <span class="text-tertiary-fixed-dim">✦</span>
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how" class="relative py-24">
+    <div class="container-main">
+      <div class="mx-auto mb-16 max-w-2xl text-center">
+        <span class="inline-block rotate-1 rounded-full border-2 border-on-surface bg-tertiary-fixed px-4 py-1 text-sm font-bold uppercase tracking-wider text-on-surface shadow-[3px_3px_0_#0b1c30]">
+          {t.howLabel}
+        </span>
+        <h2 class="mt-6 font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">
+          {t.howTitle}
+        </h2>
+        <p class="mt-4 text-lg text-on-surface-variant">{t.howSub}</p>
+      </div>
+
+      <div class="relative grid gap-10 md:grid-cols-3 md:gap-8">
+        <!-- dashed connector -->
+        <div class="pointer-events-none absolute left-[16%] right-[16%] top-7 hidden border-t-2 border-dashed border-outline-variant md:block"></div>
+
+        {t.steps.map((step, i) => (
+          <div class="animate-in relative" style={`animation-delay: ${i * 0.15}s`}>
+            <div
+              class:list={[
+                'relative z-10 mb-6 grid h-14 w-14 place-items-center rounded-2xl border-2 border-on-surface bg-surface-container-lowest font-display text-2xl font-extrabold text-on-surface shadow-[4px_4px_0_#0b1c30]',
+                i === 0 ? '-rotate-3' : i === 1 ? 'rotate-2' : '-rotate-2',
+              ]}
+            >
+              {step.num}
+            </div>
+            <h3 class="mb-3 font-display text-xl font-bold text-on-surface">{step.title}</h3>
+            <p class="text-on-surface-variant">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME CARDS ============ -->
+  <section class="pb-24 pt-4">
+    <div class="container-main">
+      <div class="mx-auto mb-16 max-w-2xl text-center">
+        <h2 class="font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">{t.chooseTitle}</h2>
+        <p class="mt-4 text-lg text-on-surface-variant">{t.chooseSub}</p>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2 lg:gap-10">
+        {games.map((game, i) => (
+          <a
+            href={l(`/games/${game.slug}`)}
+            class:list={[
+              'group relative block rounded-3xl border-2 border-on-surface bg-surface-container-lowest p-8 shadow-[8px_8px_0_#0b1c30] transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[11px_11px_0_#0b1c30] lg:p-10',
+              i === 0 ? 'md:-rotate-1' : 'md:rotate-1',
+            ]}
+          >
+            <div class="mb-6 flex items-start justify-between">
+              <div
+                class:list={[
+                  'grid h-16 w-16 place-items-center rounded-2xl border-2 border-on-surface text-white shadow-[4px_4px_0_#0b1c30] transition-transform duration-300 group-hover:-rotate-6',
+                  i === 0 ? 'bg-primary' : 'bg-tertiary',
+                ]}
+              >
+                {i === 0
+                  ? <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                  : <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                }
+              </div>
+              <span class="rotate-2 rounded-full border-2 border-on-surface bg-surface-container px-3 py-1 text-xs font-bold text-on-surface shadow-[2px_2px_0_#0b1c30]">
+                {wordCounts[game.slug as keyof typeof wordCounts].toLocaleString(langLocales[lang])} {t.words}
+              </span>
+            </div>
+
+            <h3 class="mb-3 font-display text-2xl font-extrabold tracking-tight text-on-surface">{game.name}</h3>
+            <p class="mb-8 text-on-surface-variant">
+              {i === 0 ? t.garticDesc : t.gtbDesc}
+            </p>
+
+            <div class:list={['inline-flex items-center gap-2 font-bold transition-all group-hover:gap-4', i === 0 ? 'text-primary' : 'text-tertiary']}>
+              {t.startSolving}
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="pb-24">
+    <div class="container-narrow">
+      <div class="relative overflow-hidden rounded-[2.5rem] border-2 border-on-surface bg-on-surface p-12 text-center shadow-[10px_10px_0_rgba(11,28,48,0.25)] lg:p-16">
+        <!-- inverted graph paper -->
+        <div
+          class="pointer-events-none absolute inset-0 opacity-100"
+          style="background-image: linear-gradient(to right, rgba(234,241,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(234,241,255,0.06) 1px, transparent 1px); background-size: 30px 30px;"
+        ></div>
+
+        <svg class="animate-floaty pointer-events-none absolute left-8 top-8 h-8 w-8 text-tertiary-fixed-dim" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <path d="M24 6l4.6 13.4L42 24l-13.4 4.6L24 42l-4.6-13.4L6 24l13.4-4.6L24 6z" />
+        </svg>
+        <svg class="animate-floaty pointer-events-none absolute bottom-10 right-10 h-6 w-6 text-inverse-primary" style="animation-delay: 1.5s" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <path d="M24 6l4.6 13.4L42 24l-13.4 4.6L24 42l-4.6-13.4L6 24l13.4-4.6L24 6z" />
+        </svg>
+
+        <div class="relative z-10">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-inverse-on-surface sm:text-4xl">
+            {t.ctaTitle}
+          </h2>
+          <p class="mx-auto mt-4 max-w-lg text-lg text-inverse-on-surface/70">
+            {t.ctaSub}
+          </p>
+          <a
+            href={l('/games')}
+            class="group mt-9 inline-flex items-center gap-2 rounded-xl border-2 border-inverse-on-surface bg-tertiary-container px-8 py-4 text-lg font-bold text-white shadow-[5px_5px_0_#eaf1ff] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_#eaf1ff]"
+          >
+            {t.ctaButton}
+            <svg class="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,739 @@
+{
+  "schemaVersion": 1,
+  "game": "gartic",
+  "generatedAt": "2026-07-21",
+  "description": "Catálogo de listas públicas do Gartic organizadas por idioma e tema para gerar um JSON agregado compatível com Word Genie.",
+  "source": {
+    "repository": "GameSketchers/Game-WordList",
+    "branch": "main",
+    "upstreamNotice": "A fonte informa que os termos foram coletados do banco do jogo e podem conter entradas incorretas, antigas, duplicadas ou inadequadas. Revise antes de publicar."
+  },
+  "normalization": {
+    "unicode": "NFC",
+    "trim": true,
+    "collapseWhitespace": true,
+    "lowercase": true,
+    "preserveSpaces": true,
+    "preserveAccents": true,
+    "deduplicate": true
+  },
+  "languages": {
+    "pt": {
+      "label": "Português",
+      "directory": "Portuguese",
+      "estimatedWordCount": 11510,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/animals.json"
+        },
+        "animes": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/animes.json"
+        },
+        "bands": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/bands.json"
+        },
+        "cartoons": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/cartoons.json"
+        },
+        "clashroyale": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/clashroyale.json"
+        },
+        "crazy": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/crazy.json"
+        },
+        "dota": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/dota.json"
+        },
+        "flags": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/flags.json"
+        },
+        "fnaf": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/fnaf.json"
+        },
+        "foods": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/foods.json"
+        },
+        "football": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/football.json"
+        },
+        "fortnite": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/fortnite.json"
+        },
+        "games": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/games.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/general.json"
+        },
+        "halloween": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/halloween.json"
+        },
+        "harrypotter": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/harrypotter.json"
+        },
+        "jobs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/jobs.json"
+        },
+        "logos": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/logos.json"
+        },
+        "lol": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/lol.json"
+        },
+        "marveldc": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/marveldc.json"
+        },
+        "minecraft": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/minecraft.json"
+        },
+        "movies": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/movies.json"
+        },
+        "naruto": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/naruto.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/objects.json"
+        },
+        "personalities": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/personalities.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/pokemon.json"
+        },
+        "series": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/series.json"
+        },
+        "verbs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Portuguese/verbs.json"
+        }
+      }
+    },
+    "en": {
+      "label": "English",
+      "directory": "English",
+      "estimatedWordCount": 7908,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/animals.json"
+        },
+        "cartoons": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/cartoons.json"
+        },
+        "clashroyale": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/clashroyale.json"
+        },
+        "dota": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/dota.json"
+        },
+        "flags": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/flags.json"
+        },
+        "fnaf": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/fnaf.json"
+        },
+        "foods": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/foods.json"
+        },
+        "games": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/games.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/general.json"
+        },
+        "halloween": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/halloween.json"
+        },
+        "harrypotter": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/harrypotter.json"
+        },
+        "jobs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/jobs.json"
+        },
+        "logos": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/logos.json"
+        },
+        "lol": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/lol.json"
+        },
+        "marveldc": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/marveldc.json"
+        },
+        "minecraft": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/minecraft.json"
+        },
+        "movies": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/movies.json"
+        },
+        "naruto": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/naruto.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/pokemon.json"
+        },
+        "verbs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/English/verbs.json"
+        }
+      }
+    },
+    "es": {
+      "label": "Español",
+      "directory": "Spanish",
+      "estimatedWordCount": 5793,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Spanish/animals.json"
+        },
+        "foods": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Spanish/foods.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Spanish/general.json"
+        },
+        "halloween": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Spanish/halloween.json"
+        },
+        "jobs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Spanish/jobs.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Spanish/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Spanish/pokemon.json"
+        },
+        "verbs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Spanish/verbs.json"
+        }
+      }
+    },
+    "fr": {
+      "label": "Français",
+      "directory": "French",
+      "estimatedWordCount": 5526,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/French/animals.json"
+        },
+        "foods": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/French/foods.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/French/general.json"
+        },
+        "jobs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/French/jobs.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/French/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/French/pokemon.json"
+        },
+        "verbs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/French/verbs.json"
+        }
+      }
+    },
+    "it": {
+      "label": "Italiano",
+      "directory": "Italian",
+      "estimatedWordCount": 5607,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Italian/animals.json"
+        },
+        "foods": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Italian/foods.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Italian/general.json"
+        },
+        "jobs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Italian/jobs.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Italian/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Italian/pokemon.json"
+        },
+        "verbs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Italian/verbs.json"
+        }
+      }
+    },
+    "tr": {
+      "label": "Türkçe",
+      "directory": "Turkish",
+      "estimatedWordCount": 3067,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Turkish/animals.json"
+        },
+        "flags": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Turkish/flags.json"
+        },
+        "foods": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Turkish/foods.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Turkish/general.json"
+        },
+        "jobs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Turkish/jobs.json"
+        },
+        "logos": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Turkish/logos.json"
+        },
+        "lol": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Turkish/lol.json"
+        },
+        "marveldc": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Turkish/marveldc.json"
+        },
+        "minecraft": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Turkish/minecraft.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Turkish/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Turkish/pokemon.json"
+        },
+        "verbs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Turkish/verbs.json"
+        }
+      }
+    },
+    "id": {
+      "label": "Bahasa Indonesia",
+      "directory": "Indonesian",
+      "estimatedWordCount": 2720,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/animals.json"
+        },
+        "animes": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/animes.json"
+        },
+        "flags": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/flags.json"
+        },
+        "foods": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/foods.json"
+        },
+        "games": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/games.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/general.json"
+        },
+        "jobs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/jobs.json"
+        },
+        "logos": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/logos.json"
+        },
+        "marveldc": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/marveldc.json"
+        },
+        "minecraft": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/minecraft.json"
+        },
+        "movies": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/movies.json"
+        },
+        "naruto": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/naruto.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Indonesian/pokemon.json"
+        }
+      }
+    },
+    "zh-CN": {
+      "label": "简体中文",
+      "directory": "Chinese",
+      "estimatedWordCount": 2607,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese/animals.json"
+        },
+        "animes": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese/animes.json"
+        },
+        "foods": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese/foods.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese/general.json"
+        },
+        "jobs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese/jobs.json"
+        },
+        "lol": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese/lol.json"
+        },
+        "minecraft": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese/minecraft.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese/pokemon.json"
+        }
+      }
+    },
+    "zh-TW": {
+      "label": "繁體中文（臺灣）",
+      "directory": "Chinese - Taiwan",
+      "estimatedWordCount": null,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese%20-%20Taiwan/animals.json"
+        },
+        "animes": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese%20-%20Taiwan/animes.json"
+        },
+        "flags": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese%20-%20Taiwan/flags.json"
+        },
+        "foods": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese%20-%20Taiwan/foods.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese%20-%20Taiwan/general.json"
+        },
+        "jobs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese%20-%20Taiwan/jobs.json"
+        },
+        "minecraft": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese%20-%20Taiwan/minecraft.json"
+        },
+        "naruto": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese%20-%20Taiwan/naruto.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese%20-%20Taiwan/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Chinese%20-%20Taiwan/pokemon.json"
+        }
+      }
+    },
+    "yue": {
+      "label": "粵語",
+      "directory": "Cantonese",
+      "estimatedWordCount": null,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Cantonese/animals.json"
+        },
+        "foods": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Cantonese/foods.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Cantonese/general.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Cantonese/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Cantonese/pokemon.json"
+        }
+      }
+    },
+    "th": {
+      "label": "ไทย",
+      "directory": "Thai",
+      "estimatedWordCount": 1874,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Thai/animals.json"
+        },
+        "foods": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Thai/foods.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Thai/general.json"
+        },
+        "jobs": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Thai/jobs.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Thai/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Thai/pokemon.json"
+        }
+      }
+    },
+    "cs": {
+      "label": "Čeština",
+      "directory": "Czech",
+      "estimatedWordCount": 1691,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Czech/animals.json"
+        },
+        "foods": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Czech/foods.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Czech/general.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Czech/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Czech/pokemon.json"
+        }
+      }
+    },
+    "ru": {
+      "label": "Русский",
+      "directory": "Russian",
+      "estimatedWordCount": 1441,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Russian/animals.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Russian/general.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Russian/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Russian/pokemon.json"
+        }
+      }
+    },
+    "bg": {
+      "label": "Български",
+      "directory": "Bulgarian",
+      "estimatedWordCount": 1235,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Bulgarian/animals.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Bulgarian/general.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Bulgarian/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Bulgarian/pokemon.json"
+        }
+      }
+    },
+    "nl": {
+      "label": "Nederlands",
+      "directory": "Dutch",
+      "estimatedWordCount": 1222,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Dutch/animals.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Dutch/general.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Dutch/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Dutch/pokemon.json"
+        }
+      }
+    },
+    "ar": {
+      "label": "العربية",
+      "directory": "Arabic",
+      "estimatedWordCount": 1181,
+      "themes": {
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Arabic/general.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Arabic/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Arabic/pokemon.json"
+        }
+      }
+    },
+    "ko": {
+      "label": "한국어",
+      "directory": "Korean",
+      "estimatedWordCount": 1055,
+      "themes": {
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Korean/general.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Korean/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Korean/pokemon.json"
+        }
+      }
+    },
+    "pl": {
+      "label": "Polski",
+      "directory": "Polish",
+      "estimatedWordCount": 951,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Polish/animals.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Polish/general.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Polish/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Polish/pokemon.json"
+        }
+      }
+    },
+    "de": {
+      "label": "Deutsch",
+      "directory": "German",
+      "estimatedWordCount": 950,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/German/animals.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/German/general.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/German/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/German/pokemon.json"
+        }
+      }
+    },
+    "vi": {
+      "label": "Tiếng Việt",
+      "directory": "Vietnamese",
+      "estimatedWordCount": 817,
+      "themes": {
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Vietnamese/general.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Vietnamese/pokemon.json"
+        }
+      }
+    },
+    "sk": {
+      "label": "Slovenčina",
+      "directory": "Slovak",
+      "estimatedWordCount": 752,
+      "themes": {
+        "animals": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Slovak/animals.json"
+        },
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Slovak/general.json"
+        },
+        "objects": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Slovak/objects.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Slovak/pokemon.json"
+        }
+      }
+    },
+    "az": {
+      "label": "Azərbaycanca",
+      "directory": "Azerbaijani",
+      "estimatedWordCount": 500,
+      "themes": {
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Azerbaijani/general.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Azerbaijani/pokemon.json"
+        }
+      }
+    },
+    "ro": {
+      "label": "Română",
+      "directory": "Romanian",
+      "estimatedWordCount": 460,
+      "themes": {
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Romanian/general.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Romanian/pokemon.json"
+        }
+      }
+    },
+    "he": {
+      "label": "עברית",
+      "directory": "Hebrew",
+      "estimatedWordCount": 423,
+      "themes": {
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Hebrew/general.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Hebrew/pokemon.json"
+        }
+      }
+    },
+    "hu": {
+      "label": "Magyar",
+      "directory": "Hungarian",
+      "estimatedWordCount": 400,
+      "themes": {
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Hungarian/general.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Hungarian/pokemon.json"
+        }
+      }
+    },
+    "fa": {
+      "label": "فارسی",
+      "directory": "Persian",
+      "estimatedWordCount": 381,
+      "themes": {
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Persian/general.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Persian/pokemon.json"
+        }
+      }
+    },
+    "ja": {
+      "label": "日本語",
+      "directory": "Japanese",
+      "estimatedWordCount": 367,
+      "themes": {
+        "general": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Japanese/general.json"
+        },
+        "pokemon": {
+          "sourceUrl": "https://raw.githubusercontent.com/GameSketchers/Game-WordList/main/languages/Japanese/pokemon.json"
+        }
+      }
+    }
+  }
+}

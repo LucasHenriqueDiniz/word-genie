@@ -1,9 +1,31 @@
 {
   "name": "word-genie",
   "version": "1.0.0",
-  "description": "Word Helper for Gartic and Guess The Build games",
+  "description": "Ultra-fast word solver for Gartic Phone and Guess The Build. Real-time pattern matching, 26,426+ words in 5 languages, 100% free.",
+  "author": "Lucas Henrique Diniz <lucas.hdo@hotmail.com>",
+  "license": "MIT",
+  "homepage": "https://wordgenie.lucashdo.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LucasHenriqueDiniz/word-genie.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LucasHenriqueDiniz/word-genie/issues"
+  },
+  "keywords": [
+    "gartic",
+    "gartic-phone",
+    "guess-the-build",
+    "hypixel",
+    "minecraft",
+    "word-game",
+    "pattern-matching",
+    "solver",
+    "i18n",
+    "astro"
+  ],
   "type": "module",
-  "private": true,
+  "private": false,
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -12,10 +34,9 @@
     "deploy": "npm run build && wrangler pages deploy dist"
   },
   "dependencies": {
-    "@astrojs/react": "^4.3.0",
+    "@astrojs/react": "^6.0.2",
     "@astrojs/sitemap": "^3.2.1",
-    "@astrojs/tailwind": "^5.1.0",
-    "astro": "^5.2.0",
+    "astro": "^7.1.3",
     "clsx": "^2.1.1",
     "framer-motion": "^12.25.0",
     "lucide-react": "^0.542.0",
@@ -24,10 +45,13 @@
     "zustand": "^5.0.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.9",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
     "tailwindcss": "^3.4.0",
-    "typescript": "^5.8.0",
-    "wrangler": "^3.94.0"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.112.0"
   }
 }

@@ -1,0 +1,230 @@
+---
+import Layout from '../Layout.astro';
+import garticWords from '../../data/words/gartic-real.json';
+import gtbWords from '../../data/words/guess-build-real.json';
+import { localizePath, langLocales, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const l = (p: string) => localizePath(p, lang);
+const nf = (n: number) => n.toLocaleString(langLocales[lang]);
+
+const garticTotal = Object.values(garticWords.languages).reduce((sum, l) => sum + l.totalWords, 0);
+const totalWords = garticTotal + gtbWords.languages.en.totalWords;
+
+const copy = {
+  en: {
+    title: 'Choose Your Game - Word Genie',
+    description: 'Pick your game and start solving. Gartic Phone and Guess The Build solvers with curated word databases.',
+    badge: `${nf(totalWords)}+ words ready`,
+    h1a: 'Choose your',
+    h1b: 'game',
+    sub: 'Each solver is tuned for its platform’s vocabulary and patterns. Pick one and start winning.',
+    words: 'words',
+    themes: 'themes',
+    garticDesc: 'Real-time pattern matching for Gartic.io and Gartic Phone. Five languages of curated drawing-game vocabulary.',
+    gtbDesc: 'Optimized for Hypixel and Minecraft builds. Creative building vocabulary and multi-word theme support.',
+    startMatching: 'Start matching',
+    startBuilding: 'Start building',
+    features: [
+      { title: 'Instant results', desc: 'Real-time pattern matching as you type', icon: 'zap', rotate: '-rotate-1' },
+      { title: 'Curated database', desc: 'Hand-picked words for each game', icon: 'book', rotate: 'rotate-1' },
+      { title: 'One-click copy', desc: 'Copy results instantly to clipboard', icon: 'copy', rotate: '-rotate-1' },
+    ],
+  },
+  pt: {
+    title: 'Escolha Seu Jogo - Word Genie',
+    description: 'Escolha seu jogo e comece a resolver. Solvers de Gartic Phone e Guess The Build com bancos de palavras selecionados.',
+    badge: `+${nf(totalWords)} palavras prontas`,
+    h1a: 'Escolha seu',
+    h1b: 'jogo',
+    sub: 'Cada solver é ajustado ao vocabulário e aos padrões da sua plataforma. Escolha um e comece a vencer.',
+    words: 'palavras',
+    themes: 'temas',
+    garticDesc: 'Busca por padrão em tempo real para Gartic.io e Gartic Phone. Cinco idiomas de vocabulário selecionado de jogos de desenho.',
+    gtbDesc: 'Otimizado para os builds do Hypixel e Minecraft. Vocabulário de construção criativa e suporte a temas com várias palavras.',
+    startMatching: 'Começar a buscar',
+    startBuilding: 'Começar a construir',
+    features: [
+      { title: 'Resultados instantâneos', desc: 'Busca por padrão em tempo real enquanto você digita', icon: 'zap', rotate: '-rotate-1' },
+      { title: 'Banco selecionado', desc: 'Palavras escolhidas a dedo para cada jogo', icon: 'book', rotate: 'rotate-1' },
+      { title: 'Copie com um clique', desc: 'Copie resultados direto para a área de transferência', icon: 'copy', rotate: '-rotate-1' },
+    ],
+  },
+  es: {
+    title: 'Elige Tu Juego - Word Genie',
+    description: 'Elige tu juego y empieza a resolver. Solucionadores de Gartic Phone y Guess The Build con bases de palabras seleccionadas.',
+    badge: `+${nf(totalWords)} palabras listas`,
+    h1a: 'Elige tu',
+    h1b: 'juego',
+    sub: 'Cada solucionador está ajustado al vocabulario y los patrones de su plataforma. Elige uno y empieza a ganar.',
+    words: 'palabras',
+    themes: 'temas',
+    garticDesc: 'Búsqueda por patrón en tiempo real para Gartic.io y Gartic Phone. Cinco idiomas de vocabulario seleccionado de juegos de dibujo.',
+    gtbDesc: 'Optimizado para las construcciones de Hypixel y Minecraft. Vocabulario de construcción creativa y soporte para temas de varias palabras.',
+    startMatching: 'Empezar a buscar',
+    startBuilding: 'Empezar a construir',
+    features: [
+      { title: 'Resultados instantáneos', desc: 'Búsqueda por patrón en tiempo real mientras escribes', icon: 'zap', rotate: '-rotate-1' },
+      { title: 'Base seleccionada', desc: 'Palabras elegidas a mano para cada juego', icon: 'book', rotate: 'rotate-1' },
+      { title: 'Copia con un clic', desc: 'Copia resultados directamente al portapapeles', icon: 'copy', rotate: '-rotate-1' },
+    ],
+  },
+  fr: {
+    title: 'Choisissez Votre Jeu - Word Genie',
+    description: 'Choisissez votre jeu et commencez à résoudre. Solveurs Gartic Phone et Guess The Build avec des bases de mots sélectionnés.',
+    badge: `+${nf(totalWords)} mots prêts`,
+    h1a: 'Choisissez votre',
+    h1b: 'jeu',
+    sub: 'Chaque solveur est adapté au vocabulaire et aux motifs de sa plateforme. Choisissez-en un et commencez à gagner.',
+    words: 'mots',
+    themes: 'thèmes',
+    garticDesc: 'Recherche par motif en temps réel pour Gartic.io et Gartic Phone. Cinq langues de vocabulaire sélectionné de jeux de dessin.',
+    gtbDesc: 'Optimisé pour les constructions Hypixel et Minecraft. Vocabulaire de construction créative et prise en charge des thèmes à plusieurs mots.',
+    startMatching: 'Commencer la recherche',
+    startBuilding: 'Commencer à construire',
+    features: [
+      { title: 'Résultats instantanés', desc: 'Recherche par motif en temps réel pendant la saisie', icon: 'zap', rotate: '-rotate-1' },
+      { title: 'Base sélectionnée', desc: 'Mots choisis à la main pour chaque jeu', icon: 'book', rotate: 'rotate-1' },
+      { title: 'Copie en un clic', desc: 'Copiez les résultats directement dans le presse-papiers', icon: 'copy', rotate: '-rotate-1' },
+    ],
+  },
+  it: {
+    title: 'Scegli il Tuo Gioco - Word Genie',
+    description: 'Scegli il tuo gioco e inizia a risolvere. Risolutori per Gartic Phone e Guess The Build con database di parole selezionate.',
+    badge: `+${nf(totalWords)} parole pronte`,
+    h1a: 'Scegli il tuo',
+    h1b: 'gioco',
+    sub: 'Ogni risolutore è calibrato sul vocabolario e sugli schemi della sua piattaforma. Scegline uno e inizia a vincere.',
+    words: 'parole',
+    themes: 'temi',
+    garticDesc: 'Ricerca per schema in tempo reale per Gartic.io e Gartic Phone. Cinque lingue di vocabolario selezionato dai giochi di disegno.',
+    gtbDesc: 'Ottimizzato per le costruzioni di Hypixel e Minecraft. Vocabolario di costruzione creativa e supporto per temi con più parole.',
+    startMatching: 'Inizia a cercare',
+    startBuilding: 'Inizia a costruire',
+    features: [
+      { title: 'Risultati istantanei', desc: 'Ricerca per schema in tempo reale mentre digiti', icon: 'zap', rotate: '-rotate-1' },
+      { title: 'Database selezionato', desc: 'Parole scelte a mano per ogni gioco', icon: 'book', rotate: 'rotate-1' },
+      { title: 'Copia con un clic', desc: 'Copia i risultati direttamente negli appunti', icon: 'copy', rotate: '-rotate-1' },
+    ],
+  },
+} as const;
+const t = copy[lang];
+---
+
+<Layout title={t.title} description={t.description} localized>
+  <main class="relative min-h-screen overflow-hidden">
+    <!-- Graph-paper background, fading out downward -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background-image: linear-gradient(to right, rgba(0,88,190,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,88,190,0.08) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 95%); mask-image: linear-gradient(to bottom, black 50%, transparent 95%);"
+    ></div>
+
+    <!-- Floating doodles -->
+    <svg class="animate-floaty pointer-events-none absolute left-[8%] top-36 hidden h-12 w-12 text-tertiary lg:block" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M24 6l4.6 13.4L42 24l-13.4 4.6L24 42l-4.6-13.4L6 24l13.4-4.6L24 6z" />
+    </svg>
+    <svg class="animate-floaty pointer-events-none absolute right-[10%] top-52 hidden h-14 w-14 text-primary lg:block" style="animation-delay: 1.2s" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 4L12 28h10l-4 16 16-24H24l2-16z" />
+    </svg>
+
+    <!-- Header -->
+    <div class="relative z-10 px-6 pt-16 text-center lg:pt-24">
+      <div class="animate-in">
+        <span class="inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-4 py-1.5 text-sm font-bold text-on-surface shadow-[3px_3px_0_#0b1c30]">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-success"></span>
+          </span>
+          {t.badge}
+        </span>
+
+        <h1 class="mx-auto mt-8 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-on-surface sm:text-5xl lg:text-6xl">
+          {t.h1a}
+          <span class="relative inline-block whitespace-nowrap px-2">
+            <span class="absolute inset-x-0 bottom-[0.05em] top-[0.15em] -rotate-1 rounded-[0.3em] bg-tertiary-fixed-dim/80"></span>
+            <span class="relative">{t.h1b}</span>
+          </span>
+        </h1>
+        <p class="mx-auto mt-5 max-w-xl text-lg text-on-surface-variant sm:text-xl">
+          {t.sub}
+        </p>
+      </div>
+    </div>
+
+    <!-- Game Cards -->
+    <div class="relative z-10 px-6 py-16 lg:py-20">
+      <div class="relative mx-auto grid max-w-4xl gap-8 md:grid-cols-2 lg:gap-10">
+        <!-- VS tile -->
+        <div class="pointer-events-none absolute left-1/2 top-1/2 z-20 hidden h-14 w-14 -translate-x-1/2 -translate-y-1/2 rotate-6 place-items-center rounded-2xl border-2 border-on-surface bg-surface-container-lowest font-display text-xl font-extrabold text-on-surface shadow-[4px_4px_0_#0b1c30] md:grid">
+          VS
+        </div>
+
+        <!-- Gartic -->
+        <a
+          href={l('/games/gartic')}
+          class="group relative flex flex-col rounded-3xl border-2 border-on-surface bg-primary p-8 shadow-[9px_9px_0_#0b1c30] transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[12px_12px_0_#0b1c30] md:-rotate-1 lg:p-10"
+        >
+          <div class="mb-8 flex items-start justify-between">
+            <div class="grid h-16 w-16 place-items-center rounded-2xl border-2 border-on-surface bg-white/15 shadow-[3px_3px_0_#0b1c30] transition-transform duration-300 group-hover:-rotate-6">
+              <svg class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+            </div>
+            <span class="rotate-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-3 py-1 text-xs font-bold text-on-surface shadow-[2px_2px_0_#0b1c30]">
+              {nf(garticTotal)} {t.words}
+            </span>
+          </div>
+
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-white lg:text-4xl">Gartic Phone</h2>
+          <p class="mt-3 flex-1 text-lg text-white/85">{t.garticDesc}</p>
+
+          <div class="mt-8 inline-flex items-center gap-3 text-lg font-bold text-white transition-all group-hover:gap-5">
+            {t.startMatching}
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </div>
+        </a>
+
+        <!-- GTB -->
+        <a
+          href={l('/games/guess-build')}
+          class="group relative flex flex-col rounded-3xl border-2 border-on-surface bg-tertiary p-8 shadow-[9px_9px_0_#0b1c30] transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[12px_12px_0_#0b1c30] md:rotate-1 lg:p-10"
+        >
+          <div class="mb-8 flex items-start justify-between">
+            <div class="grid h-16 w-16 place-items-center rounded-2xl border-2 border-on-surface bg-white/15 shadow-[3px_3px_0_#0b1c30] transition-transform duration-300 group-hover:rotate-6">
+              <svg class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+            </div>
+            <span class="-rotate-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-3 py-1 text-xs font-bold text-on-surface shadow-[2px_2px_0_#0b1c30]">
+              {nf(gtbWords.languages.en.totalWords)} {t.themes}
+            </span>
+          </div>
+
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-white lg:text-4xl">Guess The Build</h2>
+          <p class="mt-3 flex-1 text-lg text-white/85">{t.gtbDesc}</p>
+
+          <div class="mt-8 inline-flex items-center gap-3 text-lg font-bold text-white transition-all group-hover:gap-5">
+            {t.startBuilding}
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section class="relative z-10 pb-24">
+      <div class="container-main grid max-w-4xl gap-6 py-0 md:grid-cols-3">
+        {t.features.map((f) => (
+          <div class:list={['rounded-2xl border-2 border-on-surface bg-surface-container-lowest p-6 text-center shadow-[5px_5px_0_#0b1c30]', f.rotate]}>
+            <div class="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-xl border-2 border-on-surface bg-primary/10 text-primary shadow-[2px_2px_0_#0b1c30]">
+              {f.icon === 'zap' && <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>}
+              {f.icon === 'book' && <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>}
+              {f.icon === 'copy' && <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>}
+            </div>
+            <h3 class="mb-1.5 font-display font-bold text-on-surface">{f.title}</h3>
+            <p class="text-sm text-on-surface-variant">{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

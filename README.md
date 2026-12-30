@@ -1,114 +1,39 @@
 # Word Genie
 
-Word Helper for Gartic and Guess The Build games.
+<img src=".github/solver.webp" alt="The Gartic solver with c__tle typed in. It found two words: castle and cattle" width="100%" />
 
-## 🌟 Features
+**[wordgenie.lucashdo.com](https://wordgenie.lucashdo.com)** · Finds the word in Gartic and in Guess The Build while the round is still running. Type the letters you can see, with `_` for the ones you cannot, and click a word to copy it. Free, with no account.
 
-- Search through 500+ curated words for Gartic
-- Browse 400+ Minecraft building ideas for Guess The Build
-- Filter by difficulty level and category
-- Copy words with one click
-- Mobile-responsive design
-- 100% free, no ads, no subscriptions
-- Instant word suggestions with helpful tips
+- **[Gartic](https://wordgenie.lucashdo.com/games/gartic/):** for Gartic.io and Gartic Phone, with lists of drawing words in English, Portuguese, Spanish, French and Italian
+- **[Guess The Build](https://wordgenie.lucashdo.com/games/guess-build/):** the themes of the Minecraft game on Hypixel, in English. Themes of more than one word keep their spaces: `air h___`
 
-## 🚀 Quick Start
+The site is in the same five languages.
 
-### Development
+## Running it
+
+With Node 22 or newer:
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:4321
+npm run check    # types
 ```
 
-Visit http://localhost:3000 to see your site.
+## How it was made
 
-### Building
+[Astro](https://astro.build) pages with the solver in React, on Cloudflare Pages. The word lists come with the page, so the search happens in your browser.
 
-```bash
-npm run build
-npm run preview
-```
+| Folder in `src` | What is in it |
+| --- | --- |
+| `data/words/` | the word lists |
+| `components/SimpleSolver.tsx` | the solver |
+| `i18n/` | the text in each language |
+| `pages/` | the addresses of the site |
 
-## 📦 Tech Stack
+A word is missing? [Open an issue](https://github.com/LucasHenriqueDiniz/word-genie/issues) with the word and its language.
 
-- **Framework:** Astro 5.0
-- **UI Library:** React 19 (islands only where needed)
-- **Styling:** Tailwind CSS
-- **Hosting:** Cloudflare Pages
-- **Data:** Local TypeScript files
+Word Genie has no connection with Gartic, Hypixel or Minecraft.
 
-## 🎮 Games Supported
+## License
 
-### Gartic
-- 500+ drawing words
-- 6 categories: animals, objects, food, places, actions, characters
-- 3 difficulty levels: easy, medium, hard
-
-### Guess The Build
-- 400+ building ideas
-- 6 categories: animals, buildings, food, objects, fantasy, places
-- 3 difficulty levels: easy, medium, hard
-
-## 📁 Project Structure
-
-```
-word-helper/
-├── src/
-│   ├── pages/           # Astro pages (routing)
-│   ├── components/      # Reusable components
-│   ├── data/           # Word data and game definitions
-│   ├── lib/            # Utilities and types
-│   └── styles/         # Global CSS
-├── public/             # Static assets
-├── astro.config.mjs    # Astro configuration
-├── tailwind.config.ts  # Tailwind configuration
-├── tsconfig.json       # TypeScript configuration
-└── wrangler.toml       # Cloudflare Pages config
-```
-
-## 🔗 Pages
-
-- `/` - Homepage
-- `/games` - Game selection
-- `/games/gartic` - Gartic word helper
-- `/games/guess-build` - Guess The Build word helper
-- `/about` - About Word Genie
-- `/contact` - Contact form
-- `/privacy-policy` - Privacy policy
-- `/terms` - Terms of service
-- `/disclaimer` - Legal disclaimer
-
-## 🚀 Deployment
-
-### Cloudflare Pages
-
-1. Connect your GitHub repository to Cloudflare Pages
-2. Set build command: `npm run build`
-3. Set build output directory: `dist`
-4. Add custom domain pointing to wordgenie.app
-5. Deploy
-
-```bash
-npm run deploy
-```
-
-## 📝 License
-
-This project is provided as-is for educational and personal use.
-
-## ⚖️ Disclaimer
-
-Word Genie is not affiliated with Gartic Inc., Minecraft, Hypixel, Mojang Studios, or any game companies. Gartic and Minecraft are registered trademarks of their respective owners.
-
-## 🤝 Contributing
-
-We love suggestions! Have ideas for new words or features? [Contact us](mailto:suggest@wordgenie.app)
-
-## 📧 Support
-
-Questions? Reach out: [support@wordgenie.app](mailto:support@wordgenie.app)
-
----
-
-Made with ✨ for gaming communities
+[MIT](LICENSE)

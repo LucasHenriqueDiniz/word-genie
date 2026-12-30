@@ -1,132 +1,100 @@
 ---
+import EmailLink from '../components/EmailLink.astro';
 import Layout from '../components/Layout.astro';
 
 const title = 'Disclaimer | Word Genie';
 const description = 'Important disclaimer about Word Genie and its affiliations.';
+
+const sections = [
+  {
+    title: 'Trademark Notice',
+    body: 'All trademarks, logos, and brand names are the exclusive property of their respective owners, including Gartic, Minecraft, Hypixel Studios, Mojang Studios, and Microsoft Corporation. Use of these names on Word Genie is for informational and reference purposes only.',
+  },
+  {
+    title: 'Fair Use Statement',
+    body: 'Word Genie references and uses third-party content solely for educational purposes, informational purposes, fair use under applicable copyright laws, and commentary and criticism. All use is protected under fair use provisions of copyright law.',
+  },
+  {
+    title: 'No Endorsement',
+    body: 'The creators and operators of Word Genie do not claim to represent, speak for, or be endorsed by the game companies mentioned. Word Genie is a completely independent project created by game enthusiasts.',
+  },
+  {
+    title: 'Use at Your Own Risk',
+    body: 'Word Genie is provided "as is" without any warranties. Users assume all risks associated with using the tool. We are not responsible for game bans or penalties for tool usage (follow game rules), accuracy of word suggestions, technical issues or downtime, or any damages resulting from use of Word Genie.',
+  },
+  {
+    title: 'Game Policy Compliance',
+    body: 'Users must ensure their use of Word Genie complies with the Terms of Service of Gartic, the Terms of Service of Minecraft / Hypixel, any server-specific rules or policies, and all applicable laws and regulations. Word Genie cannot be held responsible if using our tool violates game policies. Always check game rules before using external tools.',
+  },
+  {
+    title: 'Limitation of Liability',
+    body: 'Word Genie and its creators shall not be liable for any damages, losses, or injuries resulting from use or inability to use Word Genie, game bans or account restrictions, accuracy of word suggestions, or service interruptions or downtime.',
+  },
+];
 ---
 
 <Layout title={title} description={description}>
   <!-- Breadcrumb -->
-  <div class="container-main py-4 text-sm">
-    <a href="/" class="text-blue-600 hover:underline">Home</a> /
-    <span class="text-gray-600 ml-2">Disclaimer</span>
+  <div class="container-main pb-0 pt-6 text-sm">
+    <a href="/" class="font-semibold text-primary hover:text-primary-container">Home</a>
+    <span class="mx-2 text-on-surface-variant">/</span>
+    <span class="text-on-surface-variant">Disclaimer</span>
   </div>
 
-  <!-- Header -->
-  <section class="bg-red-50 border-l-4 border-red-600 py-12">
-    <div class="container-main">
-      <h1 class="text-4xl font-bold">Disclaimer</h1>
-      <p class="text-gray-600 mt-2">Important Information About Word Genie</p>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-surface via-surface to-tertiary/5 py-16 lg:py-20">
+    <div class="absolute inset-0 opacity-30">
+      <div class="absolute top-0 left-1/4 h-72 w-72 rounded-full bg-tertiary/10 blur-3xl"></div>
+    </div>
+    <div class="container-main relative z-10 max-w-3xl">
+      <h1 class="text-4xl font-extrabold tracking-tight text-on-surface sm:text-5xl">Disclaimer</h1>
+      <p class="mt-4 text-lg text-on-surface-variant">Important information about Word Genie and its affiliations.</p>
     </div>
   </section>
 
-  <!-- Content -->
-  <div class="container-main py-12 max-w-3xl">
-    <section class="mb-8 p-6 bg-red-50 border-l-4 border-red-600 rounded">
-      <h2 class="text-2xl font-bold mb-4 text-red-700">Affiliation Disclaimer</h2>
-      <p class="text-gray-700 text-lg font-bold">
+  <div class="container-main max-w-3xl py-12">
+    <!-- Affiliation Disclaimer (highlighted) -->
+    <div class="mb-8 rounded-xl border-l-4 border-l-tertiary bg-tertiary/5 p-6">
+      <h2 class="text-xl font-bold text-tertiary">Affiliation Disclaimer</h2>
+      <p class="mt-3 font-bold text-on-surface">
         Word Genie is NOT affiliated with, endorsed by, or officially connected to:
       </p>
-      <ul class="text-gray-700 space-y-2 mt-4 ml-6">
-        <li>🎨 <strong>Gartic Inc.</strong> or the game <strong>Gartic</strong></li>
-        <li>🎮 <strong>Minecraft, Hypixel Studios</strong>, or <strong>Mojang Studios</strong></li>
-        <li>🏢 <strong>Microsoft Corporation</strong></li>
-        <li>Any other game companies or trademark holders</li>
+      <ul class="mt-4 space-y-2 text-on-surface-variant">
+        <li class="flex items-center gap-2">
+          <span class="grid h-5 w-5 flex-none place-items-center rounded-full bg-tertiary/10 text-xs font-bold text-tertiary">!</span>
+          <strong>Gartic Inc.</strong> or the game <strong>Gartic</strong>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="grid h-5 w-5 flex-none place-items-center rounded-full bg-tertiary/10 text-xs font-bold text-tertiary">!</span>
+          <strong>Minecraft, Hypixel Studios</strong>, or <strong>Mojang Studios</strong>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="grid h-5 w-5 flex-none place-items-center rounded-full bg-tertiary/10 text-xs font-bold text-tertiary">!</span>
+          <strong>Microsoft Corporation</strong>
+        </li>
+        <li class="flex items-center gap-2">
+          <span class="grid h-5 w-5 flex-none place-items-center rounded-full bg-tertiary/10 text-xs font-bold text-tertiary">!</span>
+          Any other game companies or trademark holders
+        </li>
       </ul>
-      <p class="text-gray-700 mt-4">
+      <p class="mt-4 text-on-surface-variant">
         Word Genie is an independent, fan-created tool built to help players enjoy these games more. We are not employees, contractors, or official representatives of any game company.
       </p>
-    </section>
+    </div>
 
-    <section class="mb-8">
-      <h2 class="text-2xl font-bold mb-4">Trademark Notice</h2>
-      <p class="text-gray-700 mb-4">
-        All trademarks, logos, and brand names are the exclusive property of their respective owners, including:
-      </p>
-      <ul class="text-gray-700 space-y-2 ml-6">
-        <li><strong>Gartic®</strong> — Registered trademark of Gartic, Inc.</li>
-        <li><strong>Minecraft®</strong> — Registered trademark of Mojang Studios</li>
-        <li><strong>Hypixel®</strong> — Trademark of Hypixel Studios</li>
-        <li><strong>Xbox®</strong> — Registered trademark of Microsoft Corporation</li>
-      </ul>
-      <p class="text-gray-700 mt-4">
-        Use of these names on Word Genie is for informational and reference purposes only.
-      </p>
-    </section>
-
-    <section class="mb-8">
-      <h2 class="text-2xl font-bold mb-4">Fair Use Statement</h2>
-      <p class="text-gray-700">
-        Word Genie references and uses third-party content solely for:
-      </p>
-      <ul class="text-gray-700 space-y-2 mt-4 ml-6">
-        <li>✓ Educational purposes</li>
-        <li>✓ Informational purposes</li>
-        <li>✓ Fair use under applicable copyright laws</li>
-        <li>✓ Commentary and criticism</li>
-      </ul>
-      <p class="text-gray-700 mt-4">
-        All use is protected under fair use provisions of copyright law.
-      </p>
-    </section>
-
-    <section class="mb-8">
-      <h2 class="text-2xl font-bold mb-4">No Endorsement</h2>
-      <p class="text-gray-700">
-        The creators and operators of Word Genie do not claim to represent, speak for, or be endorsed by the game companies mentioned above. Word Genie is a completely independent project created by game enthusiasts.
-      </p>
-    </section>
-
-    <section class="mb-8">
-      <h2 class="text-2xl font-bold mb-4">Use at Your Own Risk</h2>
-      <p class="text-gray-700">
-        Word Genie is provided "as is" without any warranties. Users assume all risks associated with using the tool. We are not responsible for:
-      </p>
-      <ul class="text-gray-700 space-y-2 mt-4 ml-6">
-        <li>Game bans or penalties for tool usage (follow game rules)</li>
-        <li>Accuracy of word suggestions</li>
-        <li>Technical issues or downtime</li>
-        <li>Any damages resulting from use of Word Genie</li>
-      </ul>
-    </section>
-
-    <section class="mb-8">
-      <h2 class="text-2xl font-bold mb-4">Game Policy Compliance</h2>
-      <p class="text-gray-700 mb-4">
-        Users must ensure their use of Word Genie complies with:
-      </p>
-      <ul class="text-gray-700 space-y-2 ml-6">
-        <li>The Terms of Service of Gartic</li>
-        <li>The Terms of Service of Minecraft / Hypixel</li>
-        <li>Any server-specific rules or policies</li>
-        <li>All applicable laws and regulations</li>
-      </ul>
-      <p class="text-gray-700 mt-4">
-        Word Genie cannot be held responsible if using our tool violates game policies. Always check game rules before using external tools.
-      </p>
-    </section>
-
-    <section class="mb-8">
-      <h2 class="text-2xl font-bold mb-4">Limitation of Liability</h2>
-      <p class="text-gray-700">
-        Word Genie and its creators shall not be liable for any damages, losses, or injuries resulting from:
-      </p>
-      <ul class="text-gray-700 space-y-2 mt-4 ml-6">
-        <li>Use or inability to use Word Genie</li>
-        <li>Game bans or account restrictions</li>
-        <li>Accuracy of word suggestions</li>
-        <li>Service interruptions or downtime</li>
-      </ul>
-    </section>
+    {sections.map((section) => (
+      <section class="mb-8">
+        <h2 class="text-xl font-bold tracking-tight text-on-surface">{section.title}</h2>
+        <p class="mt-3 text-on-surface-variant">{section.body}</p>
+      </section>
+    ))}
 
     <section>
-      <h2 class="text-2xl font-bold mb-4">Contact</h2>
-      <p class="text-gray-700 mb-4">
+      <h2 class="text-xl font-bold tracking-tight text-on-surface">Contact</h2>
+      <p class="mt-3 text-on-surface-variant">
         If you have concerns about intellectual property or trademark usage, please contact:
       </p>
-      <p class="text-gray-700">
-        <a href="mailto:legal@wordgenie.app" class="text-blue-600 hover:underline">legal@wordgenie.app</a>
-      </p>
+      <EmailLink class="mt-2 inline-block font-semibold text-primary hover:text-primary-container" />
     </section>
   </div>
 </Layout>

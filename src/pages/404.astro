@@ -2,19 +2,70 @@
 import Layout from '../components/Layout.astro';
 
 const title = 'Page Not Found | Word Genie';
-const description = 'The page you\'re looking for doesn\'t exist.';
+const description = "The page you're looking for doesn't exist.";
 ---
 
 <Layout title={title} description={description} noIndex={true}>
-  <div class="container-main py-16 text-center">
-    <div class="text-6xl mb-4">🔍</div>
-    <h1 class="text-5xl font-bold mb-4">404</h1>
-    <p class="text-2xl text-gray-600 mb-4">Page Not Found</p>
-    <p class="text-lg text-gray-500 mb-8">
-      Sorry, we couldn't find the page you're looking for.
-    </p>
-    <a href="/" class="btn btn-primary text-lg">
-      Go Back Home
-    </a>
-  </div>
+  <section class="relative flex min-h-[75vh] items-center justify-center overflow-hidden py-20">
+    <!-- Graph-paper background, fading out downward -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background-image: linear-gradient(to right, rgba(0,88,190,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,88,190,0.08) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%); mask-image: linear-gradient(to bottom, black 55%, transparent 100%);"
+    ></div>
+
+    <!-- Floating doodles -->
+    <svg class="animate-floaty pointer-events-none absolute left-[10%] top-24 hidden h-12 w-12 text-tertiary lg:block" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M24 6l4.6 13.4L42 24l-13.4 4.6L24 42l-4.6-13.4L6 24l13.4-4.6L24 6z" />
+    </svg>
+    <svg class="animate-floaty pointer-events-none absolute bottom-24 right-[12%] hidden h-14 w-14 text-primary lg:block" style="animation-delay: 1.2s" fill="none" viewBox="0 0 64 32" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M4 16c6-12 10 12 16 0s10 12 16 0 10 12 16 0" />
+    </svg>
+
+    <div class="container-main relative z-10 text-center">
+      <span class="inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-4 py-1.5 text-sm font-bold text-on-surface shadow-[3px_3px_0_#0b1c30]">
+        🔍 Pattern not found
+      </span>
+
+      <!-- 404 tiles -->
+      <div class="mt-10 flex items-center justify-center gap-3 sm:gap-4">
+        {['4', '0', '4'].map((digit, i) => (
+          <span
+            class:list={[
+              'animate-tile-pop grid h-20 w-20 place-items-center rounded-2xl border-[3px] border-on-surface font-mono text-5xl font-bold shadow-[5px_5px_0_#0b1c30] sm:h-28 sm:w-28 sm:text-7xl',
+              i === 0 ? '-rotate-6 bg-primary text-white' : i === 1 ? 'rotate-3 bg-surface-container-lowest text-on-surface' : '-rotate-2 bg-tertiary text-white',
+            ]}
+            style={`animation-delay: ${0.1 + i * 0.15}s`}
+          >
+            {digit}
+          </span>
+        ))}
+      </div>
+
+      <h1 class="mt-10 font-display text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">
+        No matches for
+        <span class="relative inline-block whitespace-nowrap px-2">
+          <span class="absolute inset-x-0 bottom-[0.05em] top-[0.15em] -rotate-1 rounded-[0.3em] bg-tertiary-fixed-dim/80"></span>
+          <span class="relative">this page</span>
+        </span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-md text-lg text-on-surface-variant">
+        The word might be hidden, but this page definitely isn&rsquo;t. Try one of these instead.
+      </p>
+
+      <div class="mt-9 flex flex-wrap justify-center gap-4">
+        <a
+          href="/"
+          class="group inline-flex items-center gap-2 rounded-xl border-2 border-on-surface bg-primary px-6 py-3 font-bold text-white shadow-[4px_4px_0_#0b1c30] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#0b1c30]"
+        >
+          Go back home
+        </a>
+        <a
+          href="/games/"
+          class="inline-flex items-center gap-2 rounded-xl border-2 border-on-surface bg-surface-container-lowest px-6 py-3 font-bold text-on-surface shadow-[4px_4px_0_#0b1c30] transition-all duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#0b1c30]"
+        >
+          Browse games
+        </a>
+      </div>
+    </div>
+  </section>
 </Layout>

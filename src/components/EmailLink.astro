@@ -1,0 +1,20 @@
+---
+import { contactEmail } from '../data/contact';
+
+/**
+ * The one address people can write to.
+ *
+ * Cloudflare swaps every address it finds in the HTML for a link to /cdn-cgi/l/email-protection,
+ * which only a browser can undo: a robot follows it and finds a broken link on the page. The two
+ * comments around the link turn that off for it.
+ */
+interface Props {
+  subject?: string;
+  class?: string;
+}
+
+const { subject, class: className } = Astro.props;
+const query = subject ? `?subject=${encodeURIComponent(subject)}` : '';
+---
+
+<!--email_off--><a href={`mailto:${contactEmail}${query}`} class={className}><slot>{contactEmail}</slot></a><!--/email_off-->

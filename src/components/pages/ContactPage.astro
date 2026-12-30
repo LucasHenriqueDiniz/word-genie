@@ -1,0 +1,250 @@
+---
+import EmailLink from '../EmailLink.astro';
+import Layout from '../Layout.astro';
+import { type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const copy = {
+  en: {
+    title: 'Contact Word Genie | Get in Touch',
+    description: "Have questions, suggestions, or feedback? Contact us and we'll get back to you as soon as possible.",
+    badge: '💬 We reply within 48h',
+    h1a: 'Get in',
+    h1b: 'touch',
+    sub: 'We’d love to hear from you — bugs, ideas, new words, anything.',
+    emailTitle: 'Email Us',
+    emailDesc: 'Have questions or feedback? Email us directly.',
+    suggestTitle: 'Suggest Words',
+    suggestDesc: 'Want to suggest new words for our lists? We’re always looking for great ideas!',
+    suggestButton: 'Send Suggestions',
+    helpTitle: 'How we can help',
+    helpTopics: [
+      { icon: 'bug', title: 'Report a Bug', desc: 'Found something not working as expected? Please let us know so we can fix it quickly.' },
+      { icon: 'lightbulb', title: 'Feature Requests', desc: "Have an idea for a new feature? We'd love to hear it! Your feedback helps shape the future of Word Genie." },
+      { icon: 'list', title: 'Word Suggestions', desc: 'Know great words that should be in our lists? Submit them and help improve the tool for everyone.' },
+      { icon: 'handshake', title: 'Partnerships', desc: "Interested in collaborating? We're open to partnerships that benefit the gaming community." },
+      { icon: 'question', title: 'General Questions', desc: 'Any other questions? Feel free to reach out anytime.' },
+    ],
+    responseStrong: 'Response Time:',
+    responseRest: ' We aim to respond to all emails within 48 hours. Thank you for your patience!',
+  },
+  pt: {
+    title: 'Contato do Word Genie | Fale Conosco',
+    description: 'Tem dúvidas, sugestões ou feedback? Fale com a gente e responderemos o mais rápido possível.',
+    badge: '💬 Respondemos em até 48h',
+    h1a: 'Fale com a',
+    h1b: 'gente',
+    sub: 'Adoraríamos ouvir você — bugs, ideias, palavras novas, qualquer coisa.',
+    emailTitle: 'Envie um E-mail',
+    emailDesc: 'Tem dúvidas ou feedback? Escreva direto para a gente.',
+    suggestTitle: 'Sugira Palavras',
+    suggestDesc: 'Quer sugerir palavras novas para nossas listas? Estamos sempre em busca de boas ideias!',
+    suggestButton: 'Enviar Sugestões',
+    helpTitle: 'Como podemos ajudar',
+    helpTopics: [
+      { icon: 'bug', title: 'Reportar um Bug', desc: 'Achou algo que não funciona como deveria? Avise a gente para corrigirmos rapidinho.' },
+      { icon: 'lightbulb', title: 'Pedidos de Recursos', desc: 'Tem uma ideia de novo recurso? Adoraríamos ouvir! Seu feedback molda o futuro do Word Genie.' },
+      { icon: 'list', title: 'Sugestões de Palavras', desc: 'Conhece palavras boas que deveriam estar nas nossas listas? Envie e ajude a melhorar a ferramenta para todo mundo.' },
+      { icon: 'handshake', title: 'Parcerias', desc: 'Interesse em colaborar? Estamos abertos a parcerias que beneficiem a comunidade de jogos.' },
+      { icon: 'question', title: 'Outras Dúvidas', desc: 'Qualquer outra pergunta? Fique à vontade para escrever quando quiser.' },
+    ],
+    responseStrong: 'Tempo de Resposta:',
+    responseRest: ' Buscamos responder todos os e-mails em até 48 horas. Obrigado pela paciência!',
+  },
+  es: {
+    title: 'Contacto de Word Genie | Escríbenos',
+    description: '¿Tienes preguntas, sugerencias o comentarios? Contáctanos y te responderemos lo antes posible.',
+    badge: '💬 Respondemos en 48h',
+    h1a: 'Ponte en',
+    h1b: 'contacto',
+    sub: 'Nos encantaría saber de ti — bugs, ideas, palabras nuevas, lo que sea.',
+    emailTitle: 'Envíanos un Email',
+    emailDesc: '¿Tienes preguntas o comentarios? Escríbenos directamente.',
+    suggestTitle: 'Sugiere Palabras',
+    suggestDesc: '¿Quieres sugerir palabras nuevas para nuestras listas? ¡Siempre buscamos buenas ideas!',
+    suggestButton: 'Enviar Sugerencias',
+    helpTitle: 'Cómo podemos ayudar',
+    helpTopics: [
+      { icon: 'bug', title: 'Reportar un Bug', desc: '¿Encontraste algo que no funciona como debería? Avísanos para arreglarlo rápido.' },
+      { icon: 'lightbulb', title: 'Peticiones de Funciones', desc: '¿Tienes una idea para una nueva función? ¡Nos encantaría escucharla! Tu feedback moldea el futuro de Word Genie.' },
+      { icon: 'list', title: 'Sugerencias de Palabras', desc: '¿Conoces palabras buenas que deberían estar en nuestras listas? Envíalas y ayuda a mejorar la herramienta para todos.' },
+      { icon: 'handshake', title: 'Colaboraciones', desc: '¿Interesado en colaborar? Estamos abiertos a colaboraciones que beneficien a la comunidad de jugadores.' },
+      { icon: 'question', title: 'Otras Preguntas', desc: '¿Cualquier otra duda? Escríbenos cuando quieras.' },
+    ],
+    responseStrong: 'Tiempo de Respuesta:',
+    responseRest: ' Intentamos responder todos los emails en un plazo de 48 horas. ¡Gracias por tu paciencia!',
+  },
+  fr: {
+    title: 'Contact Word Genie | Écrivez-nous',
+    description: 'Des questions, des suggestions ou des retours ? Contactez-nous et nous vous répondrons dès que possible.',
+    badge: '💬 Réponse sous 48h',
+    h1a: 'Contactez-',
+    h1b: 'nous',
+    sub: 'Nous serions ravis de vous lire — bugs, idées, nouveaux mots, tout nous intéresse.',
+    emailTitle: 'Écrivez-nous',
+    emailDesc: 'Des questions ou des retours ? Écrivez-nous directement.',
+    suggestTitle: 'Suggérer des Mots',
+    suggestDesc: 'Envie de suggérer de nouveaux mots pour nos listes ? Nous sommes toujours à la recherche de bonnes idées !',
+    suggestButton: 'Envoyer des Suggestions',
+    helpTitle: 'Comment nous pouvons aider',
+    helpTopics: [
+      { icon: 'bug', title: 'Signaler un Bug', desc: 'Quelque chose ne fonctionne pas comme prévu ? Dites-le-nous pour que nous le corrigions vite.' },
+      { icon: 'lightbulb', title: 'Demandes de Fonctionnalités', desc: 'Une idée de nouvelle fonctionnalité ? Nous serions ravis de l’entendre ! Vos retours façonnent l’avenir de Word Genie.' },
+      { icon: 'list', title: 'Suggestions de Mots', desc: 'Vous connaissez de bons mots qui devraient figurer dans nos listes ? Envoyez-les et aidez à améliorer l’outil pour tous.' },
+      { icon: 'handshake', title: 'Partenariats', desc: 'Envie de collaborer ? Nous sommes ouverts aux partenariats qui profitent à la communauté des joueurs.' },
+      { icon: 'question', title: 'Autres Questions', desc: 'Une autre question ? N’hésitez pas à nous écrire à tout moment.' },
+    ],
+    responseStrong: 'Délai de Réponse :',
+    responseRest: ' Nous visons à répondre à tous les emails sous 48 heures. Merci de votre patience !',
+  },
+  it: {
+    title: 'Contatti Word Genie | Scrivici',
+    description: 'Domande, suggerimenti o feedback? Contattaci e ti risponderemo il prima possibile.',
+    badge: '💬 Rispondiamo entro 48h',
+    h1a: 'Mettiti in',
+    h1b: 'contatto',
+    sub: 'Ci piacerebbe sentirti — bug, idee, parole nuove, qualsiasi cosa.',
+    emailTitle: 'Scrivici una Email',
+    emailDesc: 'Domande o feedback? Scrivici direttamente.',
+    suggestTitle: 'Suggerisci Parole',
+    suggestDesc: 'Vuoi suggerire parole nuove per le nostre liste? Siamo sempre a caccia di buone idee!',
+    suggestButton: 'Invia Suggerimenti',
+    helpTitle: 'Come possiamo aiutare',
+    helpTopics: [
+      { icon: 'bug', title: 'Segnalare un Bug', desc: 'Hai trovato qualcosa che non funziona come dovrebbe? Faccelo sapere così lo sistemiamo in fretta.' },
+      { icon: 'lightbulb', title: 'Richieste di Funzionalità', desc: 'Hai un’idea per una nuova funzionalità? Ci piacerebbe sentirla! Il tuo feedback plasma il futuro di Word Genie.' },
+      { icon: 'list', title: 'Suggerimenti di Parole', desc: 'Conosci parole valide che dovrebbero stare nelle nostre liste? Inviale e aiuta a migliorare lo strumento per tutti.' },
+      { icon: 'handshake', title: 'Collaborazioni', desc: 'Interessato a collaborare? Siamo aperti a collaborazioni che facciano bene alla community di giocatori.' },
+      { icon: 'question', title: 'Altre Domande', desc: 'Qualsiasi altra domanda? Scrivici quando vuoi.' },
+    ],
+    responseStrong: 'Tempo di Risposta:',
+    responseRest: ' Puntiamo a rispondere a tutte le email entro 48 ore. Grazie per la pazienza!',
+  },
+} as const;
+const t = copy[lang];
+
+const iconMap: Record<string, string> = {
+  bug: 'M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m-6-6v10m6-4h6m-6 0h-6',
+  lightbulb: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.5.5a2.121 2.121 0 00-.392.635l-1.073 2.529a1 1 0 01-.924.629H11.06a1 1 0 01-.924-.629l-1.073-2.529a2.121 2.121 0 00-.392-.635l-.5-.5z',
+  list: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4',
+  handshake: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z',
+  question: 'M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+};
+---
+
+<Layout title={t.title} description={t.description} localized>
+  <!-- Hero -->
+  <section class="relative overflow-hidden py-20 lg:py-24">
+    <!-- Graph-paper background, fading out downward -->
+    <div
+      class="pointer-events-none absolute inset-0"
+      style="background-image: linear-gradient(to right, rgba(0,88,190,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,88,190,0.08) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%); mask-image: linear-gradient(to bottom, black 40%, transparent 100%);"
+    ></div>
+
+    <!-- Floating doodles -->
+    <svg class="animate-floaty pointer-events-none absolute right-[10%] top-24 hidden h-12 w-12 text-tertiary lg:block" fill="none" viewBox="0 0 48 48" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M24 6l4.6 13.4L42 24l-13.4 4.6L24 42l-4.6-13.4L6 24l13.4-4.6L24 6z" />
+    </svg>
+    <svg class="animate-floaty pointer-events-none absolute left-[9%] top-32 hidden h-14 w-14 text-primary lg:block" style="animation-delay: 1.2s" fill="none" viewBox="0 0 64 32" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M4 16c6-12 10 12 16 0s10 12 16 0 10 12 16 0" />
+    </svg>
+
+    <div class="container-main relative z-10 max-w-3xl text-center">
+      <div class="animate-in">
+        <span class="inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-4 py-1.5 text-sm font-bold text-on-surface shadow-[3px_3px_0_#0b1c30]">
+          {t.badge}
+        </span>
+        <h1 class="mt-8 font-display text-4xl font-extrabold tracking-tight text-on-surface sm:text-5xl">
+          {t.h1a}
+          <span class="relative inline-block whitespace-nowrap px-2">
+            <span class="absolute inset-x-0 bottom-[0.05em] top-[0.15em] -rotate-1 rounded-[0.3em] bg-tertiary-fixed-dim/80"></span>
+            <span class="relative">{t.h1b}</span>
+          </span>
+        </h1>
+        <p class="mx-auto mt-5 max-w-xl text-lg text-on-surface-variant">
+          {t.sub}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Cards -->
+  <div class="container-main max-w-3xl pb-24 pt-0">
+    <div class="grid gap-8 sm:grid-cols-2">
+      <div class="relative sm:-rotate-1">
+        <div class="absolute -top-3 left-1/2 z-10 h-6 w-20 -translate-x-1/2 -rotate-3 rounded-sm bg-primary-fixed/90 shadow-sm ring-1 ring-primary/20"></div>
+        <div class="flex h-full flex-col rounded-3xl border-2 border-on-surface bg-surface-container-lowest p-7 shadow-[6px_6px_0_#0b1c30]">
+          <div class="mb-4 grid h-12 w-12 place-items-center rounded-xl border-2 border-on-surface bg-primary/10 text-primary shadow-[2px_2px_0_#0b1c30]">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-on-surface">{t.emailTitle}</h3>
+          <p class="mt-2 flex-1 text-sm text-on-surface-variant">{t.emailDesc}</p>
+          <EmailLink
+            class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-on-surface bg-primary px-4 py-2.5 text-sm font-bold text-white shadow-[3px_3px_0_#0b1c30] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0b1c30]"
+          />
+        </div>
+      </div>
+
+      <div class="relative sm:rotate-1">
+        <div class="absolute -top-3 left-1/2 z-10 h-6 w-20 -translate-x-1/2 rotate-2 rounded-sm bg-tertiary-fixed/90 shadow-sm ring-1 ring-tertiary/20"></div>
+        <div class="flex h-full flex-col rounded-3xl border-2 border-on-surface bg-surface-container-lowest p-7 shadow-[6px_6px_0_#0b1c30]">
+          <div class="mb-4 grid h-12 w-12 place-items-center rounded-xl border-2 border-on-surface bg-tertiary/10 text-tertiary shadow-[2px_2px_0_#0b1c30]">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d={iconMap.lightbulb} />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-bold text-on-surface">{t.suggestTitle}</h3>
+          <p class="mt-2 flex-1 text-sm text-on-surface-variant">{t.suggestDesc}</p>
+          <EmailLink
+            subject={`Word Genie: ${t.suggestTitle}`}
+            class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-on-surface bg-tertiary px-4 py-2.5 text-sm font-bold text-white shadow-[3px_3px_0_#0b1c30] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0b1c30]"
+          >
+            {t.suggestButton}
+          </EmailLink>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help Topics -->
+    <section class="mt-12 rounded-3xl border-2 border-on-surface bg-surface-container-lowest p-8 shadow-[6px_6px_0_#0b1c30] lg:p-10">
+      <h2 class="font-display text-2xl font-extrabold tracking-tight text-on-surface">{t.helpTitle}</h2>
+      <div class="mt-8 space-y-7">
+        {t.helpTopics.map((topic, i) => (
+          <div class="flex items-start gap-4">
+            <div class:list={[
+              'grid h-10 w-10 flex-none place-items-center rounded-lg border-2 border-on-surface bg-surface-container text-on-surface shadow-[2px_2px_0_#0b1c30]',
+              i % 2 === 0 ? '-rotate-2' : 'rotate-2',
+            ]}>
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d={iconMap[topic.icon]} />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-on-surface">{topic.title}</h3>
+              <p class="mt-1 text-sm text-on-surface-variant">{topic.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Response Time -->
+    <div class="relative mt-12 -rotate-[0.5deg]">
+      <div class="absolute -top-3 left-8 z-10 h-6 w-16 -rotate-6 rounded-sm bg-primary-fixed/90 shadow-sm ring-1 ring-primary/20"></div>
+      <div class="flex items-start gap-3 rounded-2xl border-2 border-on-surface bg-primary/5 p-5 shadow-[4px_4px_0_#0b1c30]">
+        <svg class="mt-0.5 h-5 w-5 flex-none text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p class="text-sm text-on-surface-variant">
+          <strong class="text-on-surface">{t.responseStrong}</strong>{t.responseRest}
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>
