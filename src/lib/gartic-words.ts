@@ -13,13 +13,14 @@ export interface LetterGroup {
   words: string[];
 }
 
-/** One spelling convention: straight apostrophes, tight hyphens, single spaces, lowercase. */
+/** One spelling convention: straight apostrophes and none at the start, tight hyphens, single spaces, lowercase. */
 export function tidy(word: string): string {
   return word
     .normalize('NFC')
     .replace(/[\u00b4`’‘]/g, "'")
     .replace(/\s*-\s*/g, '-')
     .replace(/\s+/g, ' ')
+    .replace(/^[' ]+/, '')
     .trim()
     .toLowerCase();
 }

@@ -26,6 +26,7 @@ test('tidy unifies quotes, hyphens, spaces and case', () => {
   assert.equal(tidy('  Pau D’Água '), "pau d'água");
   assert.equal(tidy('Guarda  -  Chuva'), 'guarda-chuva');
   assert.equal(tidy('cafe\u0301'), 'café');
+  assert.equal(tidy("'Jacaré"), 'jacaré');
 });
 
 test('cleanThemes drops the old list and applies the fixes', () => {
