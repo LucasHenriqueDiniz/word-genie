@@ -5,6 +5,8 @@ export interface LanguageOption {
   code: string;
   label: string;
   words: string[];
+  /** Number shown to the visitor, when `words` also holds other spellings. */
+  count?: number;
 }
 
 export interface SolverText {
@@ -136,7 +138,7 @@ export default function SimpleSolver({
         <div className="mb-4 flex items-center justify-between text-xs">
           <span className="font-mono font-bold uppercase tracking-widest text-on-surface-variant">{label}</span>
           <span className={`hidden -rotate-2 rounded-full border-2 border-on-surface ${accentColors.bgLight} ${accentColors.text} px-2.5 py-0.5 font-bold shadow-[2px_2px_0_#0b1c30] sm:inline-block`}>
-            {words.length.toLocaleString(locale)} {text.words}
+            {(languages[activeLangIndex]?.count ?? words.length).toLocaleString(locale)} {text.words}
           </span>
         </div>
 

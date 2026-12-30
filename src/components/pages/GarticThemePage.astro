@@ -1,0 +1,204 @@
+---
+import Layout from '../Layout.astro';
+import ThemeLinks from '../ThemeLinks.astro';
+import WordList from '../WordList.astro';
+import { garticData } from '../../data/gartic';
+import { garticThemes } from '../../data/gartic-themes';
+import { factsOf, groupByLetters } from '../../lib/gartic-words';
+import { localizePath, langLocales, type Lang } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  themeKey: string;
+}
+const { lang, themeKey } = Astro.props;
+const l = (p: string) => localizePath(p, lang);
+const nf = (n: number) => n.toLocaleString(langLocales[lang]);
+
+const theme = garticThemes[lang][themeKey];
+const words = garticData()[lang].themes[themeKey];
+const groups = groupByLetters(words);
+const facts = factsOf(groups);
+const name = theme.name;
+const inline = theme.inline ?? name;
+const n = nf(words.length);
+const { shortest: s, longest } = facts;
+const k = nf(facts.commonLength);
+const m = nf(facts.commonCount);
+
+const copy = {
+  en: {
+    title: `Gartic ${name} words list: ${n} answers`,
+    description: `${n} words from the ${name} theme in Gartic, grouped by number of letters. Type the letters you can see, like c_t, and only what fits stays.`,
+    h1: `Gartic words: ${name}`,
+    lead: `${n} words from this theme, grouped by number of letters. Count the blanks in the game and go straight to that group, or type the letters you can see.`,
+    facts: `The shortest is ${s} and the longest is ${longest}. The most common length is ${k} letters, with ${m} words.`,
+    list: {
+      label: 'Letters you can see',
+      placeholder: 'e.g. c_t or cat',
+      help: 'Use _ for each hidden letter. Click a word to copy it.',
+      countOne: '1 word',
+      countMany: '{x} words',
+      none: 'No word here fits.',
+      groupOne: '1 letter',
+      groupMany: '{k} letters',
+      copied: 'Copied',
+    },
+    searchAll: 'Search all the words of the game.',
+    others: 'Other themes',
+    solver: 'Don’t know the theme? Search all the words',
+    back: 'Gartic Solver',
+    crumbs: ['Home', 'Games'],
+  },
+  pt: {
+    title: `Gartic respostas: ${inline} (${n} palavras)`,
+    description: `${n} palavras do tema ${name} do Gartic, separadas pelo número de letras. Digite as letras que já apareceram, como g_to, e só fica o que combina.`,
+    h1: `Respostas do Gartic: ${name}`,
+    lead: `${n} palavras deste tema, separadas pelo número de letras. Conte os tracinhos do jogo e vá direto ao grupo, ou digite as letras que já apareceram.`,
+    facts: `A mais curta é ${s} e a mais comprida é ${longest}. O tamanho mais comum é de ${k} letras, com ${m} palavras.`,
+    list: {
+      label: 'Letras que já apareceram',
+      placeholder: 'ex.: g_to ou gato',
+      help: 'Use _ para cada letra escondida. Clique numa palavra para copiar.',
+      countOne: '1 palavra',
+      countMany: '{x} palavras',
+      none: 'Nenhuma palavra daqui combina.',
+      groupOne: '1 letra',
+      groupMany: '{k} letras',
+      copied: 'Copiada',
+    },
+    searchAll: 'Procure em todas as palavras do jogo.',
+    others: 'Outros temas',
+    solver: 'Não sabe o tema? Procure em todas as palavras',
+    back: 'Solver de Gartic',
+    crumbs: ['Início', 'Jogos'],
+  },
+  es: {
+    title: `Respuestas de Gartic: ${inline} (${n} palabras)`,
+    description: `${n} palabras del tema ${name} de Gartic, separadas por número de letras. Escribe las letras que ya aparecieron, como g_to, y solo queda lo que encaja.`,
+    h1: `Respuestas de Gartic: ${name}`,
+    lead: `${n} palabras de este tema, separadas por número de letras. Cuenta las rayitas del juego y ve directo a ese grupo, o escribe las letras que ya aparecieron.`,
+    facts: `La más corta es ${s} y la más larga es ${longest}. Lo más común son ${k} letras, con ${m} palabras.`,
+    list: {
+      label: 'Letras que ya aparecieron',
+      placeholder: 'ej.: g_to o gato',
+      help: 'Usa _ para cada letra oculta. Haz clic en una palabra para copiarla.',
+      countOne: '1 palabra',
+      countMany: '{x} palabras',
+      none: 'Ninguna palabra de aquí encaja.',
+      groupOne: '1 letra',
+      groupMany: '{k} letras',
+      copied: 'Copiada',
+    },
+    searchAll: 'Busca en todas las palabras del juego.',
+    others: 'Otros temas',
+    solver: '¿No sabes el tema? Busca en todas las palabras',
+    back: 'Solucionador Gartic',
+    crumbs: ['Inicio', 'Juegos'],
+  },
+  fr: {
+    title: `Réponses Gartic : ${inline} (${n} mots)`,
+    description: `${n} mots du thème ${name} de Gartic, classés par nombre de lettres. Tapez les lettres déjà visibles, comme ch_t, et seuls les mots possibles restent.`,
+    h1: `Réponses Gartic : ${name}`,
+    lead: `${n} mots de ce thème, classés par nombre de lettres. Comptez les tirets du jeu et allez droit au bon groupe, ou tapez les lettres déjà visibles.`,
+    facts: `Le plus court est ${s} et le plus long est ${longest}. La longueur la plus courante est de ${k} lettres, avec ${m} mots.`,
+    list: {
+      label: 'Lettres déjà visibles',
+      placeholder: 'ex. : ch_t ou chat',
+      help: 'Utilisez _ pour chaque lettre cachée. Cliquez sur un mot pour le copier.',
+      countOne: '1 mot',
+      countMany: '{x} mots',
+      none: 'Aucun mot d’ici ne correspond.',
+      groupOne: '1 lettre',
+      groupMany: '{k} lettres',
+      copied: 'Copié',
+    },
+    searchAll: 'Cherchez dans tous les mots du jeu.',
+    others: 'Autres thèmes',
+    solver: 'Vous ne connaissez pas le thème ? Cherchez dans tous les mots',
+    back: 'Solveur Gartic',
+    crumbs: ['Accueil', 'Jeux'],
+  },
+  it: {
+    title: `Risposte Gartic: ${inline} (${n} parole)`,
+    description: `${n} parole del tema ${name} di Gartic, divise per numero di lettere. Scrivi le lettere già apparse, come g_tto, e resta solo ciò che combacia.`,
+    h1: `Risposte Gartic: ${name}`,
+    lead: `${n} parole di questo tema, divise per numero di lettere. Conta i trattini del gioco e vai dritto a quel gruppo, oppure scrivi le lettere già apparse.`,
+    facts: `La più corta è ${s} e la più lunga è ${longest}. La lunghezza più comune è di ${k} lettere, con ${m} parole.`,
+    list: {
+      label: 'Lettere già apparse',
+      placeholder: 'es.: g_tto o gatto',
+      help: 'Usa _ per ogni lettera nascosta. Clicca una parola per copiarla.',
+      countOne: '1 parola',
+      countMany: '{x} parole',
+      none: 'Nessuna parola qui combacia.',
+      groupOne: '1 lettera',
+      groupMany: '{k} lettere',
+      copied: 'Copiata',
+    },
+    searchAll: 'Cerca in tutte le parole del gioco.',
+    others: 'Altri temi',
+    solver: 'Non conosci il tema? Cerca in tutte le parole',
+    back: 'Risolutore Gartic',
+    crumbs: ['Home', 'Giochi'],
+  },
+} as const;
+const t = copy[lang];
+const title = `${t.title} | Word Genie`.length <= 60 ? `${t.title} | Word Genie` : t.title;
+const solverHref = l('/games/gartic');
+
+const alternatePaths = Object.fromEntries(
+  (Object.keys(garticThemes) as Lang[])
+    .filter((code) => garticThemes[code][themeKey])
+    .map((code) => [code, localizePath(`/games/gartic/${garticThemes[code][themeKey].slug}`, code)])
+);
+const breadcrumbs = [
+  [t.crumbs[0], l('/')],
+  [t.crumbs[1], l('/games')],
+  ['Gartic', solverHref],
+  [name, alternatePaths[lang]],
+];
+---
+
+<Layout title={title} description={t.description} alternatePaths={alternatePaths}>
+  <div class="relative">
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 h-96"
+      style="background-image: linear-gradient(to right, rgba(0,88,190,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,88,190,0.08) 1px, transparent 1px); background-size: 34px 34px; -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 100%); mask-image: linear-gradient(to bottom, black 45%, transparent 100%);"
+    ></div>
+
+    <div class="relative mx-auto max-w-container-lg px-4 pb-16 pt-5 lg:px-10">
+      <a href={solverHref} class="group inline-flex items-center gap-2 rounded-full border-2 border-on-surface bg-surface-container-lowest px-4 py-1.5 text-sm font-bold text-on-surface shadow-[3px_3px_0_#0b1c30] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#0b1c30]">
+        <svg class="h-4 w-4 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        {t.back}
+      </a>
+
+      <h1 class="mt-6 break-words font-display text-4xl font-extrabold leading-tight tracking-tight text-on-surface sm:text-5xl">{t.h1}</h1>
+      <p class="mt-3 max-w-3xl text-lg text-on-surface-variant">{t.lead}</p>
+      <p class="mb-4 mt-2 max-w-3xl break-words text-sm font-bold text-on-surface">{t.facts}</p>
+
+      <WordList lang={lang} groups={groups} text={t.list} solver={{ href: solverHref, label: t.searchAll }} />
+
+      <section class="mt-14 text-center">
+        <h2 class="mb-5">{t.others}</h2>
+        <ThemeLinks lang={lang} except={themeKey} />
+        <p class="mt-10">
+          <a href={solverHref} class="inline-flex items-center gap-2 rounded-full border-2 border-on-surface bg-primary px-5 py-2 text-sm font-bold text-white shadow-[3px_3px_0_#0b1c30] hover:text-white">{t.solver}</a>
+        </p>
+      </section>
+    </div>
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map(([item, path], i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: item,
+        item: new URL(path!, Astro.site).toString(),
+      })),
+    })} />
+  </div>
+</Layout>

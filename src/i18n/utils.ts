@@ -1,3 +1,5 @@
+import { garticThemes, themeKeyOf } from '../data/gartic-themes.ts';
+
 export const languages = {
   en: 'English',
   pt: 'Português',
@@ -21,7 +23,11 @@ export const defaultLang: Lang = 'en';
 
 /** Detect the language of the current page from its URL. */
 export function getLangFromUrl(url: URL): Lang {
-  const [, first] = url.pathname.split('/');
+  return getLangFromPath(url.pathname);
+}
+
+function getLangFromPath(pathname: string): Lang {
+  const [, first] = pathname.split('/');
   if (first && first !== defaultLang && first in languages) return first as Lang;
   return defaultLang;
 }
@@ -47,9 +53,22 @@ export function stripLangPrefix(pathname: string): string {
 /** Pages that exist in every language (root-relative, default-language paths). */
 export const localizedRoutes = ['/', '/games', '/games/gartic', '/games/guess-build', '/about', '/contact'];
 
-/** Get the equivalent of the current pathname in another language (falls back to that language's home). */
+/**
+ * Get the equivalent of the current pathname in another language (falls back to that language's home).
+ * A Gartic theme goes to the same theme, or to that language's Gartic solver when it has no such list.
+ */
 export function switchLangPath(pathname: string, target: Lang): string {
   const base = stripLangPrefix(pathname);
+  const slug = /^\/games\/gartic\/([^/]+)$/.exec(base)?.[1];
+  if (slug) {
+    const key = themeKeyOf(getLangFromPath(pathname), slug);
+    const theme = key ? garticThemes[target][key] : undefined;
+    return localizePath(theme ? `/games/gartic/${theme.slug}` : '/games/gartic', target);
+  }
+  // The Guess the Build word list is English only.
+  if (base === '/games/guess-build/words') {
+    return localizePath(target === defaultLang ? base : '/games/guess-build', target);
+  }
   if (!localizedRoutes.includes(base)) return localizePath('/', target);
   return localizePath(base, target);
 }

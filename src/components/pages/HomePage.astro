@@ -1,8 +1,7 @@
 ---
 import Layout from '../Layout.astro';
 import { games } from '../../data/games';
-import garticWords from '../../data/words/gartic-real.json';
-import gtbWords from '../../data/words/guess-build-real.json';
+import { siteCounts } from '../../data/counts';
 import { localizePath, langLocales, type Lang } from '../../i18n/utils';
 
 interface Props {
@@ -11,17 +10,19 @@ interface Props {
 const { lang } = Astro.props;
 const l = (p: string) => localizePath(p, lang);
 
-const garticTotal = Object.values(garticWords.languages).reduce((sum, l) => sum + l.totalWords, 0);
+const counts = siteCounts();
 const wordCounts = {
-  gartic: garticTotal,
-  'guess-build': gtbWords.languages.en.totalWords,
+  gartic: counts.gartic,
+  'guess-build': counts.guessBuild,
 };
-const totalWords = garticTotal + gtbWords.languages.en.totalWords;
+const totalWords = counts.total;
+// The "N,000+" figure: the real total rounded down to the thousand.
+const atLeast = counts.thousands.toLocaleString(langLocales[lang]);
 
 const copy = {
   en: {
     title: 'Word Genie - Ultra-Fast Word Solver for Gartic & Guess The Build',
-    description: 'Word Genie - Ultra-fast word solver for Gartic Phone and Guess The Build games. 26,000+ curated words with real-time pattern matching.',
+    description: `Word Genie - Ultra-fast word solver for Gartic Phone and Guess The Build games. ${atLeast}+ curated words with real-time pattern matching.`,
     badge: `${totalWords.toLocaleString('en-US')}+ words · live matching`,
     heroLine1: 'Stuck on',
     heroLine2: 'Genie spells',
@@ -61,7 +62,7 @@ const copy = {
   },
   pt: {
     title: 'Word Genie - Solver de Palavras Ultrarrápido para Gartic e Guess The Build',
-    description: 'Word Genie - Solver de palavras ultrarrápido para Gartic Phone e Guess The Build. Mais de 26.000 palavras selecionadas com busca por padrão em tempo real.',
+    description: `Word Genie - Solver de palavras ultrarrápido para Gartic Phone e Guess The Build. Mais de ${atLeast} palavras selecionadas com busca por padrão em tempo real.`,
     badge: `+${totalWords.toLocaleString('pt-BR')} palavras · busca ao vivo`,
     heroLine1: 'Travou em',
     heroLine2: 'O Genie',
@@ -101,7 +102,7 @@ const copy = {
   },
   es: {
     title: 'Word Genie - Solucionador de Palabras Ultrarrápido para Gartic y Guess The Build',
-    description: 'Word Genie - Solucionador de palabras ultrarrápido para Gartic Phone y Guess The Build. Más de 26.000 palabras seleccionadas con búsqueda por patrón en tiempo real.',
+    description: `Word Genie - Solucionador de palabras ultrarrápido para Gartic Phone y Guess The Build. Más de ${atLeast} palabras seleccionadas con búsqueda por patrón en tiempo real.`,
     badge: `+${totalWords.toLocaleString('es-ES')} palabras · búsqueda en vivo`,
     heroLine1: '¿Atascado en',
     heroLine2: 'Genie lo',
@@ -141,7 +142,7 @@ const copy = {
   },
   fr: {
     title: 'Word Genie - Solveur de Mots Ultra-Rapide pour Gartic et Guess The Build',
-    description: 'Word Genie - Solveur de mots ultra-rapide pour Gartic Phone et Guess The Build. Plus de 26 000 mots sélectionnés avec recherche par motif en temps réel.',
+    description: `Word Genie - Solveur de mots ultra-rapide pour Gartic Phone et Guess The Build. Plus de ${atLeast} mots sélectionnés avec recherche par motif en temps réel.`,
     badge: `+${totalWords.toLocaleString('fr-FR')} mots · recherche en direct`,
     heroLine1: 'Bloqué sur',
     heroLine2: 'Genie',
@@ -181,7 +182,7 @@ const copy = {
   },
   it: {
     title: 'Word Genie - Risolutore di Parole Ultraveloce per Gartic e Guess The Build',
-    description: 'Word Genie - Risolutore di parole ultraveloce per Gartic Phone e Guess The Build. Oltre 26.000 parole selezionate con ricerca per schema in tempo reale.',
+    description: `Word Genie - Risolutore di parole ultraveloce per Gartic Phone e Guess The Build. Oltre ${atLeast} parole selezionate con ricerca per schema in tempo reale.`,
     badge: `+${totalWords.toLocaleString('it-IT')} parole · ricerca dal vivo`,
     heroLine1: 'Bloccato su',
     heroLine2: 'Genie la',
