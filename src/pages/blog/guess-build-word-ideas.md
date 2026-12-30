@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: Guess The Build Mastery - Best Words & Building Ideas
-description: Top Minecraft building words for Guess The Build. Strategies for winning builds.
+description: Guess The Build ideas by category and difficulty, the Minecraft blocks people recognise at a glance, and how to practise for better scores.
 date: 2026-06-23
 category: Guess The Build
 readTime: 7 min read

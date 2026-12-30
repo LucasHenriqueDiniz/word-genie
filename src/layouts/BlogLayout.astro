@@ -41,7 +41,7 @@ const categoryStyles: Record<string, string> = {
       description: frontmatter.description,
       datePublished: new Date(frontmatter.date).toISOString(),
       inLanguage: 'en-US',
-      image: new URL('/og-image.png', Astro.site).toString(),
+      image: new URL('/og-image.png?v=2', Astro.site).toString(),
       author: { '@type': 'Organization', name: 'Word Genie' },
       publisher: { '@type': 'Organization', name: 'Word Genie', url: Astro.site?.toString() },
       mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),

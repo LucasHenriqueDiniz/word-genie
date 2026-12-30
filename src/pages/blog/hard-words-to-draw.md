@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/BlogLayout.astro
 title: Hard Gartic Words - Challenge Yourself
-description: Master complex drawing words. Platypus, croissant, octopus. Tips for drawing difficult Gartic words.
+description: Hard Gartic words such as platypus, croissant and octopus, and how to draw them so people can guess. With a practice path from easy to hard.
 date: 2026-06-25
 category: Gartic
 readTime: 6 min read

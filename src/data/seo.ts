@@ -55,7 +55,7 @@ export const schemaConfig = {
     '@type': 'Organization',
     name: 'Word Genie',
     url: 'https://wordgenie.lucashdo.com',
-    logo: 'https://wordgenie.lucashdo.com/og-image.png',
+    logo: 'https://wordgenie.lucashdo.com/og-image.png?v=2',
     description: 'Word Helper for Gartic and Guess The Build games',
     contactPoint: {
       '@type': 'ContactPoint',
